@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 超越智商</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(165deg, #080d14 0%, #0d1520 46%, #05080c 100%);
+    min-height: 100vh;
+    color: #c3ccd6;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(95,168,211,0.08);
+    border: 1px solid rgba(95,168,211,0.28);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #6fb3d8;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 40px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #eaf2f8, #5fa8d3, #d4a94a, #b295b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #8f9aa6;
+    margin-bottom: 8px;
+    line-height: 1.75;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #626d78;
+    line-height: 1.8;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #0e1622, #060a10);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(95,168,211,0.10);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(95,168,211,0.10); }
+    50%{ box-shadow: 0 8px 48px rgba(212,169,74,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.5; }
+  .center-node p { font-size: 13px; color: rgba(255,255,255,0.90); margin-top: 10px; line-height: 1.9; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.026);
+    border: 1px solid rgba(255,255,255,0.065);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #d4695e; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #6fb3d8; animation-delay: 0.2s; }
+  .branch:nth-child(3) { border-left: 4px solid #d4a94a; animation-delay: 0.3s; }
+  .branch:nth-child(4) { border-left: 4px solid #7eae8b; animation-delay: 0.4s; }
+  .branch:nth-child(5) { border-left: 4px solid #b295b8; animation-delay: 0.5s; }
+  .branch:nth-child(6) { border-left: 4px solid #8a9bb0; animation-delay: 0.6s; }
+  .branch-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(212,105,94,0.14); }
+  .b2 .branch-icon { background: rgba(111,179,216,0.14); }
+  .b3 .branch-icon { background: rgba(212,169,74,0.14); }
+  .b4 .branch-icon { background: rgba(126,174,139,0.14); }
+  .b5 .branch-icon { background: rgba(178,149,184,0.14); }
+  .b6 .branch-icon { background: rgba(138,155,176,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.82;
+    color: #aab4bf;
+    border-bottom: 1px solid rgba(255,255,255,0.036);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(111,179,216,0.46);
+  }
+  .leaf-list strong { color: #eef3f8; font-weight: 600; }
+  .leaf-list em { color: #e8c98a; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.022);
+    border: 1px solid rgba(255,255,255,0.062);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #eef3f8; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #626d78; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #cdd6df;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(111,179,216,0.32);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #717d89; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(212,169,74,0.035);
+    border: 1px solid rgba(212,169,74,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #eadfc4; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.026);
+    border: 1px solid rgba(255,255,255,0.058);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(212,169,74,0.72);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.85; color: #b2bcc7; }
+  .action-card strong { color: #eef3f8; }
+  .action-card em { color: #e8c98a; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #545f6b;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 29px; letter-spacing: 2px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">📅 2026年12月3日 · 每日一学</div>
+  <div class="book-title">超越智商</div>
+  <div class="book-subtitle">为什么聪明人也会做蠢事——智商测验测的是引擎的功率，理性才决定方向盘往哪边打。</div>
+  <div class="book-author">作者：基思·E. 斯坦诺维奇（Keith E. Stanovich），加拿大多伦多大学应用心理学与人类发展系荣休教授，双过程理论早期提出者之一（与 Richard F. West，1999／2000），美国心理学会终身成就奖获得者<br>英文原版 What Intelligence Tests Miss: The Psychology of Rational Thought，Yale University Press，2009（2010 年获格文美尔教育奖 Grawemeyer Award in Education）<br>简体中译《超越智商：为什么聪明人也会做蠢事》，张斌 译，机械工业出版社，2015-09，ISBN 978-7-111-50927-1，272 页｜定位：认知科学与差异心理学著作，非自助手册</div>
+</div>
+
+<div class="mind-map">
+  <div class="center-node">
+    <h2>🧭 智力是引擎，理性是方向盘——引擎好，不等于路走对</h2>
+    <p><strong>核心命题</strong>：智力测验测的是心智的「分子能力」（加工速度、工作记忆容量、抽象推理），它系统性地漏掉了「在真实世界里该怎么判断」这一整层<br>
+    <strong>一句话</strong>：聪明人做蠢事不是悖论，是默认结果——因为从没有人教过他们第二套东西</p>
+  </div>
+
+  <div class="branches">
+
+    <!-- 核心洞见 -->
+    <div class="branch b1">
+      <div class="branch-title">
+        <div class="branch-icon">🧭</div>
+        <span style="color:#d4695e">核心洞见</span>
+      </div>
+      <ul class="leaf-list">
+        <li><strong>书名是一份构念效度的指控，不是一句情绪化吐槽</strong>：IQ 测验确实在测量某种真实能力，但「智力」这个词被默认为「心智的全部」，于是漏测的部分被当成不存在。斯坦诺维奇要做的，是把漏掉的那一块单独命名、单独测量、单独教</li>
+        <li><strong>他的路径与前辈相反，这是全书最有辨识度的一步</strong>：加德纳、斯腾伯格的做法是「扩大智力」，把人际、身体、创造都装进去；他的做法是<em>缩小智力</em>——只保留 IQ 真正测到的东西，然后另立「理性」。这一步决定了后面所有的论证结构</li>
+        <li><strong>于是有了那个著名的造词：dysrationalia（理性障碍）</strong>。智力足够，行为却不理性，且不是因为无知、不是因为情绪失控，而是因为<em>该启动的加工没启动，或该有的工具没有</em></li>
+        <li><strong>命名的策略本身就值得学</strong>：他借 dyslexia（阅读障碍）的构词，把「蠢」从道德评价里拽出来，改写成能力结构问题。一件事一旦被这样命名，就可以被研究、被干预、被写进课程——而不是被指责</li>
+        <li><strong>「聪明人做蠢事」的案例不是嘲讽，是控诉教育</strong>：数学家在毫无利好时满仓下跌股、大学教授加入邪教、受过高等教育的人去找赤脚医生。这些人的加工能力毫无问题，问题在于从没有人给他们装过「概率」「否证」「基率」这几件工具</li>
+        <li><strong>三重心智是全书骨架</strong>：自主心智（快、自动、并行、便宜）、算法心智（慢、序列、可计算，IQ 主要测这层）、反省心智（设定目标、监控信念、决定要不要启动算法）</li>
+        <li><strong>最锋利的一句结构判断</strong>：IQ 测的是算法心智的<em>硬件效率</em>，理性取决于反省心智的<em>软件配置</em>。硬件强、软件差，照样出错——而且错得更快、更自信、更难被纠正</li>
+        <li><strong>理性被拆成两类，这个拆分极其有用</strong>：认识论理性（信念是否与证据相符）与工具理性（行动是否有效达成目标）。日常争论里的「他很理性」常常在两者之间偷换——「他想得对」和「他做成了」根本不是一件事</li>
+        <li><strong>这本书的野心不在诊断，在课程</strong>：如果理性是可测量的独立能力，它就该像读写算一样进入教育。这是他给学校系统的提案，也是全书最常被跳过的一章——因为读者更爱看「聪明人也会犯蠢」的爽感</li>
+        <li><strong>但它不是「反智商」宣言，这一点必须说清</strong>：斯坦诺维奇反复承认 IQ 有实打实的预测力（学业成绩、职业成就、部分复杂任务，相关大致在 0.5 上下）。他反对的不是 IQ，是「IQ 等于全部心智」这个默认</li>
+        <li><strong>全书真正的对手是「单一能力观」</strong>：只要人们相信「聪明就够用」，理性就永远进不了课程表，也永远进不了自我训练的清单。他要打的是这个信念，不是某一份试卷</li>
+        <li><strong>最后一条边界先放在这里</strong>：全书谈的是<em>个体差异</em>（为什么有些人更少犯），不是<em>人类普遍非理性</em>（为什么人都会犯）。这个定位差异听起来小，实际上是它与《思考，快与慢》最根本的分工，也是它后来被批评的入口</li>
+      </ul>
+    </div>
+
+    <!-- 框架① -->
+    <div class="branch b2">
+      <div class="branch-title">
+        <div class="branch-icon">⚙️</div>
+        <span style="color:#6fb3d8">框架① 三重心智：自主 · 算法 · 反省</span>
+      </div>
+      <ul class="leaf-list">
+        <li><strong>自主心智（autonomous mind）</strong>：Type 1 加工。先天模块（怕蛇、认脸、估数量）加上过度学习后的自动化（识字、骑车、开车）。并行、无意识、几乎不占工作记忆，所以它是默认档</li>
+        <li><strong>算法心智（algorithmic mind）</strong>：Type 2 的硬件层。核心指标是工作记忆容量、加工速度，以及<em>认知去耦</em>（cognitive decoupling）能力。IQ 测验的题目基本都落在这层</li>
+        <li><strong>反省心智（reflective mind）</strong>：Type 2 的软件层。它不负责算，负责三件事：<em>要不要算、算什么、算完信不信</em>。包含目标层级、认识论价值观（是否以求真为目标）、信念监控</li>
+        <li><strong>三层的关键区分不在于解剖位置，而在于失效方式</strong>：自主层失效＝偏差（框架效应、锚定）；算法层失效＝算不动（容量超载、去耦失败）；反省层失效＝<em>根本没启动</em>，或启动了却只朝一个方向算</li>
+        <li><strong>去耦是算法层的核心动作</strong>：能把「我以为的」与「实际是的」暂时分开，才能构造反事实、才能做假设推理。这是 IQ 与理性共享的那一小块地基——也只共享这一小块</li>
+        <li><strong>但共享地基不等于同一栋楼</strong>：去耦能力强的人，同样可以更高效地构造<em>辩护</em>。同一台机器，既能造反例，也能造反例的挡箭牌。方向由目标决定，不由能力决定</li>
+        <li><strong>实操推论：先定位，再下药</strong>。判断失误时问一句「我这一层坏在哪」——是没意识到该慢下来（反省层未启动）、是慢下来了但脑子转不动（算法层超载）、还是算得动却只往一个方向算（反省层被立场劫持）。三种病，三种完全不同的药</li>
+        <li><strong>与《思考，快与慢》的接法</strong>：Kahneman 的 System 1／System 2 是普及版；斯坦诺维奇的贡献是把 System 2 再切成「能力」与「倾向」两块。因为这两块的个体差异来源完全不同——一个近于天赋与生理，一个近于教育与训练</li>
+        <li><strong>与（08-17）《元认知》的接法</strong>：元认知大致对应反省心智的监控功能；本书补上了「监控之后还得有工具可用」这一层，否则监控只会带来焦虑，不会带来改进</li>
+        <li><strong>必须保留的怀疑</strong>：三层是<em>功能架构</em>，不是脑区地图，fMRI 上找不到三个盒子。把它当「失效分类学」用比当「解剖学」用可靠得多——这一点书中语气偏肯定，读者需自行降调</li>
+      </ul>
+    </div>
+
+    <!-- 框架② -->
+    <div class="branch b3">
+      <div class="branch-title">
+        <div class="branch-icon">🕳️</div>
+        <span style="color:#d4a94a">框架② 理性障碍的三条成因</span>
+      </div>
+      <ul class="leaf-list">
+        <li><strong>成因一：认知吝啬鬼（cognitive miser）</strong>。默认用最省力的方式加工。这不是懒，是演化上的合理默认——Type 2 极其昂贵，且容量严格受限，能不用就不用</li>
+        <li><strong>它的典型表现</strong>：同一事实换个说法就换选择（框架效应）、默认接受给定信息而不追问来源、只搜确认自己观点的证据、把「熟悉」误当「正确」、把「容易想起来」误当「更常发生」</li>
+        <li><strong>关键在「没启动」而不是「算错了」</strong>：所以纠正方式不是「更努力地想」，而是<em>先制造不得不想的条件</em>——写下判断、延迟答复、找一个必须回答反方的问题。努力本身不解决问题，结构才解决</li>
+        <li><strong>成因二：心智程序缺口（mindware gap）</strong>。mindware 指可调用的规则、知识与程序：概率、基率、样本量、回归到均值、变量控制、否证逻辑。这些不是天赋，是<em>课程</em></li>
+        <li><strong>缺口为什么与 IQ 无关</strong>：IQ 反映受教育年限的累积效应，但统计与科学推理在多数教育体系里被跳过了。一个极聪明的人完全可能从没学过基率——然后在一个基率问题上一败涂地，且毫无察觉</li>
+        <li><strong>全书最硬的一组数字在这</strong>：「回避认知吝啬」与 IQ 的相关约 <em>0.20–0.30</em>，「充足的心智程序」与 IQ 约 <em>0.25–0.35</em>。两者都属弱相关。这组数字是「理性是独立能力」这个命题的经验支柱</li>
+        <li><strong>成因三：污化心智程序（contaminated mindware）</strong>。不是缺工具，是装了<em>坏工具</em>：不可否证的信念系统、赌博「必胜法」、未经检验的疗程、万能阴谋论框架。它们能自我复制，且传播时附带情绪收益</li>
+        <li><strong>污化程序的四个识别特征</strong>：① 失败一律归因于外部（被打压、被隐瞒）；② 反证被吸收为证据（越被否认越说明是真的）；③ 解释力无限（什么都能解释＝什么都没解释）；④ 传播带情绪回报（归属感、优越感、确定性）</li>
+        <li><strong>三者是串联而非并列</strong>：吝啬让你不启动，缺口让你启动了也没工具，污化让你有工具但工具反向工作。所以「提升理性」必须按顺序修——先解决启动，再补工具，最后清污</li>
+        <li><strong>一个反直觉点</strong>：污化程序在高智力者身上常常<em>更牢固</em>，因为智力可以提供更精致的辩护、更长的论证链、更体面的术语。这就是「聪明人更难被说服」的机制解释，也是全书最不讨喜的结论</li>
+        <li><strong>边界</strong>：三类成因是分析框架，不是互斥诊断，真实失误常三者叠加；更麻烦的是，「判断某个程序是否被污染」本身需要一个标准，而这个标准也可能被立场污染——这个循环书中没有完全解决</li>
+      </ul>
+    </div>
+
+    <!-- 框架③ -->
+    <div class="branch b4">
+      <div class="branch-title">
+        <div class="branch-icon">📋</div>
+        <span style="color:#7eae8b">框架③ 理性的能力清单与可教性</span>
+      </div>
+      <ul class="leaf-list">
+        <li><strong>两类理性必须分开谈</strong>：认识论理性——信念应与证据相符；工具理性——行动应有效达成既定目标。前者管「想得对不对」，后者管「做得成不成」</li>
+        <li><strong>二者会真实冲突</strong>：为一个真信念付出毁灭性代价，认识论上正确、工具上失败。所以理性不是单选题，是配平；把「坚持真理」当唯一标准的人，常在生活里输得很惨</li>
+        <li><strong>书中给出的能力清单大致六项</strong>：① 概率与统计推理（基率、样本、回归）；② 科学推理（变量控制、相关与因果的区分）；③ 逻辑与演绎（尤其条件推理的常见错误）；④ 假设检验与证据评估（什么算支持，什么算不支持）；⑤ 框架抵抗（换说法不换判断）；⑥ 认识论谦逊（知道自己知识的边界在哪）</li>
+        <li><strong>与 IQ 测验的重叠小得惊人</strong>：这六项都能被单独测量，而测量结果与 IQ 的相关普遍偏弱。这就是「独立能力」的操作定义——不是靠定义争，是靠相关系数说话</li>
+        <li><strong>教育含义直接而尖锐</strong>：如果这些是可教的，那「聪明」就不该是教育的终点。他主张把理性纳入课程，与读写算并列——这在 2009 年是很不受欢迎的主张，因为学校更愿意相信自己在培养「聪明人」</li>
+        <li><strong>但「可教」与「能迁移」是两件事，这是本书处方最软的一环</strong>：课程能稳定提升该任务上的表现（近迁移），能否迁移到真实生活决策（远迁移）证据薄弱。理性训练目前更像任务训练</li>
+        <li><strong>一个五分钟可做的自评</strong>：取最近三个重要判断，各打三项分（0–2）——我用过基率吗？我主动找过反证吗？我说得出「什么情况下我会改变主意」吗？三项总分低于 3 分，说明问题不在智商，在程序</li>
+        <li><strong>与（11-28）《统计数字会撒谎》的分工</strong>：那本教你怎么识破别人给的数字，这本教你怎么修自己的推理。一个对外审计，一个对内检修——两本合读才完整</li>
+        <li><strong>与（10-07）《理性》的分工</strong>：平克给的是规范标准（怎样算理性），斯坦诺维奇给的是差异与成因（为什么有人做不到）。一个回答「应然」，一个回答「实然」</li>
+        <li><strong>边界</strong>：清单越长越像口号。真正可操作的只有三四条——基率、反证、否证条件、框架抵抗；其余都是注释。把六项全背下来而不改程序，等于把药方贴在药箱上</li>
+      </ul>
+    </div>
+
+    <!-- 框架④ -->
+    <div class="branch b5">
+      <div class="branch-title">
+        <div class="branch-icon">⚖️</div>
+        <span style="color:#b295b8">框架④ 我方偏见：智力为何救不了你</span>
+      </div>
+      <ul class="leaf-list">
+        <li><strong>myside bias（我方偏见）的定义</strong>：在生成论证、评估证据时，系统性偏向自己已有的立场。注意它不需要动机——你不需要「想护短」，只要从自己的知识库出发搜索理由，就会自动偏向一边</li>
+        <li><strong>全书最反直觉的发现</strong>：myside bias 与 IQ 的相关接近零；受教育程度也不减少它。智力被用来<em>更快找到支持自己的理由</em>，而不是<em>更公平地称重</em></li>
+        <li><strong>那个比喻值得记住</strong>：智力是律师，不是法官。律师越聪明，赢的案子越多——与真相无关。法庭之所以需要法官，正是因为双方律师都很能干</li>
+        <li><strong>机制解释回到三重模型</strong>：反省心智可以被征召。同一套去耦能力，既能构造「如果我是错的会怎样」，也能构造「如果我是错的，那他们更错」。能力中性，方向由目标决定</li>
+        <li><strong>与（11-14）《错不在我》是两条不同路径</strong>：那本讲「做了之后为行为辩护」（认知失调，事后）；这本讲「判断之时为立场筛选」（信息搜索，事中）。一个在结果端，一个在输入端，合起来才是完整的自我欺骗地图</li>
+        <li><strong>个人层面的解不是「更聪明」，是「换程序」</strong>：事前承诺（先写下判据再看材料）、指定反方（认真替对立面写最强论证）、盲评（先隐去来源再评质量）、把结论延迟到证据齐后、写下「我会改变主意的条件」</li>
+        <li><strong>结构性解比个人解有效得多</strong>：独立评审、双人复核、匿名投票、预注册、红队演练。这些不依赖任何个人变聪明，只依赖流程<em>不给你辩护的机会</em>——这是本书最实用、却最少被引用的一层</li>
+        <li><strong>边界一</strong>：完全去偏既不可能也不必要。没有立场的人做不了判断。目标是「可修正」，不是「无立场」——这一点书中说得不够，很容易被读成「理性＝中立」，而中立常常只是不承担</li>
+        <li><strong>边界二</strong>：与（11-10）《理性之谜》存在正面张力。默西耶与斯珀伯认为理性本就是论辩性的，myside bias 是设计特征而非缺陷；斯坦诺维奇把它当缺陷。前者解释「为什么会有」，后者回答「要不要修」——两种读法各有证据，不必强行统一</li>
+      </ul>
+    </div>
+
+    <!-- 主要知识点与边界 -->
+    <div class="branch b6">
+      <div class="branch-title">
+        <div class="branch-icon">📚</div>
+        <span style="color:#8a9bb0">主要知识点与边界</span>
+      </div>
+      <ul class="leaf-list">
+        <li><strong>版本信息</strong>：英文原版 What Intelligence Tests Miss: The Psychology of Rational Thought，Yale University Press，2009；2010 年获格文美尔教育奖（Grawemeyer Award in Education）。中译《超越智商：为什么聪明人也会做蠢事》，张斌 译，机械工业出版社 2015-09，ISBN 978-7-111-50927-1，272 页</li>
+        <li><strong>作者位置必须说清</strong>：斯坦诺维奇是双过程理论的<em>早期提出者之一</em>（与 Richard F. West，1999／2000 年的一系列论文），不是卡尼曼的追随者或通俗化者。本书与《思考，快与慢》属同一理论脉络的两个分支，不是「简写版」</li>
+        <li><strong>与《思考，快与慢》的分工</strong>：Kahneman 关心「人类普遍有哪些偏差」（常态法则），Stanovich 关心「为什么有些人比别人更少犯」（个体差异）。前者是普通心理学，后者是差异心理学加教育学——这个差别决定了全书的问题意识</li>
+        <li><strong>四个概念遗产</strong>：dysrationalia（理性障碍）、mindware（心智程序）、contaminated mindware（污化心智程序）、tri-process（三重加工）。这四个词后来被广泛引用，是本书最持久的贡献，比它的具体结论寿命更长</li>
+        <li><strong>争议一：模型的实体性</strong>。Melnikoff 与 Bargh（2018）等批评 Type 1／Type 2 是松散隐喻，缺少统一定义与神经对应；本书的三层划分同样面临「这是描述还是机制」的追问。读者宜把它当分类工具，而非脑内实景</li>
+        <li><strong>争议二：是否存在统一的「理性因子」</strong>。不同理性任务之间相关并不高（任务特异性强），若不存在统一能力，那么「理商」（RQ）就像早期的「一般智力」一样，可能只是统计上的构造物</li>
+        <li><strong>争议三：myside bias 与 IQ 无关这条结论有边界</strong>。实验室多用中立议题，与真实的高投入立场不同；部分研究在真实政治议题上发现小正相关——智力略增动机性推理。方向大致成立，强度需下调</li>
+        <li><strong>争议四：可教性与迁移</strong>。统计与科学推理课程提升特定任务成绩的证据较稳；迁移到日常决策的证据弱。「理性训练」目前更接近「任务训练」，这是本书处方最需要打折的地方</li>
+        <li><strong>样本与时代缺口</strong>：主要证据来自北美大学生与网络样本（WEIRD 问题），跨文化适用性未验证。更关键的是，2009 年之后的信息环境（算法推荐、生成式内容、情绪化短视频）让污化心智程序的<em>传播速度</em>远超书中描述，而书中对此几乎没有预见</li>
+        <li><strong>与已推荐书目的接缝</strong>：《理性》(10-07) 讲规范标准，《理性之谜》(11-10) 讲演化功能，《思考，快与慢》(03-14) 讲普遍偏差，本书讲个体差异与教育；《笛卡尔的错误》(12-02) 讲判断的赋值前提，《看不见的大猩猩》(11-21) 讲注意的缺口——五本合读，才是一张完整的「人为什么会想错」的地图</li>
+        <li><strong>三条常见误读</strong>：①「智商无用」——他明确承认 IQ 的预测力，反对的只是「IQ 等于全部」；②「理性＝不犯错」——理性是可修正，不是不出错，永不改主意的人最不理性；③「背下偏差清单就理性了」——清单属 mindware，缺了反省层的启动，清单只是装饰</li>
+        <li><strong>写作层面</strong>：第 5–9 章（案例＋认知吝啬鬼＋框架效应＋我方偏见）密度高、可读性强；前后两端（智力结构、CHC 模型、心理测量学铺垫）对非专业读者偏硬。建议先读中段建立直觉，再回头补理论——顺序反了容易在第 3 章放弃</li>
+        <li><strong>最后一句</strong>：这本书最有价值的地方不是「你不够理性」这个诊断，而是它把「理性」从道德评价（聪明／愚蠢）改写成能力结构（哪一层没启动、缺哪个工具、装了哪个坏工具）。前者只能用来评判人，后者才可以被修</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>💬 金句摘录</h3>
+  <div class="quote-note">以下均为全书核心命题的中文概述／意译，非逐字引文；中译本表述另有差异，引用请以原书为准。</div>
+  <div class="quote-item">智力测验测的是心智的分子能力，却漏掉了心智如何在一个真实世界里行动。<span>—— 全书总纲（中文概述）</span></div>
+  <div class="quote-item">聪明人做蠢事不是悖论，而是默认结果：教育系统训练了硬件，却从未安装软件。<span>—— 理性障碍的提出</span></div>
+  <div class="quote-item">智商决定你能算多快，理性决定你算的那道题对不对。<span>—— 算法心智与反省心智的分工</span></div>
+  <div class="quote-item">认知吝啬鬼不是懒，是默认设置省电；所以解药不是更用力，是制造必须用力的条件。<span>—— 成因一</span></div>
+  <div class="quote-item">缺工具的人不会觉得自己缺工具，他只会觉得问题太难。<span>—— 心智程序缺口</span></div>
+  <div class="quote-item">被污染的思维工具最危险之处，是它能解释一切——包括解释为什么它是真的。<span>—— 污化心智程序</span></div>
+  <div class="quote-item">智力是律师，不是法官；律师越能干，越能替你赢下本来赢不了的案子。<span>—— 我方偏见</span></div>
+  <div class="quote-item">理性不是从不犯错，而是犯错之后还有一条回来的路。<span>—— 可修正性</span></div>
+  <div class="quote-item">不要把「他很聪明」当成「他值得被相信」的论据——这是两件事，而后者需要另外的证据。<span>—— 全书的现实含义</span></div>
+</div>
+
+<div class="action-section">
+  <h3>🎯 行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>给每个重要判断加一道「基率先行」。</strong>在说「这很可能是 X」之前，先写下：这类事的基础发生率大概是多少？然后才评估眼前这条证据的强度。<em>没有基率的判断，本质是凭印象投票</em>，而印象由最近一次经历决定。</p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>把「替反方写最强论证」变成硬程序。</strong>不是列几条对方观点，是用对方最聪明的版本写三百字，写到你自己觉得「这么说确实有道理」为止。写不出来，说明你还没理解你在反对什么——<em>这不叫立场坚定，叫信息不足</em>。</p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>给信念做一次「否证条件」体检。</strong>挑三个你确信多年、从未被检验的判断，各写一句：「什么样的事实出现，我会承认它错了？」写不出来的那几条，就是你的污化心智程序候选——它们不在信念列表里，在身份列表里。</p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>用流程替代意志。</strong>凡是重复出现的重要判断（招聘、投资、选题、评估下属），都写成一页检查表：谁复核、看哪三项数据、什么条件下必须搁置 24 小时。<em>不依赖个人变聪明，只依赖流程不给辩护留门</em>。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>优先补两件可迁移的工具，而不是背偏差清单。</strong>一是概率与统计推断（基率、样本、回归），二是因果推断（相关不等于因果、混杂变量）。这两件工具在几十年里都不会过期，而偏差清单年年翻新——<em>工具是资产，清单是新闻</em>。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>把「聪明」从评价体系里降一格。</strong>评价一个人（包括自己）时，把「他算得快」与「他改得动」分开打分。前者在面试里看得出来，后者只在<em>他被证明错了之后</em>才看得出来——而那才是真正该看的时刻。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-03 · 《超越智商：为什么聪明人也会做蠢事》（What Intelligence Tests Miss: The Psychology of Rational Thought，Keith E. Stanovich，Yale University Press，2009）<br>
+  内容为核心命题的结构化提炼与批判性注解，非原书逐字摘录；除标注原表述者外，引文均为中文概述／意译。<br>
+  归档：C:/Users/Administrator/WorkBuddy/Claw/定时任务-每日一学/
+</div>
+
+</body>
+</html>
