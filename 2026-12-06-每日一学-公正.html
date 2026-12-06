@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 公正：该如何做是好？</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #0a0806 0%, #16120d 46%, #070604 100%);
+    min-height: 100vh;
+    color: #c7c0b6;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(200,164,92,0.08);
+    border: 1px solid rgba(200,164,92,0.26);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #cfa96a;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 40px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f4efe6, #c8a45c, #c05b4d, #7fae86);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #9a8f80;
+    margin-bottom: 8px;
+    line-height: 1.75;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #6b6257;
+    line-height: 1.8;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #1a1510, #0a0806);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(200,164,92,0.10);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(200,164,92,0.10); }
+    50%{ box-shadow: 0 8px 48px rgba(192,91,77,0.14); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.5; }
+  .center-node p { font-size: 13px; color: rgba(255,255,255,0.90); margin-top: 10px; line-height: 1.9; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.026);
+    border: 1px solid rgba(255,255,255,0.065);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #c05b4d; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #c8a45c; animation-delay: 0.2s; }
+  .branch:nth-child(3) { border-left: 4px solid #5a7fa8; animation-delay: 0.3s; }
+  .branch:nth-child(4) { border-left: 4px solid #7fae86; animation-delay: 0.4s; }
+  .branch:nth-child(5) { border-left: 4px solid #b08bb8; animation-delay: 0.5s; }
+  .branch:nth-child(6) { border-left: 4px solid #8a97a8; animation-delay: 0.6s; }
+  .branch-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(192,91,77,0.14); }
+  .b2 .branch-icon { background: rgba(200,164,92,0.14); }
+  .b3 .branch-icon { background: rgba(90,127,168,0.14); }
+  .b4 .branch-icon { background: rgba(127,174,134,0.14); }
+  .b5 .branch-icon { background: rgba(176,139,184,0.14); }
+  .b6 .branch-icon { background: rgba(138,151,168,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.82;
+    color: #ada598;
+    border-bottom: 1px solid rgba(255,255,255,0.036);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(200,164,92,0.46);
+  }
+  .leaf-list strong { color: #f3eee4; font-weight: 600; }
+  .leaf-list em { color: #e0c48c; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.022);
+    border: 1px solid rgba(255,255,255,0.062);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f3eee4; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #6b6257; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: #d0c9bd;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(200,164,92,0.32);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #7a7062; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(127,174,134,0.035);
+    border: 1px solid rgba(127,174,134,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #dfe8dd; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.026);
+    border: 1px solid rgba(255,255,255,0.058);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(127,174,134,0.78);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.85; color: #b3aca0; }
+  .action-card strong { color: #f3eee4; }
+  .action-card em { color: #e0c48c; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #5c554b;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 28px; letter-spacing: 2px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">📅 2026年12月6日 · 每日一学</div>
+  <div class="book-title">公正：该如何做是好？</div>
+  <div class="book-subtitle">我们每天都在下道德判断，却很少检查这些判断依据什么原则。这本书不给答案，它只做一件更难的事：把你已经有的直觉，逼到它自己承认矛盾的地方。</div>
+  <div class="book-author">作者：迈克尔·桑德尔（Michael J. Sandel），哈佛大学政治哲学教授，自 1980 年起开设本科生通识课「Justice」，累计选课学生逾一万五千人，为哈佛历史上最受欢迎的课程之一<br>英文原版 Justice: What's the Right Thing to Do?，Farrar, Straus and Giroux，2009（据 2009 年同名公开课讲稿改写）<br>简体中译《公正：该如何做是好？》，朱慧玲 译，中信出版社，版次与印次以实物为准（未标注 ISBN 以免臆造）｜定位：政治哲学通识，规范伦理学导论，非实证研究</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>正义不是一道能一次算清的结果<br>而是几种互不相容的理由结构之间的持续争论</h2>
+    <p>功利主义算总量 · 义务论守边界 · 契约论问公平 · 德性论问目的<br>四种进路在同一案例上常给出相反结论，而每一种都有你舍不得放弃的直觉支撑</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>这本书教的不是立场，是「理由的质检」。</strong>桑德尔反复做同一个动作：先给你一个案例，让你凭直觉给出判断；再换一个结构相同、细节微调的案例；然后指出——你两次的判断不一致，而你说不出为什么。不一致之处，就是你真实依据的原则所在。</li>
+        <li><strong>道德争论多数不是「有人坏」，而是四种理由结构在打架。</strong>同一个「该不该牺牲一个人救五个人」，用功利主义算、用义务论卡、用契约论问、用德性论看，会得到四个都能自圆其说的答案。分歧的深度，来自框架而非人品。</li>
+        <li><strong>桑德尔真正反对的是「中立程序就够了」。</strong>自由主义主流相信：只要程序公平，关于良善生活的争论可以不必进入公共领域。他的反驳是——你回避不了，你只是把某一种良善生活偷偷设成了默认值。</li>
+        <li><strong>训练目标不是选出正确框架，而是让理由经得起两件事：</strong>一是<em>公开陈述</em>（登在报纸上、被当事人读到，你还站得住吗）；二是<em>跨案例一致</em>（套到你不喜欢的那个案例上，结论会不会翻转）。</li>
+        <li><strong>与《正义之心》的分工必须说清：</strong>海特做的是描述层——道德判断先于理由，理由多为事后辩护；桑德尔做的是规范层——假定理由可以先行并改变判断。两者在实证上张力明显，不可直接叠加使用。</li>
+        <li><strong>本书最实用的一层，反而不在哲学：</strong>它给了你一套在会议桌上说「我反对，理由如下」而不被当成情绪表达的语言。道德争论之所以常退化为立场对撞，往往只是因为参与者手里没有第二套词汇。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架一 · 功利主义：算总量</div>
+      <ul class="leaf-list">
+        <li><strong>判准：</strong>道德的对错由后果总量决定——最大多数人的最大幸福。道德问题由此被翻译成一道可计算的应用题。</li>
+        <li><strong>边沁的原始设定：</strong>痛苦与快乐可通约、可加总，甚至设想过「幸福计算」的量化量表；他不承认有哪种快乐在质上更高贵。</li>
+        <li><strong>密尔的修正：</strong>快乐有质的层级，「做一个不满足的人胜于做一只满足的猪」；但他始终没给出可操作的判别标准，这条修正在学理上被反复追问。</li>
+        <li><strong>它的最大吸引力是「不神秘」：</strong>不诉诸神意、不诉诸直觉、不诉诸天赋权利，一切摆到台面上算。这就是它至今仍是公共卫生、保险精算、成本效益分析默认语言的原因。</li>
+        <li><strong>经典案例：失控电车。</strong>扳道岔牺牲一人救五人——多数人的直觉与计算结果同向。这是功利主义最舒服的位置：直觉与算术站在一边。</li>
+        <li><strong>断裂点一：把人不当人，当局部的幸福容器。</strong>若把一个人的器官分给五个等待移植的病人，总量最大——但没有人接受这个结论。肉体完整与「不可被征用」的边界，在这里无法折价。</li>
+        <li><strong>断裂点二：幸福怪物。</strong>若多数人的快乐建立在少数人被折磨之上，计算仍然通过。功利主义能算出结果，却算不出「这不对」——那个「不对」来自另一套结构。</li>
+        <li><strong>适用与不适用：</strong>在可补偿、可替换、后果可估的领域（资源分配、风险定价、政策优先级）它几乎无可替代；在不可补偿之物（生命、尊严、惩罚无辜、忠诚）上，它会产出你无法公开辩护的答案。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架二 · 义务论：守边界</div>
+      <ul class="leaf-list">
+        <li><strong>判准：</strong>不看后果，看准则本身能否被普遍化；以及——人永远同时是目的，不可仅作手段。</li>
+        <li><strong>绝对命令两式：</strong>①普遍化检验（「我可以说谎吗」→ 若人人说谎，承诺制度失效，说谎这个行为本身失去成立条件）；②人格公式（尊重每个理性存在者的自主，不以其为工具）。</li>
+        <li><strong>关键区分：动机。</strong>出于义务而诚实，与出于害怕被抓而诚实，在康德看来是两种不同的道德价值——后者只是「合乎义务」，不是「出于义务」。</li>
+        <li><strong>关键区分：自律与他律。</strong>道德法则是自己给自己立的，不是外部权威或欲望下的命令。这一条是本书最容易被略过、却对「我为什么该守规矩」这个问题最关键的部分。</li>
+        <li><strong>在案例中的力量：</strong>即使杀一人能救五人也不可，因为那个人被当成了手段；酷刑逼供、冤判替罪、欺骗性同意，在这套框架下有硬边界——它们不是「代价太大」，而是「不能做」。</li>
+        <li><strong>断裂点：脏手问题。</strong>绝对禁令在极端情境下会要求你眼看更多人死去。义务论能守住「不主动作恶」，但很难回答「见死不救是否也是一种作为」。</li>
+        <li><strong>它留下的遗产：</strong>「可公开性」——你的行为准则能否被公开宣布而仍不失效。这条检验后来成为罗尔斯「公共理性」与一切「请给出可公开陈述的理由」要求的源头，也是本书最可操作的思维工具之一。</li>
+        <li><strong>常见误读：</strong>义务论不等于「死守规则」；它守的是「不可把人仅作手段」这个内核，具体规则在康德那里也需要判断力。把它读成教条，等于丢掉它最锋利的部分。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架三 · 契约论：问公平</div>
+      <ul class="leaf-list">
+        <li><strong>罗尔斯的装置：无知之幕。</strong>设计规则时，你不知道自己会是谁——天赋、阶级、性别、信仰、健康全被遮住。此时你选的规则，才会对最不利的位置也说得过去。</li>
+        <li><strong>三原则的排序：</strong>平等的自由优先 → 机会公平 → 差别原则（不平等只有在最有利于最不利者时才被允许）。排序不可颠倒：不能用「总量更大」换取基本自由。</li>
+        <li><strong>诺齐克的反击：</strong>正义在于<em>历史正当性</em>——只要初始获取正当、每一次转让自愿，结果无论多不均都正当。任何「模式化」的再分配都需要持续干预，而干预本身侵犯自由。</li>
+        <li><strong>两者真正的共同点（常被忽略）：</strong>都拒绝功利主义「可以为总量牺牲个体」。分歧只在——分配依据是「需要」还是「应得」。</li>
+        <li><strong>案例：兵役制度。</strong>全民抽签、市场雇佣、志愿兵，三种制度对应三种正义理由；桑德尔的追问是——当兵这件事，究竟是一种公民义务、一份工作、还是一件可交易的商品？定义了它是什么，才谈得上哪种分配公平。</li>
+        <li><strong>案例：代孕与器官市场。</strong>争论焦点不是价格高低，而是<em>什么可以买卖</em>。一旦某物进入市场，它的意义会被市场逻辑重写——这是桑德尔全书最核心的论证路径。</li>
+        <li><strong>断裂点一：</strong>无知之幕要求参与者极度风险厌恶，这个动机假设没有独立依据；换一种风险偏好，差别原则未必被选出。</li>
+        <li><strong>断裂点二：</strong>诺齐克的「初始获取正当」在历史现实中几乎无法追溯——今日几乎每一份产权背后都有被抹掉的暴力。这是资格理论最难补的洞。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架四 · 德性论：问目的</div>
+      <ul class="leaf-list">
+        <li><strong>判准的转换：</strong>不问「这个行为对不对」，问「这样做的人会成为什么」。正义是给每人其所应得，而「应得」取决于这件事的目的（telos）。</li>
+        <li><strong>亚里士多德：</strong>分配按目的与德性成比例；政治的目的不是保护权利，而是培养公民德性——这一条与自由主义的分歧最深，也是本书后半部的支点。</li>
+        <li><strong>桑德尔的政治主张：</strong>公共生活应当允许「良善生活」的争论进入，而不是用中立程序把它挤出去；共同善不是多数偏好之和，而是可被共同辩护的目的。</li>
+        <li><strong>最漂亮的案例：高尔夫球车。</strong>为残障球员改造球车走完全程，算不算破坏公平？争论的实质不是规则一致性，而是「高尔夫是什么」——走路是不是这项运动的一部分。定义了目的，才定义得了公平。</li>
+        <li><strong>它补上了前三框架的共同盲区：</strong>功利主义、义务论、契约论都在问「怎么分」，德性论问「这东西是为了什么而存在」。分配问题一旦脱离目的，就只能靠程序打补丁。</li>
+        <li><strong>断裂点一：父权风险。</strong>目的论容易滑向「由谁规定什么是好生活」。一旦共同体有权定义德性，它也就有权裁定谁不合格。</li>
+        <li><strong>断裂点二：清单漂移。</strong>德性清单随时代与共同体变化，缺乏跨情境判准；桑德尔本人也承认，多元社会中「共同善」由谁定义，本书没有给出制度答案——这是自由主义批评它的核心。</li>
+        <li><strong>使用建议：</strong>把德性论当作<em>提问框架</em>而非判决框架。它的价值在逼出「这件事的目的到底是什么」，而不在替你决定谁应得多少。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">◇</div>主要知识点与边界</div>
+      <ul class="leaf-list">
+        <li><strong>版本与结构：</strong>据 2009 年哈佛公开课讲稿改写，正文十章左右，脉络为「后果主义 → 义务论 → 契约论 → 德性论 → 共同善」。它不是伦理学教科书，没有学派全景，是有明确论辩立场的选择性导论。</li>
+        <li><strong>核心案例清单：</strong>失控电车与天桥胖子、医生移植器官、海上食人案（女王诉达德利与斯蒂芬斯）、抽签征兵与市场兵役、代孕合同、器官买卖、平权法案、同性婚姻、忠诚与正义（兄弟与法庭）、历史补偿与公共道歉。</li>
+        <li><strong>「道德剩余」这个概念值得单独记住：</strong>多数真实冲突没有全赢解，只有代价较小且可解释的解。承认「我牺牲了什么」，比宣称「这是最优解」更接近正义——因为前者保留了对代价的记忆。</li>
+        <li><strong>描述与规范必须分开：</strong>人们实际怎么判（心理学、人类学）与应该怎么判（伦理学）是两个问题。本书几乎不提供实证证据，它的力量来自案例的内在张力，而非数据。</li>
+        <li><strong>三条常见误读：</strong>①「所有立场都对」的相对主义——桑德尔明确反对，他要的是更强的公共理由，不是取消判断；②「四框架选一个用一辈子」——实际做法是同一案例多框架交叉检验；③「道德推理能给出唯一答案」——它只提高理由质量，不保证结论一致。</li>
+        <li><strong>与《错不在我》的接缝：</strong>自我辩护会把「我的理由」悄悄改写成「我的立场的翻译」。所以本书的公开理由检验，实际还需要一条前置检查——这个理由是我先想出来的，还是我先有立场再补上的？</li>
+        <li><strong>本书的局限：</strong>案例以美国宪法与公共政策为主，制度背景不可直接移植；对功利主义的处理偏重经典文本，对规则后果主义、有效利他主义等现代版本覆盖不足；对「共同善由谁定义」这一制度难题只提出问题，未给答案。</li>
+        <li><strong>读法建议：</strong>第一、二章（电车与食人案）是全书方法论的地基，值得精读；中间四章可按兴趣跳读；最后两章（共同善、公民身份）立场最强，宜带着反驳读。若只读一章，读高尔夫球车那章——它最短，也最完整地演示了「目的决定公平」。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>◆ 金句摘录</h3>
+  <div class="quote-note">标注说明：标「原表述」者为经典文本核心句的通行中文译法或直译；其余为全书命题的中文概述／意译，非逐字引文，中译本表述另有差异，引用请以原书为准。</div>
+  <div class="quote-item">正义不仅关乎分配，也关乎意义与承认。<span>—— 桑德尔的核心命题（中文概述）</span></div>
+  <div class="quote-item">在目的王国中，一切或有价格，或有尊严。<span>—— 康德《道德形而上学奠基》（原表述，通行译法）</span></div>
+  <div class="quote-item">做一个不满足的人胜于做一只满足的猪；做一个不满足的苏格拉底胜于做一个满足的傻瓜。<span>—— 密尔《功利主义》（原表述，通行译法）</span></div>
+  <div class="quote-item">正义是社会制度的首要德性，正如真理是思想体系的首要德性。<span>—— 罗尔斯《正义论》开篇（原表述，通行译法）</span></div>
+  <div class="quote-item">最大多数人的最大幸福，是衡量是非的标准。<span>—— 边沁功利原则（中文概述）</span></div>
+  <div class="quote-item">正义是给予每人其所应得。<span>—— 亚里士多德（中文概述，出自《政治学》《尼各马可伦理学》相关论述）</span></div>
+  <div class="quote-item">个人拥有权利，有些事是任何人或任何团体都不能对他们做的。<span>—— 诺齐克《无政府、国家与乌托邦》开篇（中文概述）</span></div>
+  <div class="quote-item">面对道德困境时，我们真正在追问的，是自己想成为什么样的人、想生活在什么样的社会。<span>—— 全书主旨（中文概述）</span></div>
+  <div class="quote-item">我们不缺立场，缺的是能把立场讲清楚、并在不利的案例上仍然守得住的那个理由。<span>—— 读书整理，非原书表述</span></div>
+</div>
+
+<div class="action-section">
+  <h3>▶ 行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>对争议用「四问法」过一遍。</strong>先问后果总量（谁受益、谁受损、能不能补偿）；再问有没有不可逾越的边界（是否有人被仅作手段）；再问规则是否人人可接受（把自己放到最不利位置还同意吗）；最后问这件事的目的究竟是什么。<em>四个答案不一致，才是真问题的开始。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>做一次「理由翻转」测试。</strong>把你昨天为某个立场给出的理由写下来，套到你不喜欢的那个同构案例上。如果结论翻转了，说明那不是理由，是立场的事后翻译——<em>一致性是道德推理唯一能自证的指标。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>用「公开陈述」筛一遍理由。</strong>假设你的理由要登在报纸上、被你影响的那个人逐字读到，你还站得住吗？<em>凡是私下说得通、公开就说不出口的理由，通常都在借用某种你不敢承认的特权。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>列一张「不可折价清单」。</strong>写下你绝不接受用效率、金额或多数票交换的东西（尊严、忠诚、承诺、身体）。<em>写下来才算边界</em>——没写下来的原则，在第一次谈判里就会被默认打折。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>做决定时保留「道德剩余」。</strong>写下「我牺牲了什么」，不要用「这是最优解」把它抹掉。<em>抹掉代价会让下一次更容易</em>，而更容易往往就是滑坡的起点。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>对「中立程序」保持一句追问。</strong>任何人说「我们只讲规则、不谈价值」，就问：这套规则默认了哪种良善生活？<em>中立从不意味着没有前提，只意味着前提没被写出来。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-06 · 《公正：该如何做是好？》（Justice: What's the Right Thing to Do?，Michael J. Sandel，Farrar, Straus and Giroux，2009；中译 朱慧玲，中信出版社，版次以实物为准）<br>
+  内容为核心命题的结构化提炼与批判性注解，非原书逐字摘录；除标注「原表述」者外，引文均为中文概述／意译。文中「四问法」「不可折价清单」为读书整理，非原书框架。<br>
+  归档：C:/Users/Administrator/WorkBuddy/Claw/定时任务-每日一学/
+</div>
+
+</body>
+</html>
