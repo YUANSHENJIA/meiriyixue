@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 四千周</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #050c0a 0%, #0d1a16 46%, #040807 100%);
+    min-height: 100vh;
+    color: #b8c4bf;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(216,184,119,0.07);
+    border: 1px solid rgba(216,184,119,0.24);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #d8b877;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 42px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #e9f0ed, #d8b877, #6a9fb5, #86a888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 4px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #91a09a;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #616e69;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #0e1a16, #050c0a);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(216,184,119,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(216,184,119,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(106,159,181,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(255,255,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #d8b877; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #6a9fb5; animation-delay: 0.2s; }
+  .branch:nth-child(3) { border-left: 4px solid #bd7a5e; animation-delay: 0.3s; }
+  .branch:nth-child(4) { border-left: 4px solid #86a888; animation-delay: 0.4s; }
+  .branch:nth-child(5) { border-left: 4px solid #9c8fb8; animation-delay: 0.5s; }
+  .branch:nth-child(6) { border-left: 4px solid #7d8c99; animation-delay: 0.6s; }
+  .branch-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #e6ece8;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(216,184,119,0.14); }
+  .b2 .branch-icon { background: rgba(106,159,181,0.14); }
+  .b3 .branch-icon { background: rgba(189,122,94,0.14); }
+  .b4 .branch-icon { background: rgba(134,168,136,0.14); }
+  .b5 .branch-icon { background: rgba(156,143,184,0.14); }
+  .b6 .branch-icon { background: rgba(125,140,153,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a4b0aa;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(216,184,119,0.44);
+  }
+  .leaf-list strong { color: #eaf0ec; font-weight: 600; }
+  .leaf-list em { color: #dcc189; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #eaf0ec; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #616e69; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c5d0ca;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(216,184,119,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #6f7c76; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(134,168,136,0.03);
+    border: 1px solid rgba(134,168,136,0.15);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #dde8dd; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(134,168,136,0.78);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #aab5af; }
+  .action-card strong { color: #eaf0ec; }
+  .action-card em { color: #dcc189; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #55615c;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 2px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🕰 2026年12月7日 · 每日一学</div>
+  <div class="book-title">四千周</div>
+  <div class="book-subtitle">你大概能活四千个星期。所有时间管理术都在承诺「做完所有事」，而这是一道在算术上就不成立的题。这本书不教你把事做完，它教你怎么接受做不完——然后第一次真正选择要做什么。</div>
+  <div class="book-author">作者：奥利弗·伯克曼（Oliver Burkeman），英国《卫报》长期心理学专栏作者，曾经营「生产力极客」博客多年，后转而清理这套东西<br>英文原版 Four Thousand Weeks: Time Management for Mortals，Farrar, Straus and Giroux（美）／The Bodley Head（英），2021，14 章<br>简体中译《四千周》，戴胜蓝 译，贵州人民出版社·未读，2022-09 初版／2026-04 修订版，ISBN 9787221172679，232 页｜定位：时间哲学随笔，非实证研究</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>问题不是你时间管理得不够好<br>而是你在用有限的生命，解一道无限的题</h2>
+    <p>四千周 ≈ 八十年 · 待办清单会自我繁殖 · 效率提高只会抬高期望水位<br>唯一的解法不是更快，而是承认做不完，然后主动选择错过什么</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>先做一道算术。</strong>八十岁 ≈ 4160 周。扣掉睡眠（约三分之一）、幼年与衰老，真正可自主支配的清醒时间不足两千周。任何以「把所有事做完」为前提的方法，都建立在一个不成立的前提上。</li>
+        <li><strong>效率陷阱：越高效，越忙。</strong>提高效率不会产生空闲，只会抬高期望水位——省下的时间立刻被新义务填满。这是全书的第一块地基，也是所有后续论证的前提。</li>
+        <li><strong>「先干活，再生活」的隐性代价。</strong>把人生切成「待处理」与「真正的生活」两段，结果是永远在准备生活。伯克曼的比喻是：你把生命当中转站，而中转站不是目的地。</li>
+        <li><strong>最反直觉的一句：接受「做不完」不是认输，而是解脱的起点。</strong>只有承认有限，选择才第一次变得可能——因为在无限选项里没有选择，只有持续的推迟。</li>
+        <li><strong>他反的是「以做完为前提」，不是「行动」。</strong>伯克曼仍主张把事情做成，仍用待办清单。这点必须说清，否则这本书极易被读成躺平的辩护词。</li>
+        <li><strong>与既有书目的分工：</strong>《搞定》(10-04) 给你系统，《最重要的事只有一件》(10-15) 给你优先级，《深度工作》(09-13) 给你注意力带宽——本书是这三者的<em>限速器</em>：它质疑「把系统做得更好」能否解决有限性本身。</li>
+        <li><strong>方法论底色要交代：</strong>随笔式综合（哲学、心理学、宗教传统、个人实验），不是研究综述。它的力量来自论证的连贯与体验的准确，不来自数据——这一点决定了它该怎么被使用。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架一 · 效率陷阱：为什么越高效越忙</div>
+      <ul class="leaf-list">
+        <li><strong>诊断句：</strong>问题不在方法层，而在目标层。目标是「做完」，而对象是无限的——再好的方法也只是把无限拆成更小的无限。</li>
+        <li><strong>帕金森定律的个人版：</strong>工作会膨胀以填满可用时间。你清空收件箱的速度，永远追不上它被填满的速度；这不是节奏问题，是结构问题。</li>
+        <li><strong>「存在性开销」：</strong>为管理待办而生的待办——分类、贴标签、迁移清单、复盘系统、挑选新工具。第二层积压常常比第一层更耗人，而且它感觉像在工作。</li>
+        <li><strong>便利的悖论：</strong>省时的技术（洗衣机、邮件、外卖、AI 助手）从未带来闲暇，而是抬高了「一个人应该能处理多少事」的基准线。工具省下的时间，被社会层面重新分配给了更高的期待。</li>
+        <li><strong>期望水位机制（本书最锋利的一处）：</strong>效率提升会被集体吸收为更高的产出标准，而不是更少的工时。这意味着<em>个体无法靠加倍努力跑赢它</em>——你只是在为一个不断上移的门槛供血。</li>
+        <li><strong>于是「管理时间」变成了道德义务：</strong>做不完被体验为个人失败，而非结构性事实。羞耻感是效率陷阱真正的燃料——它让系统性问题看起来像你的品格缺陷。</li>
+        <li><strong>断裂点：</strong>把效率批判推到极端会变成反计划、反工具，那是误读。伯克曼区分得很清楚——你可以用清单，但不能相信清单能解决有限性。</li>
+        <li><strong>适用边界：</strong>对知识工作者、照护者、自由职业者最贴切；对流水线、临床排班、外卖骑手这类「时间被外部切割」的岗位，这一框架的诊断成立，处方几乎不可用（见「主要知识点与边界」末条）。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架二 · 时间的工业化：这套焦虑不是天生的</div>
+      <ul class="leaf-list">
+        <li><strong>第一层·任务时间：</strong>农业社会的时间由事件标记——天亮、弥撒、收割、天黑。时间不是一个容器，而是一串事情的先后。</li>
+        <li><strong>第二层·钟表时间：</strong>修道院钟声与城市钟楼把时间抽象为可计量的等分单位。这一刻起，「几点」才开始有意义，「多久」才开始可比较。</li>
+        <li><strong>第三层·工厂时间：</strong>工业革命把「小时」变成可出售的商品。关键转折在这里——只有当时间可以计价，「浪费时间」这个概念才被发明出来。此前没有人会这样说话。</li>
+        <li><strong>泰勒制与效率运动：</strong>动作研究、标准工时，把人的身体拆成可优化的单元。这套逻辑在 20 世纪先搬进办公室，再搬进私人生活，最后搬进了你的手机。</li>
+        <li><strong>个人生产力的兴起：</strong>从富兰克林的日程表，到 GTD，到各类待办 App 与番茄钟——同一条逻辑向内殖民：你开始用工厂经理的眼光管理自己，并把这称为自律。</li>
+        <li><strong>后果一：注意力被切成可计费的最小单位。</strong>「无所事事」失去了合法性，任何不产出的事都需要被辩护。</li>
+        <li><strong>后果二：休息被重新定义为「为了更高产而恢复」。</strong>于是休息也带上了绩效压力——这是「明明休息了却更累」的结构性原因，不是你的休息方法不对。</li>
+        <li><strong>断裂点：</strong>这是选择性溯源的思想史随笔，不是史学考证；「工业化之前的人更自由」的浪漫化倾向，忽略了饥荒、劳役与婴儿死亡率。历史在这里是论证材料，不是证据。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架三 · 当下的失守：我们为什么逃向未来</div>
+      <ul class="leaf-list">
+        <li><strong>「中转站」结构：</strong>把现在定义为通往未来的通道，于是每一刻都在为下一刻让路——而下一刻永远不来。人生由此变成一场持续的预习。</li>
+        <li><strong>分心的真正功能：</strong>伯克曼的读法是——分心不只是注意力缺陷，而是对有限性的回避。你打开手机的那一刻，往往正是某件重要的事逼近「必须开始」的那一刻。</li>
+        <li><strong>无目的活动（atelic activity）：</strong>亚里士多德区分以结果为目的的活动（telic）与本身就是目的的活动（atelic）。散步、闲聊、无目的地读书不产出任何东西——而生活质量几乎全在这里。</li>
+        <li><strong>现代生活的 atelic 赤字：</strong>几乎所有被鼓励的活动都被装上了 KPI——读书要「年度 50 本」，旅行要出片，爱好要能变现。结果是无一处可以安放「只是做」。</li>
+        <li><strong>「留在车上」（staying on the bus）：</strong>任何有意义的事都有一个漫长、无新奇感的中段。伯克曼的建议是<em>预先接受中段必然乏味</em>，而不是在中段误判为「我选错了路」——后者是多数放弃的真实原因。</li>
+        <li><strong>「宇宙级微不足道」（cosmic insignificance）：</strong>在宇宙尺度上，你的成就终将被抹平。他主张这不是虚无，而是减负：你不需要留下痕迹才配活着。</li>
+        <li><strong>断裂点一：</strong>atelic 概念引用较松（主要借自 Kieran Setiya 对中年危机的分析），「无目的活动更幸福」缺严格实验检验，属合理直觉而非已验证结论。</li>
+        <li><strong>断裂点二：</strong>「宇宙尺度」的安慰对处于具体困境中的人可能完全无效——越是眼前有事的人，越无法从尺度感里获得解脱。这是本书最容易被高估的一段。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架四 · 有限即自由：关门的技艺</div>
+      <ul class="leaf-list">
+        <li><strong>核心反转：</strong>无限选项不是自由，是瘫痪。自由的实际形态是「甘愿关掉大部分门，然后认真走完一条」——选择的反面不是限制，是含混。</li>
+        <li><strong>JOMO（错过的快乐）：</strong>把「错过」从损失重述为条件——你本来就会错过几乎一切，问题只是<em>被动错过</em>还是<em>主动选择错过</em>。</li>
+        <li><strong>「先付自己」（pay yourself first）：</strong>借自个人理财——先把重要的时间排进日历，剩余的才交给别人分配。反过来做（等有空再去做重要的事）等于永远不做。</li>
+        <li><strong>「两件上限」：</strong>与其做无限优先级排序，不如承认一天只有两个「必须完成」的槽位，其余都是加分项。排序解决不了无限，配额可以。</li>
+        <li><strong>「成为更好的拖延者」：</strong>不是消灭拖延，而是有意识地选择拖延什么。把「暂缓」从羞耻重述为决策——你本来就要拖延，差别只在拖哪一件。</li>
+        <li><strong>「安定」（settling）：</strong>与现代文化鼓励的「保持开放」相反，他主张对少数事做出不可逆的承诺。承诺带来重量，重量带来意义——这也解释了为什么「什么都还行」的生活最难记住。</li>
+        <li><strong>断裂点一（最实质的局限）：</strong>这套处方假设你有选择权。对时间被结构性占满的人（照护者、零工、贫困家庭），「关掉一些门」听起来像奢侈而非解放。</li>
+        <li><strong>断裂点二（作者自承）：</strong>伯克曼承认自己仍在用待办清单、仍会焦虑——这是诚实，也是描述与规范之间的裂缝：他也没能完全活在自己主张的生活里。</li>
+        <li><strong>使用建议：</strong>把这一框架当<em>过滤器</em>而非日程表。它不告诉你今天做什么，它告诉你哪些事值得被拒绝——后者比前者难得多，也有效得多。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">◇</div>主要知识点与边界</div>
+      <ul class="leaf-list">
+        <li><strong>版本与结构：</strong>英文原版 2021，14 章；中译 戴胜蓝，贵州人民出版社·未读，2022-09 初版、2026-04 修订版，ISBN 9787221172679，232 页。全书无实证数据，属思想随笔＋个人实验报告。</li>
+        <li><strong>「四千周」是一道修辞算术：</strong>80 年 × 52 周 ≈ 4160 周。它不是研究结论，是一个让人<em>感到</em>有限性的装置；换算成年、月、天反而会削弱它的冲击——单位越细，越容易被当成待办管理。</li>
+        <li><strong>值得记住的三个词：</strong>efficiency trap（效率陷阱）、atelic（无目的活动）、existential overhead（存在性开销）。三个都是描述性工具，不是行动口号。</li>
+        <li><strong>与《稀缺》(06-17) 的接缝：</strong>穆来纳森讲「带宽被匮乏占满」，伯克曼讲「带宽被丰盛占满」。同一账本的两端，可对读——两种人都感觉没有时间，但解药不同。</li>
+        <li><strong>三条常见误读：</strong>①「接受有限」＝躺平不作为（他明确反对，仍主张交付）；②「反效率」＝反计划反工具（他反对的只是以「做完」为前提）；③「JOMO」＝拒绝所有机会（实际是先承诺少数，再拒绝其余）。</li>
+        <li><strong>结构性盲点：</strong>全书以中产知识工作者的处境为默认读者，对时间贫困、照护负担、多份兼职几乎无处方——这是它最实质的局限，也是把它推荐给别人时要先说明的前提。</li>
+        <li><strong>批评视角：</strong>常见两条——「诊断强于处方」（提供的多是安慰而非方法）；「论点过于普世」（时间不够是共识，重复论证多于新发现）。两条都成立，但都不否定它在<em>重述</em>这件事上的价值。</li>
+        <li><strong>读法建议：</strong>第 1、2 章（有限性与效率陷阱）是地基，必读；中间各章可跳读；关于「安定」与「宇宙级微不足道」的两章立场最强，宜带反驳读。若只读一章，读「效率陷阱」——它是所有其他论证的前提。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>◆ 金句摘录</h3>
+  <div class="quote-note">标注说明：本书原文为英文，除标注「读书整理」外，以下均为全书核心命题的中文概述／意译，非逐字引文；中译本表述另有差异，引用请以原书为准。</div>
+  <div class="quote-item">问题不在于你如何管理时间，而在于你试图在有限的时间里做完无限的事。<span>—— 全书核心命题（中文概述）</span></div>
+  <div class="quote-item">效率是有限的敌人。<span>—— 伯克曼核心论点（中文概述）</span></div>
+  <div class="quote-item">你永远到不了收件箱的底部——而那不是失败，那是条件。<span>—— 中文概述</span></div>
+  <div class="quote-item">把人生当作通往某个未来的中转站，你就永远不在自己的生活里。<span>—— 中文概述</span></div>
+  <div class="quote-item">分心常常不是注意力的问题，而是对有限性的回避。<span>—— 中文概述</span></div>
+  <div class="quote-item">便利省下的时间，总会被新的义务填满。<span>—— 中文概述</span></div>
+  <div class="quote-item">在宇宙尺度上你无足轻重——这不是绝望的理由，而是解脱的理由。<span>—— 关于「宇宙级微不足道」的论述（中文概述）</span></div>
+  <div class="quote-item">错过是必然的，唯一的选择是错过什么。<span>—— 中文概述</span></div>
+  <div class="quote-item">你不是时间不够，你是不肯承认时间有限。<span>—— 读书整理，非原书表述</span></div>
+</div>
+
+<div class="action-section">
+  <h3>▶ 行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>写「已完成的清单」，不写待办清单。</strong>每月末写下本月实际交付的 5 件事，而不是回看待办清单上还没划掉的项。<em>看见「已经做了」比盯住「还没做」更能校准期望水位</em>——前者给你真实速率，后者只给你负债。</p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>「先付自己」：把空白先排进日历。</strong>每周两小时无产出时段，设为不可协商——不可改期、不可用于补进度、不可换成「高效任务」。<em>这是唯一能对抗帕金森定律的动作</em>，因为它把时间在别人填满之前先划走了。</p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>「两件上限」。</strong>每天只允许两个「必须完成」槽位，其余任务默认降级为「加分项」。写下来，晚上只核对这两件。<em>排序解决不了无限，配额可以</em>——把清单变短靠的不是意志力，是容量声明。</p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>「关门仪式」：每季度写下主动放弃的三件事。</strong>并向至少一个人说出。<em>没被说出的放弃，会被你在某个疲惫的周四悄悄捡回来</em>——公开是承诺唯一的防腐剂。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>为长期项目预置「中途沼泽」预案。</strong>开工时就写下「第 3 个月会毫无新意，这是正常的」，并预先决定那时的应对（换场景／缩短单次时长／找同伴）。<em>多数放弃发生在中段，不是因为路错了，是因为没人预告过中段</em>。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>设「响应预算」。</strong>消息与邮件只在两个固定时段处理，其余时间默认延迟回复，并对外明说这个节奏。<em>让期待值由你设定，而不是由工具默认</em>——工具的默认值永远是「立即」，而立即是不可持续的。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-07 · 《四千周》（Four Thousand Weeks: Time Management for Mortals，Oliver Burkeman，Farrar, Straus and Giroux，2021；中译 戴胜蓝，贵州人民出版社·未读，ISBN 9787221172679）<br>
+  内容为核心命题的结构化提炼与批判性注解，非原书逐字摘录；除标注「读书整理」者外，引文均为中文概述／意译。文中「两件上限」「关门仪式」为读书整理，非原书框架。<br>
+  归档：C:/Users/Administrator/WorkBuddy/Claw/定时任务-每日一学/
+</div>
+
+</body>
+</html>
