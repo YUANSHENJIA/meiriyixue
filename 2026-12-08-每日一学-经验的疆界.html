@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 经验的疆界</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #0b0806 0%, #1a1310 46%, #070403 100%);
+    min-height: 100vh;
+    color: #bdb2a6;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(201,143,82,0.07);
+    border: 1px solid rgba(201,143,82,0.24);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #c98f52;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 42px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f0e8de, #c98f52, #7a94ad, #86a077);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 4px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #9a8e80;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #6b6157;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #17110d, #090604);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(201,143,82,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(201,143,82,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(122,148,173,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(255,255,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #c98f52; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #7a94ad; animation-delay: 0.2s; }
+  .branch:nth-child(3) { border-left: 4px solid #a8614f; animation-delay: 0.3s; }
+  .branch:nth-child(4) { border-left: 4px solid #86a077; animation-delay: 0.4s; }
+  .branch:nth-child(5) { border-left: 4px solid #9a8bb0; animation-delay: 0.5s; }
+  .branch:nth-child(6) { border-left: 4px solid #8b8378; animation-delay: 0.6s; }
+  .branch-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f0e8de;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(201,143,82,0.14); }
+  .b2 .branch-icon { background: rgba(122,148,173,0.14); }
+  .b3 .branch-icon { background: rgba(168,97,79,0.14); }
+  .b4 .branch-icon { background: rgba(134,160,119,0.14); }
+  .b5 .branch-icon { background: rgba(154,139,176,0.14); }
+  .b6 .branch-icon { background: rgba(139,131,120,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #ab9f92;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(201,143,82,0.44);
+  }
+  .leaf-list strong { color: #f2ebe2; font-weight: 600; }
+  .leaf-list em { color: #d9b389; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f2ebe2; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #6b6157; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #cabfb2;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(201,143,82,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #776c61; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(134,160,119,0.03);
+    border: 1px solid rgba(134,160,119,0.15);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #dfe8d9; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(134,160,119,0.78);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #b1a69a; }
+  .action-card strong { color: #f2ebe2; }
+  .action-card em { color: #d9b389; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #5d544b;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 2px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">📜 2026年12月8日 · 每日一学</div>
+  <div class="book-title">经验的疆界</div>
+  <div class="book-subtitle">经验被称作「最好的老师」，也被称作「傻瓜的老师」。这两种说法都对，因为它们说的不是同一种经验。马奇要问的是：历史只演一次、成功由多因叠加、故事越动听删掉的越多——在这样的条件下，我们究竟能从经验里学到什么，又错把什么当成了学到。</div>
+  <div class="book-author">作者：詹姆斯·马奇（James G. March，1928–2018），斯坦福大学商学院人力资源管理与经济学名誉教授，与赫伯特·西蒙合著《组织》（1958）、与理查德·赛尔特合著《企业行为理论》（1963），亦出版多部诗集<br>英文原版 The Ambiguities of Experience，Cornell University Press，2010，五章<br>简体中译《经验的疆界》，丁丹 译，东方出版社 2011-07，ISBN 978-7-5060-4218-5，128 页（另有 2017 精装版，ISBN 978-7-5060-8910-4，194 页）｜定位：组织学习理论论纲，非实证研究</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>经验是最好的老师<br>也是傻瓜的老师</h2>
+    <p>历史只提供一个样本 · 成功是多因叠加 · 故事越动听删掉的越多<br>真正的智慧不是记得更多，而是知道这段经验值多少分</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>先接受一个尴尬的事实。</strong>「经验是最好的老师」与「经验是傻瓜的老师」在民间智慧里同时流传，且都不是错的。前者指反复实践、反馈清晰的经验；后者指不愿或不能推理的人，靠撞墙快速上手。马奇全书的起点，就是把这个矛盾当成结构问题而非修辞问题。</li>
+        <li><strong>经验的核心缺陷不是"不够多"，而是"结构上不可读"。</strong>历史只演一次，样本量为 1 且非随机抽取；成功是多因叠加，无法识别哪一条在起作用；同一段经历可以讲成好几个互相矛盾的教训。三条加起来，经验就成了"高频率、低成本、低可信度"的知识来源。</li>
+        <li><strong>学习的真实分层：</strong>试错与模仿属于<em>低智学习</em>——不需要理解，只需复制带来回报的行为；用故事与模型解释因果属于<em>高智解释</em>——需要理解，但极易失真。前者快而盲，后者明而虚。</li>
+        <li><strong>最反直觉的一层：</strong>我们以为自己从经验中学到了"世界如何运作"，实际学到的常常是"如何讲述世界"。经验不是被记录下来的，是被叙述出来的——而叙述要服从好听、体面、能向人交代。</li>
+        <li><strong>由此推出全书的悖论：</strong>适应（optimization from experience）是新事物的敌人。你越擅长从既有经验中优化，越难产生不在样本里的东西。这与"经验使人成熟"的常识判断正好相反。</li>
+        <li><strong>马奇的立场是"有用但不完美"，不是"无用"。</strong>他明确认可经验作为老师，只是要求你先知道它的疆界在哪：稳定环境、快速反馈、可重复任务——经验近乎可靠；罕见事件、长时滞、复杂系统——经验近乎噪音。</li>
+        <li><strong>与既有书目的分工：</strong>《看不见的大猩猩》(11-21) 讲你根本没看见；《错不在我》(11-14) 讲看见了却不肯改；本书补的是第三种失败——<em>看见了、也改了，但改错了方向</em>。而《黑匣子思维》(10-28) 假设经验可读，本书恰恰在质疑这个假设。</li>
+        <li><strong>方法论底色要交代：</strong>作者自述本书是"抽样介绍代表性观点，而非全面综述"，是论纲式的思考而非实证研究。全书无数据、少案例、论证靠概念推演——这决定了它该被当作<em>诊断框架</em>，而不是操作手册。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架一 · 追求智慧：经验站在什么位置</div>
+      <ul class="leaf-list">
+        <li><strong>智慧的两个要素：</strong>一是有效适应环境（做得成），二是优雅地解释经验（说得清）。只有前者是熟练，只有后者是空谈——马奇认为智慧必须是这两件事的交汇。</li>
+        <li><strong>体验式学习（experiential learning）：</strong>从自身行动的结果中提取知识，是人类与组织默认的、几乎自动运转的学习方式。它不需要教室，也不需要理论，代价是慢且不可控。</li>
+        <li><strong>它为什么诱人：</strong>即时、具体、无需抽象、自带情绪记忆。一次真实的失败比十条统计结论更让人记住——这是它的效率来源，也是它的偏见来源。</li>
+        <li><strong>本书提出的问题不是"要不要学"，而是"它能教什么、不能教什么"：</strong>把"经验是否有用"的是非题，改写成"经验在哪些条件下可靠"的条件题。这是全书最重要的方法转换。</li>
+        <li><strong>由此定下的基调：</strong>对经验既不崇拜也不贬低，而是<em>分层定价</em>。同一个人的同一段经历，在不同任务结构下价值可以差十倍。</li>
+        <li><strong>与"学习型组织"话语的距离：</strong>马奇对当时流行的"学习＝改进"同义反复持保留态度——把学习定义成"带来更好结果的过程"，会让"学习失败"在定义上不可能存在，也就无从诊断。</li>
+        <li><strong>断裂点：</strong>"智慧"在本书里是论纲式界定，不是可测量构念。别指望从中得到"智慧评分"，能得到的是判断经验可信度的坐标轴。</li>
+        <li><strong>使用建议：</strong>把这一章当作全书的"读法说明"。若跳过它直接读方法，很容易把后面三章读成"经验无用论"。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架二 · 复制成功：低智学习的三条机制与两组问题</div>
+      <ul class="leaf-list">
+        <li><strong>两种适应模式：</strong>低智学习——复制那些"看起来带来回报"的行为，不问为什么；高智解释——先建构因果理解，再据此行动。马奇的核心判断是：<em>绝大多数组织与个人，实际运行在低智模式上</em>，而且往往有效。</li>
+        <li><strong>机制一 · 试错：</strong>行动→结果→强化或削弱。失效条件三项——反馈延迟（后果几年后才显现）、噪声过大（结果主要由运气决定）、样本稀少（同类决策一生只有几次）。三条同时成立时，试错学到的多半是迷信。</li>
+        <li><strong>机制二 · 模仿：</strong>复制成功者的可见行为。失效条件——成功者与你的初始条件不同、可见行为不是真实原因、样本里只有活下来的（幸存者偏差）。</li>
+        <li><strong>机制三 · 传承与规则：</strong>把已被验证的做法固化为惯例、流程、教条，供新人直接复制。它让组织不必每次从零学起，也让错误得以跨代继承。</li>
+        <li><strong>问题一 · 样本：</strong>历史只提供一个样本，且从不随机抽取。你观察到的成功者，是"做了这些事且成功"的人；而"做了同样的事却失败"的人不在你的视野里——分母被系统性删掉了。</li>
+        <li><strong>问题二 · 因果：</strong>成功是多因叠加的结果，且各因素相互纠缠。即使样本充足，你也很难把"哪一条真正起了作用"从中分离出来；更难的是，其中可能根本有一条叫"运气"。</li>
+        <li><strong>配偶选择的例子（书中原例）：</strong>马奇用"挑配偶"来暴露复制行为的荒谬——你可以模仿别人怎么追求、怎么相处，但你无法复制他们的处境、偏好与相遇时机。管理上的"最佳实践"移植，失败机理与此相同。</li>
+        <li><strong>效率与风险的权衡：</strong>低智学习在稳定环境中效率极高（不必建理论就能行动），在环境突变时失效极快（惯例已编码，来不及重写）。它的问题不是笨，而是<em>把环境的稳定性偷偷当成了前提</em>。</li>
+        <li><strong>断裂点：</strong>这一章是概念分析而非实证检验，"低智/高智"是理想类型，真实学习总是两者混杂。不要用它给某人贴标签，要用它判断某段经验的可读性。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架三 · 故事与模型：高智解释的双刃</div>
+      <ul class="leaf-list">
+        <li><strong>经验必须先被编码才能传播。</strong>编码只有两种格式：故事（叙事）与模型（抽象结构）。故事给大众，模型给专家；两者都在做同一件事——把混乱的多因事件，压成可传递的因果。</li>
+        <li><strong>故事的功能：</strong>把"发生了什么"整理成"因为有谁做了什么，所以结果如此"。它提供主角、动机、转折与教训，让人记得住、传得开、用得上。</li>
+        <li><strong>代价是压缩即失真：</strong>可传播性与保真度成反比。故事越好听，被删掉的复杂性越多；而被删掉的那部分，往往正是下次失败的原因。</li>
+        <li><strong>组织故事的神话主题：</strong>马奇指出，组织叙事反复调用几组"神话"——理性决策的神话（决策是权衡出来的）、层级的神话（上级更懂全局）、领导力的神话（结果取决于关键人物）。这些神话不是谎言，是<em>必要的简化</em>，代价是掩盖真实机制。</li>
+        <li><strong>真理、正义、美：</strong>一个好故事要同时满足三重价值——真实（符合事实）、公正（不冤屈人、不独揽功）、好看（有张力、有节奏）。三者经常冲突，而现实中"好看"往往压倒"真实"。</li>
+        <li><strong>诠释的灵活性（本书最锋利的一处）：</strong>同一段经历可以被讲成"坚持的胜利"，也可以被讲成"沉没成本的教训"；可以被讲成"果断止损"，也可以被讲成"半途而废"。选哪个版本，取决于讲述者此刻需要哪个。</li>
+        <li><strong>后果：</strong>组织记忆因此不只是认识性的，还是<em>道德性与政治性的</em>——谁的故事被记住，决定了谁被追责、谁被嘉奖、哪种做法被复制。经验传承本质上是权力分配。</li>
+        <li><strong>断裂点：</strong>故事的解释力无法被证伪，因此它安慰人的作用远大于指导人的作用。听完一个"复盘故事"感到释然，恰恰是它可能失真最严重的信号。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架四 · 产生新事物：适应为什么排斥新奇</div>
+      <ul class="leaf-list">
+        <li><strong>核心命题：</strong>适应是新事物的敌人。从经验中优化的机制，会系统性地把资源与注意力导向"已被验证"的方向，未验证的方向得不到投入，于是停在局部最优。</li>
+        <li><strong>机制：</strong>回报反馈 → 强化成功路径 → 熟练度上升 → 探索成本显得更高 → 更少探索。这条链条每一步都是理性的，合起来却锁死了可能性。相关文献称之为"能力陷阱"（Levinthal & March，1981，书外关联）。</li>
+        <li><strong>新事物之谜：</strong>新事物无法从既有经验中推导出来——它不是被算出来的，是被"生成"出来再被筛选的。这意味着经验在创新的起点上帮不上忙，只能在筛选环节帮忙。</li>
+        <li><strong>两条理论思路：</strong>理性选择（先想清楚再选）与适应（先做再筛选）。马奇认为现实更接近后者，但两者都不足以解释新事物从哪来——这是他保留的空白。</li>
+        <li><strong>新事物作为越轨：</strong>按定义，新事物偏离惯例，因此在组织中通常先被当作错误、违规或噪音处理。创新的第一道阻力不是技术，是<em>分类系统</em>。</li>
+        <li><strong>产生的条件：</strong>松散（slack，有余量才敢浪费）、冗余、弱连接、以及允许"愚蠢"。马奇另有一篇著名论文《愚蠢的技术》（1971，书外补充）专门主张：有意识地做不合逻辑的事，是产生新知的必要程序。</li>
+        <li><strong>新事物工程学：</strong>重点不是喊"鼓励创新"，而是设计让越轨得以存活、被记录、被复用的制度——容错边界、低成本试验、失败档案、跨部门接触面。</li>
+        <li><strong>断裂点：</strong>这一章最抽象，且论证是组织理论的推论而非创新绩效的实证。另需注意边界："允许越轨"在安全攸关领域（医疗、航空、核能）代价极高，不能平移。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">◇</div>主要知识点与边界</div>
+      <ul class="leaf-list">
+        <li><strong>版本与结构：</strong>英文原版 2010，Cornell University Press，五章（追求智慧／通过复制成功而学习／通过故事和模型来学习／产生新事物／经验的启示）。中译丁丹，东方出版社 2011-07，ISBN 978-7-5060-4218-5，128 页；2017 精装版 194 页。全书约百页，无数据、少案例。</li>
+        <li><strong>作者位置：</strong>马奇是组织理论奠基者之一（与西蒙合著《组织》1958，与赛尔特合著《企业行为理论》1963），研究横跨心理学、政治学、社会学、教育学，同时写诗。这个背景解释了本书为何"概念密度高、经验材料少"——它是理论家的论纲，不是记者的案例集。</li>
+        <li><strong>值得记住的三个词：</strong>low-intellect learning（低智学习：不解释只复制）、ambiguities of experience（经验的模糊性：样本／因果／诠释三重）、engineering novelty（新事物工程学：让越轨可存活）。三个都是诊断工具，不是行动口号。</li>
+        <li><strong>与《黑匣子思维》(10-28) 的接缝：</strong>后者主张建立"从失败中学习"的制度闭环，前提是失败可读；本书指出这个前提常常不成立——失败与成功一样，因果模糊、样本稀缺。两本合读，才是完整的经验观。</li>
+        <li><strong>与《四千周》(12-07) 的无意呼应：</strong>一本讲时间有限所以必须选择放弃，一本讲样本有限所以必须放弃"经验能教会我一切"的期待。同一类"接受边界"的论证，用在两样不同的资源上。</li>
+        <li><strong>三条常见误读：</strong>①"经验无用"（作者明确说经验是有用的老师，只是不完美）；②"这是一本复盘方法论"（它不给流程，给的是认识论诊断——告诉你怎么给经验定价，不告诉你怎么开复盘会）；③"允许越轨＝鼓励冒险"（其成立条件恰恰是低风险、可回退、有记录）。</li>
+        <li><strong>结构性局限：</strong>①分析单位是组织，个人层面的迁移需自行换算（个人样本更小、反馈更慢，结论只会更悲观）；②论述抽象、几乎不给操作步骤，实用性远低于同题材畅销书；③"适应排斥新奇"在强 A/B 测试环境中已被部分绕开，不宜当铁律；④对"如何提高解释能力"只给方向不给方法。</li>
+        <li><strong>读法建议：</strong>第 1、2 章是地基（智慧的两要素、样本与因果两组问题）；第 3 章最实用（故事为什么失真、诠释为何灵活）；第 4 章最抽象，可跳读后回看；第 5 章是收束。若只读一章，读第 2 章——它给了全书最有用的那把尺子。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>◆ 金句摘录</h3>
+  <div class="quote-note">标注说明：本书原文为英文，除标注「读书整理」外，以下均为全书核心命题的中文概述／意译，非逐字引文；中译本表述另有差异，引用请以原书为准。</div>
+  <div class="quote-item">经验是最好的老师，也是傻瓜的老师——两种说法都对，因为它们说的是不同的经验。<span>—— 全书起点的核心命题（中文概述）</span></div>
+  <div class="quote-item">我们从经验中学到的，往往不是世界如何运作，而是如何讲述世界。<span>—— 关于故事与解释的论述（中文概述）</span></div>
+  <div class="quote-item">历史只提供一个样本，而且从不抽取第二次。<span>—— 关于样本问题（中文概述）</span></div>
+  <div class="quote-item">复制成功的行为而不复制成功的处境，是学习最常见的失败方式。<span>—— 关于模仿机制（中文概述）</span></div>
+  <div class="quote-item">可传播的故事必然是简化的故事；越动听，删掉的复杂性越多。<span>—— 关于故事编码（中文概述）</span></div>
+  <div class="quote-item">同一段经验，可以讲成坚持的胜利，也可以讲成沉没成本的教训。<span>—— 关于诠释的灵活性（中文概述）</span></div>
+  <div class="quote-item">适应是新事物的敌人：你越擅长优化已知，越难遇见未知。<span>—— 第 4 章核心命题（中文概述）</span></div>
+  <div class="quote-item">智慧不是经历得多，而是解释得好，并且知道自己解释得不好。<span>—— 关于智慧的两个要素（中文概述）</span></div>
+  <div class="quote-item">组织记忆靠规则与故事，两者都会撒谎，只是方式不同。<span>—— 读书整理，非原书表述</span></div>
+</div>
+
+<div class="action-section">
+  <h3>▶ 行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>决策前写下预期，事后对照。</strong>任何重要决定，落笔写下「我预期三个月后会发生什么」。<em>没有事先记录的预测，事后一定会被解释替换</em>——记忆会自动向结果靠拢，让你误以为早就料到了。</p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>给经验分级，只让 A 级进结论。</strong>A 级：多次重复＋即时反馈（开车、做饭、日常谈判）；B 级：一次经历＋因果清晰；C 级：一次经历＋因果模糊（换城市、创业、重大职业选择）。<em>C 级经验只能当假设，不能当结论</em>。</p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>复盘分三栏写。</strong>第一栏「发生了什么」（只写可观察事实，不写评价）；第二栏「我当时怎么解释」；第三栏「还有什么解释」——<em>第三栏至少写两条</em>，否则你不是在复盘，是在给自己写剧本。</p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>主动去找「沉默的一半样本」。</strong>同类决策里失败的人、放弃的人、没被报道的人。成功案例给你故事，失败案例给你条件。<em>分母不在你的视野里，这是经验最系统性的谎言</em>。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>给每条经验得来的规则写「失效条件」。</strong>在规则旁边直接写：什么情况下这条不再适用（环境变了？反馈变慢？样本变少？）。半年回看一次。<em>没有失效条件的规则，迟早会变成教条</em>。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>每季度做一次「低风险越轨」。</strong>在可回退、代价小的范围内，做一件没有明确理由、不在计划内的新事，并记录结果。<em>这是唯一能制造「样本外经验」的动作</em>——纯靠优化既有经验，永远遇不到新东西。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-08 · 《经验的疆界》（The Ambiguities of Experience，James G. March，Cornell University Press，2010；中译 丁丹，东方出版社 2011-07，ISBN 978-7-5060-4218-5，128 页）<br>
+  内容为核心命题的结构化提炼与批判性注解，非原书逐字摘录；除标注「读书整理」者外，引文均为中文概述／意译。「能力陷阱」「愚蠢的技术」为作者其他文献的概念，已在文中标明属书外补充。<br>
+  归档：C:/Users/Administrator/WorkBuddy/Claw/定时任务-每日一学/
+</div>
+
+</body>
+</html>
