@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 洞见</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #04050a 0%, #101420 46%, #030407 100%);
+    min-height: 100vh;
+    color: #adb2bd;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(143,184,201,0.07);
+    border: 1px solid rgba(143,184,201,0.26);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #8fb8c9;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #eef1f4, #8fb8c9, #c9a15c, #a08ac0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #8d939f;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #626773;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #101420, #04050a);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(143,184,201,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(143,184,201,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(201,161,92,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(255,255,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #8fb8c9; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #c9a15c; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #c8796a; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #a08ac0; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #7ba6a0; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8f9b7a; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #e9ecf1;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(143,184,201,0.13); }
+  .b2 .branch-icon { background: rgba(201,161,92,0.14); }
+  .b3 .branch-icon { background: rgba(200,121,106,0.14); }
+  .b4 .branch-icon { background: rgba(160,138,192,0.14); }
+  .b5 .branch-icon { background: rgba(123,166,160,0.14); }
+  .b6 .branch-icon { background: rgba(143,155,122,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a6abb5;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(143,184,201,0.40);
+  }
+  .leaf-list strong { color: #eef1f4; font-weight: 600; }
+  .leaf-list em { color: #d0b487; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #eef1f4; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #626773; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c4c9d3;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(201,161,92,0.28);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #6b707c; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(143,184,201,0.03);
+    border: 1px solid rgba(143,184,201,0.15);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #dce8ee; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(143,184,201,0.78);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #a6abb5; }
+  .action-card strong { color: #eef1f4; }
+  .action-card em { color: #d0b487; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #545a66;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">👁 2026年12月14日 · 每日一学</div>
+  <div class="book-title">洞见</div>
+  <div class="book-subtitle">从科学到哲学，打开人类的认知真相。你以为自己在看世界，其实你在读一张由感觉写的批注：红色是「要」、灰色是「躲」、重要是「与我有关」。赖特要问的是一个很锋利的问题——如果感觉从不负责描述世界，只负责驱动行为，那么「我确信」这件事，还有多少证据价值？全书用演化心理学逐条对上佛学的几个论断：苦、无我、空，以及正念如何把「感觉」与「反应」拆开。</div>
+  <div class="book-author">作者：罗伯特·赖特（Robert Wright），美国科学记者与评论者，《新共和》前高级编辑、Slate 创始编辑之一，长期为《纽约客》《大西洋月刊》《时代》撰稿；2009 年被《外交政策》评为「全球百位思想家」之一。曾在普林斯顿大学、宾夕法尼亚大学任访问教职，并在纽约协和神学院任访问教授——中文版宣传语称其为「普林斯顿大学进化心理学教授」，属营销性表述，其本职是写作与评论，不主持实验<br>英文原版 Why Buddhism is True: The Science and Philosophy of Meditation and Enlightenment，Simon & Schuster，2017-08-08，320 页，ISBN 978-1-4391-9545-1；平装 2018-05，336 页，ISBN 978-1-4391-9546-8<br>简体中文版《洞见：从科学到哲学，打开人类的认知真相》，宋伟 译，北京联合出版公司（联合读创出品）2020-08，精装，300 页（部分馆藏著录 320 页），ISBN 978-7-5596-3616-4，78 元<br>定位：<em>世俗化</em>的佛学与演化心理学对读，作者自称非佛教徒，明确剥离轮回、神通、业力等超自然主张；<em>不是</em>宗教护教书，也<em>不是</em>冥想操作手册</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>感觉不是关于世界的报告，是关于你利益的批注</h2>
+    <p>自然选择造感觉，不是为了让你看见真相，是为了让你趋利避害——所以感觉越强，不等于事情越重要，只等于「与基因利益越相关」<br>→ 于是「苦」是默认状态（满足的动物会停止行动），「我」是一个找不到的控制中心，「空」是感觉投射出去的本质被收回<br>→ 全书四段：感觉（ch1–4）→ 无我（ch5–9）→ 空与本质（ch10–13）→ 觉醒与自由（ch14–16）</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>先把问题换掉。</strong>争论「佛学是不是真的」，多数时候是在争一个无法裁决的形而上命题。赖特换了一个可讨论的问题：佛学关于<em>心智如何运作</em>的几条论断——苦、无我、空、正念——能不能和演化心理学对上。这是全书的方法论开关：把信仰问题降级为机制问题。</li>
+        <li><strong>核心命题一：感觉不是对世界的描述，是对世界的赋值。</strong>看见一只老虎，你经验到的不是「大型猫科动物」，而是「危险」。恐惧不含关于老虎的信息，只含关于<em>你该怎么办</em>的信息。赖特由此说感觉是「幻觉」——不是不存在，而是不提供关于外部世界的准确信息。</li>
+        <li><strong>核心命题二：自然选择的基线是不满足。</strong>满足的动物会停止行动，停止行动的动物会被淘汰。所以「快乐」被设计成短暂的诱饵，而不是可以久留的终点。佛学把这叫「苦」（dukkha），赖特把它翻译成一句工程语言：默认状态就是不满足，这不是故障，是设计。</li>
+        <li><strong>核心命题三：没有一个「我」在指挥。</strong>注意这个说法的准确含义——不是「你这个人不存在」，而是「不存在一个恒常、统一、位于中心的控制者」。有的是许多专门模块在竞争上台，而「我决定了」常是对已经发生之事的追认。</li>
+        <li><strong>核心命题四：「空」不是虚无，是没有不依赖条件的内在本质。</strong>你经验到的「这很重要」「这很美」「这很讨厌」，是感觉投射到对象上的本质，不是对象的属性。空不是把世界清空，是把<em>你加进去的那一层</em>取下来。</li>
+        <li><strong>核心命题五：自由不是控制感觉，是在感觉与反应之间插进一道缝。</strong>你无法命令愤怒消失，但你可以让「愤怒」从一道命令降级为一个事件：胸口紧、脸热、想说话。这一降级就是全书要交付的那件东西。</li>
+        <li><strong>方法要先说清：这是相容性论证，不是证明。</strong>赖特的写法是「佛学的这条主张，与演化心理学的这些发现对得上」。相容不等于为真——两边都可能错，且「对得上」本身可能只是框架的弹性足够大。把本书当<em>假说地图</em>，不当<em>结论证书</em>。</li>
+        <li><strong>与《我们为什么会犯错》（12-13）的接缝。</strong>那本说：你无法靠内省发现「我错了」，因为错感与对感共用一套感觉。本书往前追了一层：那套感觉的原料，是自然选择写进去的赋值。前者讲确信不可自查，后者讲确信的原料本就不负责真实。</li>
+        <li><strong>与《当下的力量》（05-12）、《清醒地活》的分工。</strong>那两本给的是灵修式断言——「观察你的念头」，理由常常不可检验。本书的独特处，是给「观察」配上了演化机制和可复现的实验线索；代价是把一个修行传统压缩成机制说明，丢掉了它对「苦」的伦理追问。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　感觉：一台为繁衍设计的赋值器（ch1–4）</div>
+      <ul class="leaf-list">
+        <li><strong>起点不是理论，是膝盖痛。</strong>赖特在十日静修里被要求「观察疼痛」，却发现痛有两层：一层是 raw sensation（热、跳、压），另一层是对它的抗拒（「不要痛」「怎么会痛」）。痛可以不变，苦可以变——这是全书第一个可被任何人当场验证的观察。</li>
+        <li><strong>感觉（feeling tone）的功能不是通知，是排序。</strong>它为每个知觉贴上「趋／避／中性」的标签，让身体先动、认知后补。所以感觉的精度要求极低——它只需要分得清「对我有利」和「对我不利」，不需要分得清「真」和「假」。</li>
+        <li><strong>「感觉何时为幻觉」的确切含义。</strong>三个候选解释里赖特取的是最平实的一个：感觉不表征外部世界，只表征「与我的利害关系」。它不是错误的地图，它根本不是地图——它是导航指令。</li>
+        <li><strong>一个可自测的推论。</strong>如果感觉的强度对应的是演化权重而非客观后果，那么被点赞、被无视、被当众纠正所引发的强度，就该远大于它实际的后果。日常经验的错配不是你不成熟，是这台仪器的量程本来就这么设的。</li>
+        <li><strong>快乐跑步机的机制。</strong>多巴胺系统奖励的是<em>预期与追逐</em>，不是达成。达成之后迅速回落，于是你必须再追。这不是意志薄弱，是系统只对「差值」敏感——一个恒定的好状态，在生物学上等于没有信号。</li>
+        <li><strong>把第一圣谛翻译成机制语言。</strong>「苦」不是「人生很惨」，是「不满足是默认状态，满足是短暂例外」。这个翻译的收益是可操作：你不再问「怎样才满足」，而问「哪个模块正在要求满足」。</li>
+        <li><strong>「狂喜」的陷阱，作者专门写过一章。</strong>静修中出现的极乐、光、合一感，很容易变成新的执着对象——你在追求一个更高级的感觉，仍在同一台机器里。赖特明确说：内观的目的不是制造好感觉，是看清感觉的制造过程。</li>
+        <li><strong>这一框架的实用推论，比「想开点」硬得多。</strong>改变行为的杠杆不在说服自己，而在改变感觉的强度：切断触发（环境设计）、延迟（时间贴现反转）、命名（把感受转成语言，降低杏仁核反应）。这三条正好对应本书、福格模型与正念训练的交叉点。</li>
+        <li><strong>边界：感觉不该被关掉。</strong>没有赋值系统的生物无法在真实时间里行动——这正是《笛卡尔的错误》（12-02）里那些前额叶损伤病人的处境。目标是「看见赋值」，不是「取消赋值」；追求无情，是把手段当成了终点。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　无我：模块、缺席的 CEO 与解释器（ch5–9）</div>
+      <ul class="leaf-list">
+        <li><strong>佛学的分析路径：五蕴里没有一项是「我」。</strong>色（身体）、受（感觉）、想（辨识）、行（意志活动）、识（了别）——逐项看，每一项都是过程，都能被观察，因此都不是那个「在观察的我」。赖特把这套分析当成一份待验证的清单，而不是教义。</li>
+        <li><strong>神经科学的对应物：裂脑研究里的「解释器」。</strong>加扎尼加（Gazzaniga）的经典发现是，左半球会为右半球驱动的行为现场编一个合理解释——而且不标注「这是编的」。这正是《我们为什么会犯错》里「编造」那一章的上游机制：叙事连续性优先于准确性。</li>
+        <li><strong>模块心智：大脑是一个竞争场，不是一间办公室。</strong>不同模块各自带着目标上台，情绪强度决定谁抢到麦克风。你不是「选择了愤怒」，而是愤怒的模块先占了舞台，然后「你」才出现并为它说话。</li>
+        <li><strong>CEO 隐喻的破产。</strong>直觉上有个「我」坐在指挥席上审批冲动；但实验与临床观察都指向另一幅图景：决定在意识之前已成形，意识接到的是一份<em>事后通报</em>。这不是说人不负责，而是说「谁在负责」的答案比想象中模糊。</li>
+        <li><strong>「意志力」的问题。</strong>如果自我是模块集合，那么意志力就不是一块会耗尽的电池，而是模块之间的相对权重。这解释了那个反复出现的经验：环境不变时，「下决心」总是在几周内失效——你改的是通报，没改权重。</li>
+        <li><strong>想法如何自我思考。</strong>念头不是被你想出来的，是它自己出现的；你能选择的只有「跟不跟」。这是全书最可操作的一句：把「我在想一件糟糕的事」换成「一个糟糕的念头出现了」，主语一换，责任与恐惧同时降级。</li>
+        <li><strong>「我」的感觉是最顽固的那个模块。</strong>它把「我的」焊成「我」：我的观点、我的专业、我的孩子、我的判断。于是批评意见不再被处理为信息，而被处理为攻击——这也解释了本书与《错不在我》（11-14）为什么必须一起读。</li>
+        <li><strong>与《笛卡尔的错误》（12-02）的接缝。</strong>那本证明情绪是理性的必要条件（没有情绪的人无法决策）；这本进一步说，情绪是「谁在说话」的证据——判断常常不是你在做，是某个模块在赋值，你只是它的发言人。</li>
+        <li><strong>边界：模块是解释框架，不是解剖实体。</strong>脑里没有一个个小人。把「模块」当成有边界、有意图的实体，是把这个隐喻实体化——这一步跨过去，就从心理学滑进了神话。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　空与本质：想法、投射与「没有杂草的世界」（ch10–13）</div>
+      <ul class="leaf-list">
+        <li><strong>本质（essence）的心理学。</strong>人自动把类别当成有内在本质：「这是真正的爵士」「这才是男子汉」「这药没用」。本质不是观察到的属性，是被感觉注入的属性——你感到它「就该这样」，于是你以为看见了它的内核。</li>
+        <li><strong>「空」的正确读法。</strong>不是「什么都没有」，而是「没有不依赖条件、不依赖观察者的内在本质」。这与中观「缘起性空」同向，但作者只取心理学可操作的那一半：本质感可以被观察、被松开。</li>
+        <li><strong>「没有杂草的世界」这一章的核心。</strong>杂草不是物种属性，是「长错地方」的关系判断——同一株植物在花园里是入侵者，在山坡上是植被。美、无聊、重要、冒犯，结构相同：都是位置与关系的函数被体验成了对象的属性。</li>
+        <li><strong>投射有实验证据，不只靠内省。</strong>价格标签改变同一款酒的口感评分与愉悦相关脑区活动（Plassmann 等 2008 的经典设计）；预期不是事后修饰评价，而是<em>改变体验本身</em>。这为「本质由感觉注入」提供了最干净的一条外部支持。</li>
+        <li><strong>空与审美的关系，是本书最容易被忽略的一段。</strong>本质消退之后，世界不是变灰，而是变得更细：你开始看见纹理、条件、来路。作者的回答其实是：<em>去魅不产生冷漠，产生分辨率。</em></li>
+        <li><strong>风险：从「本质是投射」滑到「价值全是虚构」。</strong>这是本书最容易被误用的地方。赖特给的刹车是一句话：感觉<em>作为体验</em>仍然真实，只是<em>作为世界描述</em>不权威。两句话拆开，才不会滑成「所以什么都无所谓」。</li>
+        <li><strong>与《思考快与慢》（03-14）的分工。</strong>那本给的是偏差清单——锚定、可得性、损失厌恶；这本给的是偏差的燃料——情绪赋值。清单告诉你哪里会错，燃料解释了为什么明知会错还照错。</li>
+        <li><strong>与《我们赖以生存的隐喻》的接缝。</strong>那本讲概念结构如何被身体经验塑形；这本讲价值结构如何被感觉塑形。两者合起来，才是一条从身体到信念的完整链条。</li>
+        <li><strong>边界：证据的文化局限。</strong>本质主义研究多在西方样本上做，跨文化差异不小；而「空」的体验报告高度依赖内省语言，很难跨传统校准——作者引用禅修者的描述作例证时，实际是在引用一类<em>报告</em>，不是一类<em>数据</em>。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　觉醒与自由：把感觉与反应拆开（ch14–16）</div>
+      <ul class="leaf-list">
+        <li><strong>自由的定义被改写。</strong>不是「想做什么就做什么」——那仍然是模块驱动，只是驱动得顺利。本书的自由是负向的：不被下一个感觉立刻带走。这个定义可检验，因为它表现为<em>延迟</em>。</li>
+        <li><strong>机制：把感觉从命令降级为事件。</strong>同一阵焦虑，在前一种读法里是「我必须马上处理」，在后一种读法里是「胸口有一股紧、呼吸变浅」。内容没变，权限变了——正念做的就是这个权限调整。</li>
+        <li><strong>「不反应」不是压抑，两者方向相反。</strong>压抑是按住表达、保留驱动，事后更紧；观察是让驱动在注视下失去燃料，事后更松。判据很实用：做完之后，你是更紧了还是更松了。</li>
+        <li><strong>三阶最小练习。</strong>识别（这是感觉，不是事实）→ 定位（在身体哪里、什么质地）→ 不跟随（等它衰减）。这是全书能落到日常的最小单元，也是唯一不需要信仰前置的部分。</li>
+        <li><strong>结果的现实预期。</strong>不是永久平静。赖特自述仍在生气、仍被触发，差别是恢复时间变短、被带走的距离变短。把目标设成「不再生气」，等于给自己造了一个必然失败的新指标。</li>
+        <li><strong>道德的推论，要点在两句话之间。</strong>如果道德愤怒也是模块输出，那么「我很愤怒，所以我对」这条推理断了；但「所以道德都是假的」同样断。正确的位置是第三句：<em>愤怒是信息，不是论据。</em></li>
+        <li><strong>书末的外推要打折。</strong>作者推测广泛的正念实践可能削弱部落本能、缓解政治极化。这是推测，不是发现——社会层面的证据几乎为零，而且「让所有人更觉察」本身就是一个无法实施的干预。</li>
+        <li><strong>与《自控力和压力做朋友》（12-09）的对照。</strong>那本说「你如何解释压力，会改变生理反应」；这本说「你如何解释感觉，会改变行为」。同一类 appraisal 机制，一个朝外（压力源），一个朝内（感受本身）。</li>
+        <li><strong>边界：正念不是无害的。</strong>对创伤史、解离倾向的人，闭眼「观察痛苦感受」可能触发闪回或解离；冥想不良反应已有系统综述的个案报告。作者几乎不谈这一层——这是本书安全边界上最实用的一处空缺。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>框架⑤　边界：书名是修辞，证据要分层</div>
+      <ul class="leaf-list">
+        <li><strong>书名为什么危险。</strong>「Why Buddhism is True」是修辞。副标题把它限定在「冥想与觉醒的科学与哲学」；作者自称不是佛教徒，明确剥离轮回、神通、业力，只取自然主义的那部分。所以「佛学为真」不是全书论点，把它当论点反驳或当论点引用，都是误读。</li>
+        <li><strong>论证类型：相容性（consilience），不是证明。</strong>「佛学的这条主张与演化心理学对得上」既不证明佛学，也不证明演化心理学；两边都可能错，而「对得上」还可能只是框架弹性足够大。读它要一直带着这句：相容是邀请，不是结论。</li>
+        <li><strong>证据要分层，别一锅端。</strong>较强：感觉的赋值功能、情绪对判断的污染、本质主义倾向、模块化心智的一般框架。中等：正念对焦虑与抑郁复发的效应（MBCT 有随机对照试验，但主动对照与盲法极难做）。较弱：神经影像的因果主张、「冥想改变大脑结构」的长期结论——多为横断面、样本小、方向不明。</li>
+        <li><strong>反例与风险：书里几乎不谈。</strong>冥想的不良反应（焦虑升高、解离、创伤闪回）在 2017 年后的综述里已有成体系的个案报告；「观察疼痛」这套指令，在有创伤史的人身上可能变成再体验。这不是否定全书，是给它加一条使用说明。</li>
+        <li><strong>三个概念风险，各配一句刹车。</strong>「无我」被读成「人格解体」——刹车：它否定的是恒常控制中心，不是你的经验与责任；「空」被读成「虚无」——刹车：取下的是投射，不是世界；「感觉是幻觉」被读成「情绪无用」——刹车：幻觉指不表征外部世界，不指没有功能。</li>
+        <li><strong>作者身份的夸大，影响证据权重。</strong>中文宣传称「普林斯顿大学进化心理学教授」，其本职是科学记者与评论者，曾在普林斯顿、宾大任访问教职。这不否定内容，但决定了本书的性质：<em>高质量的二手综合</em>，不是一手研究。</li>
+        <li><strong>时代缺口：2017 年的诊断，2026 年的病情。</strong>书里说感觉驱动行为；今天推荐算法与短视频正是这套机制的工业化放大器——它比你更懂你的赋值函数，并且按它来投喂。诊断因此更成立，处方却更贵：静修要对抗的，是一个专门劫持注意力的产业。</li>
+        <li><strong>文化局限：正念已被去宗教化，也被商品化。</strong>「放下执念」对结构性困境（贫困、照护负担、歧视）几乎无处方；把「觉察」讲给一个没有余裕的人，容易变成把结构问题私人化——这一条与《四千周》（12-07）、《自控力和压力做朋友》共享同一处弱点。</li>
+        <li><strong>一句总评。</strong>它最好的部分，是「感觉不是关于世界的报告」这一刀——干净、可验、能立刻改变一次争吵的走向；最弱的部分，是把一个修行传统压缩成机制说明，代价是丢了它关于「苦」的伦理维度：为什么有些苦不该被平静地接受。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原文为英文，以下除标明「读书整理」者外，均为中文概述／意译，非逐字直译；引用时请以原文核对。</div>
+  <div class="quote-item">自然选择不关心你是否幸福，它只关心你是否做了它要你做的事。<span>中文概述 · 全书总纲</span></div>
+  <div class="quote-item">感觉不是对世界的描述，是对世界的赋值。<span>中文概述 · 第三章</span></div>
+  <div class="quote-item">痛是一支箭，对痛的抗拒是第二支箭。<span>中文概述 · 作者借佛经譬喻解释「苦」的构成</span></div>
+  <div class="quote-item">没有一个你在指挥，只有一群模块在竞争上台。<span>中文概述 · 第五至七章</span></div>
+  <div class="quote-item">念头不是你想出来的，是它自己出现的；你能选的只是跟不跟。<span>中文概述 · 第八章</span></div>
+  <div class="quote-item">「空」不是没有东西，是没有不依赖条件的东西。<span>中文概述 · 第十一章</span></div>
+  <div class="quote-item">杂草不是一种植物，是一个位置判断。<span>中文概述 · 第十二章</span></div>
+  <div class="quote-item">自由不是能控制感觉，是能在感觉与反应之间停一下。<span>中文概述 · 第十四章</span></div>
+  <div class="quote-item">看清感觉的机制，不是为了没有感觉，是为了不再把感觉当成真相。<span>读书整理</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>每天十分钟「命名感觉」。</strong>焦虑、想刷手机、想反驳——先说出「这是 X 的感觉」，不评价、不解决、不解释。命名的目的不是让它消失，是把主语从「我」换成「有一个」。</p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>用「90 秒规则」对付冲动。</strong>冲动峰值通常在 1–2 分钟内衰减。先不动，只观察它在身体的哪个位置（胸、喉、腹），什么质地（紧、热、空）。多数冲动会自己降级——<em>你不需要赢它，只需要等它。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>把判断拆成「事实／赋值」两栏。</strong>写下那句话，然后问：哪些部分可被第三方核对，哪些部分是我的感觉？只对第一栏争论，第二栏只做描述。<em>这一栏分界能省掉大半无效争吵。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>用模块语言替换身份语言。</strong>不说「我拖延」「我就是脾气差」，说「现在有个逃避的模块在说话」「有个想赢的模块被激活了」。身份化的判断无法修改，模块化的描述可以谈判。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>把冥想的 KPI 从「平静」改成「看见」。</strong>今天有没有在某个瞬间发现「哦，这是感觉不是事实」——有，就算成功。追求特殊体验，是又给自己设了一个会被同一台机器劫持的目标。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>强烈道德愤怒时，先问归属。</strong>这个愤怒在保护谁的地位、哪一边的归属、哪一种自我形象？问完再决定要不要表达。<em>愤怒是信息，不是论据</em>——它告诉你有什么被威胁了，不告诉你对方错了。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-14 · 洞见（Why Buddhism is True）<br>
+  单人份阅读时长约 300 分钟（简中 300 页；建议顺序：ch1–4 感觉 → ch5–9 无我 → ch14–16 自由 → ch10–13 空与本质，先拿到可操作的部分，再回头处理形而上的一半）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
