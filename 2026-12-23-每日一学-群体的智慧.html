@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 群体的智慧</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #14100a 0%, #1d1710 46%, #0a0705 100%);
+    min-height: 100vh;
+    color: #b8ae9f;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(242,181,58,0.08);
+    border: 1px solid rgba(242,181,58,0.30);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #f2b53a;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f7ecd2, #f2b53a, #63c7dd, #e8836a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #b3a795;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #857b6d;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #f2b53a; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #2a2114, #14100a);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(242,181,58,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(242,181,58,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(99,199,221,0.12); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff9ec; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(255,250,240,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #f2b53a; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #63c7dd; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #e8836a; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #93c98d; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #b79cff; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #94a3ad; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #fbf3e3;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(242,181,58,0.14); }
+  .b2 .branch-icon { background: rgba(99,199,221,0.14); }
+  .b3 .branch-icon { background: rgba(232,131,106,0.14); }
+  .b4 .branch-icon { background: rgba(147,201,141,0.14); }
+  .b5 .branch-icon { background: rgba(183,156,255,0.14); }
+  .b6 .branch-icon { background: rgba(148,163,173,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #b7ad9e;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(242,181,58,0.42);
+  }
+  .leaf-list strong { color: #fbf3e3; font-weight: 600; }
+  .leaf-list em { color: #f2b53a; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #fbf3e3; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #857b6d; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #d8cfbf;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(242,181,58,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #8c8273; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(242,181,58,0.035);
+    border: 1px solid rgba(242,181,58,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #fbf3e3; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(242,181,58,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #b7ad9e; }
+  .action-card strong { color: #fbf3e3; }
+  .action-card em { color: #f2b53a; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #6f675b;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🐝 2026年12月23日 · 每日一学</div>
+  <div class="book-title">群体的智慧</div>
+  <div class="book-subtitle">The Wisdom of Crowds：Why the Many Are Smarter Than the Few and How Collective Wisdom Shapes Business, Economies, Societies and Nations——群体并不天然聪明，也不天然愚蠢；当意见多样、判断独立、决策分散，并且存在把私人判断聚合成集体答案的机制时，个体的误差会相互抵消，集体判断可以超过其中最聪明的人；一旦模仿、同质、集权或情绪取代了独立判断，群体就会从智慧机器变成愚蠢放大器。</div>
+  <div class="book-author">作者：詹姆斯·索罗维基（James Surowiecki），美国《纽约客》杂志财经专栏作家（The Financial Page 专栏），本书最初的思想即发表于该刊金融专栏。本书为<em>记者式论证的通俗社科</em>，以跨领域案例与二手研究串联论点，<em>不是</em>系统综述，也<em>不是</em>「群众永远正确」的宣言<br>英文原版：The Wisdom of Crowds，Doubleday，2004-05，336 页，ISBN 978-0-385-50386-0<br>简体中文版（同书两名）：《群体的智慧：如何做出最聪明的决策》，王宝泉 译，中信出版社，2010-10，315 页，33.00 元，ISBN 978-7-5086-2224-8；《百万大决定：世界是如何运作的？》，孟永彪 译，中国社会科学出版社，2007-03，192 页，24.00 元，ISBN 978-7-5004-5259-1<br>定位：<em>群体判断的条件清单与设计手册</em>；<em>不是</em>「三个臭皮匠顶个诸葛亮」，也<em>不是</em>「专家一无是处」</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>群体何时比最聪明的人更聪明：四个条件，三类问题，五种失灵</h2>
+    <p>一句话主旨：群体的智慧不是「人多力量大」，而是一组严格条件同时成立时的涌现结果——多样、独立、分散、可聚合；条件被破坏，群体就会变得比个体更蠢<br>三条主线：<b>四个条件</b>（意见多样 / 独立判断 / 决策分散 / 有效聚合）→ <b>三类问题</b>（认知 / 协调 / 合作）→ <b>五种失灵</b>（同质 / 中心化 / 分割 / 模仿 / 情绪化）<br>总公式：<b>多样私人信息 + 独立判断 + 本地知识 + 聚合机制 = 误差相互抵消的集体判断</b>；不是「相信群众」，而是「设计出让分散信息进入决策的结构」<br>底色：不是「多数人总是对的」，而是<b>在什么条件下、对什么问题、用什么方式聚合，群体才值得相信</b></p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>在条件成立时，一群人的集体判断可以优于其中任何一个人，甚至优于专家；但这是有条件的结论——「群体智慧」是设计结果，不是人群的天然属性。</li>
+        <li><strong>书名与问题。</strong>英文原名 The Wisdom of Crowds，正面回应「群体=乌合之众」的传统（麦凯 1841《大众错觉与群体狂热》、勒庞《乌合之众》）；索罗维基问的是：为什么有时候 many are smarter than the few？</li>
+        <li><strong>核心命题一：四个条件。</strong>意见多样性、独立性、分散化、聚合机制——它们不是道德主张，而是类似实验条件的设计参数，缺一项，结论就不成立。</li>
+        <li><strong>核心命题二：三类问题。</strong>认知问题（世界是什么样、会发生什么）、协调问题（如何各行其是而不相撞）、合作问题（没有中心强制时如何产生信任与互惠）；不同问题需要不同的「聪明」标准与工具。</li>
+        <li><strong>核心命题三：关键不是「人多」，而是「误差不同向」。</strong>群体判断之所以准，是因为每个人的误差方向不同，聚合后正负抵消；一旦所有人的错误同向，人数越多错得越整齐。</li>
+        <li><strong>核心命题四：聚合方式决定命运。</strong>价格、投票、均值、中位数、预测市场、评审排序，都是把私人判断转成公共判断的算法；没有聚合机制，一千个聪明判断只是一千个声音。</li>
+        <li><strong>核心命题五：市场是群体智慧最纯粹也最脆弱的实验场。</strong>条件满足时，价格是信息的聚合器；独立性崩塌（羊群、模仿、泡沫）时，同一个市场也能变成疯狂的放大器（第 11 章）。</li>
+        <li><strong>一条机制链。</strong>多样私人信息 + 独立判断 → 误差不完全相关 → 聚合后相互抵消 → 集体估计逼近真实值；反过来，模仿 / 中心化 / 同质化 → 误差变成同向 → 聚合反而放大偏差。</li>
+        <li><strong>一句总评与边界。</strong>它有极好用的四条件清单和迷人的案例，但本质是记者式论证、以成功案例为主；把它当「设计框架」而不是「群体必然聪明」的证明，才不会读偏。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　四要素：群体智慧成立的四个条件（第 1–4 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（第 1–4 章）。</strong>第 1 章给出现象：群体估得准；第 2–4 章拆出条件：多样性、独立性、分散化与聚合。这是全书的「四要素」总纲。</li>
+        <li><strong>条件一「意见多样性」。</strong>每个人拥有部分私人信息，或对同一事实有不同解读；即使所有人都知道同样的事实，不同的解释框架本身也是信息。</li>
+        <li><strong>多样性为何重要。</strong>面对未知问题，没人知道哪条信息是对的；多样性让不同假设同时在场，避免整群人带着同一个盲点出发（第 2 章以「蜜蜂的舞姿」等例子说明信息分散的价值）。</li>
+        <li><strong>条件二「独立性」。</strong>个体判断不受周围人判断的影响，不靠模仿与从众；这是误差能够相互抵消的前提。</li>
+        <li><strong>独立性的敌人。</strong>信息级联（看到前面的人怎么做就跟着做）、模仿、羊群、权威效应；它们让信息来源同源、错误方向一致，群体再大也只是重复同一个判断。</li>
+        <li><strong>条件三「分散化」。</strong>决策权分散，让拥有本地知识（local knowledge）与专长的人在自己那一块作判断；没有单一中心掌握全部信息。</li>
+        <li><strong>分散化的理由。</strong>大量关键知识是具体的、默会的、容易失真的（一线门店、前线医生、当地司机）；层层上报到中心后只剩摘要，中心再聪明也无法还原细节。</li>
+        <li><strong>条件四「聚合」。</strong>存在把私人判断转成集体结果的机制——市场价格、投票、均值／中位数、预测市场、独立评审排序；聚合规则本身也会激励或扭曲「说真话」。</li>
+        <li><strong>四条的关系。</strong>前三条管「输入质量」（信息独立、来源多样、贴近现场），第四条管「输出转换」；缺任何一条，群体智慧都会退化成群体噪音或群体疯狂。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　三类问题：认知、协调与合作（第 5–6、10–12 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>作者把群体要处理的问题分成三类——认知（cognition）、协调（coordination）、合作（cooperation）；「群体聪明」在不同问题上有不同含义，也需要不同机制。</li>
+        <li><strong>认知问题。</strong>问「世界是什么样／未来会怎样」——估牛重、猜豆数、预测票房与选举；答案是事实命题，可被现实检验，适合用独立估计的聚合。</li>
+        <li><strong>认知问题的工具。</strong>均值／中位数、预测市场（艾奥瓦电子市场、好莱坞证券交易所、企业内部预测市场）、德尔菲法；关键是让分散在个人手里的信息进入价格或估计。</li>
+        <li><strong>协调问题。</strong>问「我们如何各自行动又不互相撞车」——交通、行人流、统一标准、货币、语言习惯；重点不是发现真值，而是形成稳定、可预期的行为秩序。</li>
+        <li><strong>协调问题的工具。</strong>价格信号（新加坡电子道路收费、伦敦拥堵费）、共同规则与标准、明确权威或自组织规范；不需要每个人聪明，只需要预期一致、激励兼容。</li>
+        <li><strong>合作问题。</strong>问「如何让陌生人之间产生信任、互惠与公共品供给」——纳税、付小费、排队、慈善、团队协作；没有中心强制时，靠什么维持？</li>
+        <li><strong>合作的机制。</strong>重复博弈与声誉、互惠规范、社会惩罚（谴责、放逐）、制度设计（透明、惩罚与奖励）；第 6 章的小费、纳税、最后通牒博弈都属于这一类。</li>
+        <li><strong>三类的区别。</strong>认知问题看「答案对不对」，协调问题看「是否形成稳定秩序」，合作问题看「是否降低背叛、维持信任」；拿错工具——比如用投票解决事实估计，或用价格解决信任——群体就会失灵。</li>
+        <li><strong>本层提醒。</strong>三类问题常纠缠在一起（疫情、气候既需要事实判断，也需要协调行动与合作分担）；不能指望一次「群体投票」同时解决三者。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　群体何时变蠢：五种失灵（第 3、8–9、11 章及反面案例）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>作者从未说「群体总是聪明」；他花大量篇幅讨论群体失败——每一种失败，几乎都对应四个条件中的某一条被破坏。</li>
+        <li><strong>失灵一「同质化」。</strong>成员背景、信息源、模型高度相似，误差完全相关；再多的人也只是同一个人重复 N 遍，无法相互抵消偏差。</li>
+        <li><strong>失灵二「中心化」。</strong>权力与信息向上集中，掌握一线情况的人没有话语权；2003 年哥伦比亚号空难中，NASA 的层级文化压制了低层工程师的担忧。</li>
+        <li><strong>失灵三「分割」。</strong>信息停留在部门或机构孤岛，彼此不流通；9/11 委员会报告指出，不同部门各自掌握的信息未能拼接，导致预警失败。</li>
+        <li><strong>失灵四「模仿与信息级联」。</strong>个体观察他人行为，推断「他们一定知道什么」，于是放弃自己的私有信息；级联一旦形成，后面的人不会再贡献新信息。</li>
+        <li><strong>失灵五「情绪化」。</strong>恐慌、狂热、集体癔症、从众压力；当情绪替代判断，群体会迅速从「智慧的聚合器」变成「情绪的放大器」。</li>
+        <li><strong>市场也会失灵。</strong>第 11 章用凯恩斯的选美比赛与泡沫说明：当投资者不再独立判断，转而猜「别人怎么猜」时，价格就脱离信息聚合功能——独立性是市场的生命线。</li>
+        <li><strong>失灵的共同结构。</strong>不管哪种失灵，都是「让误差变得同向」：同质让误差相同、中心化让误差被权威统一、分割让误差无法互补、模仿让误差被级联传染、情绪让误差被放大。</li>
+        <li><strong>本层提醒。</strong>五种失灵不是「群众不行」的证据，而是一张设计检查表：设计会议、评审、团队、平台或市场时，逐条问自己中了几条。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　从诊断到设计：让群体变聪明的六个杠杆（第 7–12 章及延伸）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第二部分（交通、科学、委员会、企业、市场、民主）都在回答同一个问题：怎样设计，才能让群体智慧在现实组织里真正发生？</li>
+        <li><strong>杠杆一「先独立、再汇总」。</strong>重要判断先让大家背对背写下估计与理由，再取中位数／均值，最后才开会讨论；避免第一个发言者锚定全场（预测市场与德尔菲法都遵循此原则）。</li>
+        <li><strong>杠杆二「保护异议」。</strong>领导最后发言；设「魔鬼代言人」；匿名收集意见；鼓励「我不知道」「我不同意」；让私人信息有机会进入公共池，而不是被会议气氛过滤掉。</li>
+        <li><strong>杠杆三「贴近本地知识」。</strong>把决策权交给离信息最近的人——Zara 的门店经理根据当地销售快速下单、小批量补货；一线员工、当地团队、临床医生掌握中心拿不到的细节（第 10 章）。</li>
+        <li><strong>杠杆四「选对聚合器」。</strong>可量化的预测用均值／中位数或预测市场；涉及价值权衡用审议与投票；涉及行动协调用价格、规则与标准；涉及合作靠规范、声誉与制度。</li>
+        <li><strong>杠杆五「共享数据、保留竞争」。</strong>2003 年 SARS 期间，WHO 协调多国实验室共享数据、并行攻关，既竞争声誉又开放结果——分布式网络比中心指挥更快识别病原体（第 8 章）。</li>
+        <li><strong>杠杆六「小团体更要讲条件」。</strong>委员会、陪审团、董事会不是人越多越好；小团体的优势来自成员独立、专长互补与审议程序，而不是「坐满一屋子人」（第 9 章）。</li>
+        <li><strong>组织与市场的应用。</strong>企业内部预测市场、独立评审排序、众包、开源社区（Linux，第 4 章）都是把「分散判断 + 轻量聚合」嵌入组织；但都依赖参与激励与防操纵设计。</li>
+        <li><strong>本层提醒。</strong>这些杠杆不是万能配方：它们解决的是「如何让分散信息进入决策」，并不自动解决权力不平等、激励扭曲与责任归属；工具会失效，设计须配边界。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「群体总是聪明 / 三个臭皮匠顶个诸葛亮」。</strong>作者的条件性被完全忽略；同质、被操纵、情绪化的群体可以比任何个体都蠢，「乌合之众」并没有被推翻，只是被加了限定条件。</li>
+        <li><strong>误读二「多数人投票 = 正确」。</strong>群体智慧不等于多数决：它可以是均值、中位数、市场价格或预测市场；多数决在事实估计上未必优于加权聚合，在价值判断上更不是「真值」。</li>
+        <li><strong>误读三「多样性 = 凑齐不同身份」。</strong>书里的多样性是认知、信息与经验的多样；只换标签不换信息源，误差仍然完全相关，形式上的多元只是装饰。</li>
+        <li><strong>证据层一「记者式综合」。</strong>作者是《纽约客》专栏作家；全书以案例、轶事与二手研究串联，没有原创实验，存在明显的成功案例选择偏差，应作诊断框架而非证据来源。</li>
+        <li><strong>证据层二「经典案例的再审视」。</strong>高尔顿 1907 年估牛故事中，参与者多是熟悉牲畜的农夫与屠夫；原始论文强调的是中位数（1207 磅，实际 1198 磅；Wallis 2014 复核均值 1197 磅）——它不是「随便一群路人」的普适证明。</li>
+        <li><strong>证据层三「独立性的现代危机」。</strong>Lorenz 等（PNAS 2011）发现，仅三轮社会影响就会降低群体估计准确度、提高共识与自信；Kao &amp; Couzin（2014）证明在信息相关的复杂环境里，小群体常比大群体更准。</li>
+        <li><strong>证据层四「预测市场并非神谕」。</strong>艾奥瓦电子市场、好莱坞交易所在部分选举与票房上表现亮眼，但薄市场、操纵、热门—冷门偏差与样本外失效都存在；2004 年后的社交媒体与算法推荐让「独立」更难。</li>
+        <li><strong>证据层五「创新与创造力的边界」。</strong>Lanier 等批评指出，群体擅长优化已知问题、聚合已有信息，不擅长定义新问题或范式突破；「群体智慧」不是「群体创造力」。</li>
+        <li><strong>版本与使用须知。</strong>英文原版 Doubleday 2004，336 页，ISBN 978-0-385-50386-0；简中《群体的智慧》王宝泉 译，中信 2010-10，ISBN 978-7-5086-2224-8；异名版《百万大决定》孟永彪 译，中国社会科学出版社 2007-03，ISBN 978-7-5004-5259-1（同书，检索须合并）；金句均为中文概述／意译。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（The Wisdom of Crowds，2004），以下 9 条均为中文概述／意译，非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">人群并不总是明智的；只有在特定条件下，群体才会比其中最聪明的人更明智。<span>中文概述 · 前言与第 1 章</span></div>
+  <div class="quote-item">即使每个人都知道同样的事实，他们的解读也可能不同——多样性本身就是信息。<span>中文概述 · 第 2 章（意见多样性）</span></div>
+  <div class="quote-item">独立不是孤立，而是不让别人的判断替代自己的判断。<span>中文概述 · 第 3 章（独立性）</span></div>
+  <div class="quote-item">信息级联里，每个人都在猜别人知道什么，却没有人真正抬头看世界。<span>中文概述 · 第 3 章（模仿与级联）</span></div>
+  <div class="quote-item">本地知识看起来太具体、不值钱；但把它聚合起来，恰恰是群体最稀缺的资源。<span>中文概述 · 第 4 章（分散化）</span></div>
+  <div class="quote-item">没有聚合机制，一千个聪明的判断，只是一千个声音。<span>中文概述 · 第 1、4 章</span></div>
+  <div class="quote-item">市场在条件满足时是智慧机器，在独立性崩塌时是泡沫机器。<span>中文概述 · 第 11 章（市场与泡沫）</span></div>
+  <div class="quote-item">同质、中心化、分割、模仿与情绪化——任何一种，都能让群体失去智慧。<span>中文概述 · 第 8–9 章及全书反面案例</span></div>
+  <div class="quote-item">群体智慧不是信仰，而是一份设计清单：多样性、独立性、分散化、聚合。<span>读书整理（全书总结）</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>重要判断先「背对背」再开会。</strong>让每个参与者在看到别人意见之前，独立写下自己的估计区间与三条理由（可用匿名表单）；收齐后再展示汇总（中位数／均值），最后才进入讨论。<em>顺序反过来，会议就变成锚定与从众的放大器。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>用简单数学做聚合。</strong>对可量化的估计，先取中位数（抗极端值），再看均值与离散度；记录每个人的初始判断与依据，事后对照谁更接近。团队里最常见的错误不是没人有信息，而是信息从未被单独记录。</p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>给会议装「反级联装置」。</strong>领导最后发言；轮询一圈再自由讨论；指定一人专门找反例（魔鬼代言人）；鼓励说「我不知道」。如果所有人意见高度一致，先别庆祝——检查是不是信息源同质了。</p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>按问题类型选工具。</strong>先问：这是认知、协调还是合作问题？认知问题→独立估计平均／预测市场；协调问题→价格、规则、统一标准；合作问题→透明规则、声誉机制、重复互动与互惠。<em>用投票解决事实估计，是典型的工具错配。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>把决定权推向拥有本地知识的人。</strong>像 Zara 的门店经理一样：给一线一个明确的决策边界与反馈指标，让他们小批量试错、快速调整；中心只负责规则、资源与复盘，不替前线猜细节。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>每季度做一次「独立性审计」。</strong>列出团队／你获取信息的主要来源：它们是否同源？是否被同一个算法、同一位权威或同一个圈子过滤？对于复杂且信号高度相关的问题，缩小到多学科小规模小组，往往比扩大人数更可靠。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-23 · 群体的智慧（The Wisdom of Crowds）<br>
+  单人份阅读时长约 150 分钟（中译 2010 版 315 页；建议顺序：前言 → 第 1–4 章 → 第 11 章 → 第 5–8、9–10、12 章选读）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
