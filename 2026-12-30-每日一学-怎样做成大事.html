@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 怎样做成大事</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #0b1622 0%, #122334 46%, #060d15 100%);
+    min-height: 100vh;
+    color: #a8b8c6;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(240,176,92,0.08);
+    border: 1px solid rgba(240,176,92,0.32);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #f0b05c;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f2f8fd, #f0b05c, #5ec4d8, #e88a6a, #96b2f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #90a4b5;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #5f7385;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #f0b05c; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #132a3d, #0b1622);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(240,176,92,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(240,176,92,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(94,196,216,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #f4f9fd; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(238,246,252,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #f0b05c; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #5ec4d8; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #e88a6a; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #96b2f0; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #c2a8e0; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8a9aa8; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f4f9fd;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(240,176,92,0.14); }
+  .b2 .branch-icon { background: rgba(94,196,216,0.14); }
+  .b3 .branch-icon { background: rgba(232,138,106,0.14); }
+  .b4 .branch-icon { background: rgba(150,178,240,0.14); }
+  .b5 .branch-icon { background: rgba(194,168,224,0.14); }
+  .b6 .branch-icon { background: rgba(138,154,168,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a9bac8;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(240,176,92,0.42);
+  }
+  .leaf-list strong { color: #eef6fc; font-weight: 600; }
+  .leaf-list em { color: #f0b05c; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f4f9fd; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #5f7385; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c3d3df;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(240,176,92,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #6f8496; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(240,176,92,0.035);
+    border: 1px solid rgba(240,176,92,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f4f9fd; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(240,176,92,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #a9bac8; }
+  .action-card strong { color: #eef6fc; }
+  .action-card em { color: #f0b05c; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #4d6274;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🏗️ 2026年12月30日 · 每日一学</div>
+  <div class="book-title">怎样做成大事</div>
+  <div class="book-subtitle">0.5% 成功大事的底层逻辑（How Big Things Get Done）——大事很少败在「不努力」，而是败在「快思考、慢行动」；把不确定性挪到便宜的规划期消化，再用最快的速度把执行干完。</div>
+  <div class="book-author">作者：傅以斌（Bent Flyvbjerg），丹麦籍，牛津大学赛德商学院重大项目管理教授（荣誉教授）、哥本哈根 IT 大学拉斯穆森讲座教授，被 KPMG 称为「全球顶尖的巨型项目专家」，为上百个十亿美元级项目做过顾问；丹·加德纳（Dan Gardner），加拿大记者、畅销书作家，与泰特洛克合著《超预测》（Superforecasting）。<em>本书是「实证数据 + 案例叙事」的分工之作</em>，<em>不是</em>励志成功学，<em>不是</em>项目管理教科书，也<em>不是</em>「把每件事都当工程」的万能论<br>英文原版：How Big Things Get Done: The Surprising Factors That Determine the Fate of Every Project, from Home Renovations to Space Exploration and Everything in Between，Currency（Penguin Random House），2023-02，304 页（xvi + 284），ISBN 978-0-593-23951-3<br>简体中文版：《怎样做成大事》，贾拥民 译，浙江科学技术出版社·湛庐文化，2024-04，xxxii + 334 页（部分著录 380 页），109.90 元，ISBN 978-7-5739-1125-4<br>繁体中文版：《超級專案管理：牛津大學教授揭示計畫成敗的法則，教你順利完成任何專案》，許恬寧 譯，聯經出版，2024-04-18，336 頁，ISBN 978-957-08-7330-6<br>定位：<em>从「为什么大事总失败」转向「怎样把事做成」</em>——大型项目铁律、承诺谬误、从右往左想、皮克斯式规划、外部视角、模块化与 11 条启发式</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>慢思考，快行动：用便宜的试验，买昂贵的确定</h2>
+    <p>一句话主旨：大事的失败不是意外而是常态（三大铁坑：<strong>预算超支、工期超时、效益不足</strong>）；做成大事的规律不是「更拼命」，而是<strong>把不确定性尽量挪到便宜的规划阶段消化，再用最快的速度干完执行阶段</strong><br>四层骨架：<strong>为什么败</strong>（铁律·承诺谬误·快思考慢行动）→ <strong>怎么想</strong>（从右往左·皮克斯式迭代·最大虚拟产品）→ <strong>凭什么判断</strong>（经验·外部视角·参考类别预测·数据）→ <strong>怎么干</strong>（上下一心的团队·模块化乐高·11 条启发式）<br>核心工具：<strong>基准率、参考类别预测、成本风险表、从右往左规划、故事板／最大虚拟产品、模块化、迭代测试、11 条启发式</strong><br>底色：这不是「成事学鸡汤」，而是用 <strong>1.6 万个项目</strong>的数据库写成的<strong>项目病理学 + 操作手册</strong>——它既讲千亿工程，也讲一次厨房装修、一次转行、一门课</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>大事很少败在不够努力，而败在「快思考、慢行动」：规划时急于拍板、过度乐观、过早锁定；执行时才发现问题，越拖越贵、越拖越险。成功路径正好相反——<strong>慢思考，快行动</strong>。</li>
+        <li><strong>大型项目铁律。</strong>超支、超期、效益不足不是例外而是常态。作者数据库涵盖 20 多个领域、136 个国家、1.6 万多个项目：只有 47.9% 达到预算目标，8.5% 同时达成预算与工期，仅 0.5% 在成本、时间、效益三方面都达标。</li>
+        <li><strong>是肥尾，不是正态。</strong>成本超支服从幂律分布（肥尾），而不是围绕均值的正态波动：18% 的 IT 项目超支超过 50%，而这部分尾部项目的平均超支率高达 447%。灾难不是「极端个例」，而是结构性的常客。</li>
+        <li><strong>历史纵深。</strong>作者早期研究 1910–1988 年全球交通项目，发现初始预算平均比最终成本低 28%，十个项目九个超支——「超支」不是当代管理不善，而是跨世纪的系统性偏差。</li>
+        <li><strong>成功也相似。</strong>失败的项目各有各的坑，成功的项目却共享同一批特征：慢思考快行动、有经验的主将、可重复的模块、外部视角、上下一心的团队。可复制，才谈得上方法论。</li>
+        <li><strong>铁律不是宿命。</strong>0.5% 的意义不是「几乎不可能」，而是「存在可辨识的成功模式」；作者正是从这 0.5% 与少数「薄尾」行业（太阳能、风能、发电厂、输电、公路）里提炼规律。</li>
+        <li><strong>为什么分「思考／行动」两段。</strong>思考阶段便宜、安全、可逆（画图、建模、测试、试映）；行动阶段昂贵、危险、不可逆（浇筑、上线、发射）。把工作尽量前移，是花小钱把大风险买掉。</li>
+        <li><strong>尺度谱系。</strong>「做大事」不只指几百亿的工程——一次厨房装修、一次搬家、一门课、一次转行，只要花费与不可逆性超过你的承受阈值，都适用同一套规律。</li>
+        <li><strong>总评与边界。</strong>本书是「数据库 + 案例」的通俗综合（作者 30 年研究、上百个十亿美元级项目顾问经验，与记者合写），不是严格因果实验；它给的是「大概率降低翻车」的启发式，不是「照做必成」的保证书。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　铁律与病根：承诺谬误（第 1–2 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 1 章用最诚实的数字立起「铁律」，第 2 章解释病根——为什么明知会超支，人们还是「快思考、慢行动」。</li>
+        <li><strong>第 1 章·黑天鹅挡不住。</strong>项目越大、时间越长，暴露在政策变化、汇率、事故、技术迭代里的窗口就越长；「夜长梦多」不是俗语，是敞口管理——<strong>缩短工期本身就是风险管理</strong>。</li>
+        <li><strong>第 1 章·慢思考快行动。</strong>「慢慢地赶」（festina lente）：规划阶段把该想的想透、该试的试过；一旦进入执行，就压缩时间、一路快跑。最失败的模式恰相反：快思考（草率拍板）、慢行动（拖泥带水）。</li>
+        <li><strong>第 1 章·悉尼歌剧院。</strong>原估 700 万澳元、预计 5 年，实际花到约 1.02 亿澳元（约 14 倍）、拖了 14 年，设计师乌松在争议中辞职离场；「先开工、边设计边改」是教科书级反例。</li>
+        <li><strong>第 1 章·加州高铁。</strong>2008 年选民批准的 330 亿美元方案，如今估算已涨到千亿美元量级，线路与里程一再缩水——「规划时轻率许诺、执行时反复返工」的当代标本。</li>
+        <li><strong>第 1 章·蒙特利尔与波士顿。</strong>蒙特利尔奥运会：市长豪言「男人生孩子也不可能亏本」，最终超支 700% 以上，债务到 2006 年才还清；波士顿「大开挖」（Big Dig）1991 年动工、拖了 16 年，实际成本超过初估三倍。</li>
+        <li><strong>第 2 章·承诺谬误。</strong>问题不是「不承诺」，而是「过早承诺」——一旦铲下第一锹、钱已花出、面子已经押上，人就被锁定在错误方案里，只会追加投入（沉没成本 + 承诺升级）。</li>
+        <li><strong>第 2 章·三种放大器。</strong>乐观偏差（高估收益、低估成本与周期）、策略性虚假陈述（为拿到批文故意低报成本、高报收益）、独特性幻觉（「我们这次不一样」）——三者叠加，就是预算表上的系统性撒谎。</li>
+        <li><strong>第 2 章·飞行员与空乘。</strong>你要空乘是乐观主义者（让乘客安心），但要飞行员是悲观主义者（把最坏情况算足）；规划者该做飞行员。侯世达定律（哪怕把侯世达定律算进去，它还是比你预期的久）不是玩笑，是必须被制度化对冲的人性。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　怎么想：从右往左与皮克斯式规划（第 3–4 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>两章讲「规划该怎么做」：第 3 章从结果倒推（为什么 → 要什么 → 怎么做），第 4 章用便宜的原型反复迭代，把大问题拆成一连串小试验。</li>
+        <li><strong>第 3 章·从右往左。</strong>多数人从左往右想——「我手上有什么、按惯例怎么干、做完会得到什么」；正确方向是从最右端的「为什么／要达成什么结果」倒推回今天的动作。</li>
+        <li><strong>第 3 章·先问为什么。</strong>项目启动的第一问不是「什么时候开工」，而是「为什么要做、为谁解决什么问题」。目的没想清楚，方案越精致越偏。</li>
+        <li><strong>第 3 章·毕尔巴鄂古根海姆。</strong>盖里先想清楚「这座博物馆要让城市获得什么」，再用模型反复推演形体，最终按期按预算落成，带动一座衰败工业城市复兴（「毕尔巴鄂效应」）。</li>
+        <li><strong>第 3 章·厨房改造的教训。</strong>一次「只换橱柜」的装修如何滚成「整屋重做」——需求边界不清、边做边加，是家庭版承诺谬误；先想清楚「最终要住成什么样」，再决定拆到哪一步。</li>
+        <li><strong>第 4 章·皮克斯式规划。</strong>皮克斯从「一句故事梗概」到上银幕，靠的不是一次写完美的剧本，而是故事板、故事卷轴（story reel）、试映、重写——<strong>在便宜的阶段把错误犯完</strong>。</li>
+        <li><strong>第 4 章·「漂亮的涂鸦」。</strong>任何规划都从粗糙但可见的草稿开始（盖里的模型、皮克斯的故事板、软件的原型），先让它能被看见、被批评，再迭代——而不是在脑子里憋一个「完美方案」。</li>
+        <li><strong>第 4 章·最大虚拟产品。</strong>与「最小可行产品」（MVP）相对，作者主张「最大虚拟产品」——动手之前在纸面、模型、模拟里把产品做到最完整，把不确定性尽量留在便宜的虚拟世界消化。</li>
+        <li><strong>第 4 章·测试，测试，再测试。</strong>迭代有效的三个条件——反馈快、改动便宜、目标清晰；在真实世界「浇筑混凝土」之前，先在虚拟世界多浇几次。规划本身就是在推进项目：想清楚的每一天，都在为执行省下成倍返工。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　凭什么判断：经验、外部视角与数据（第 5–7 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>三章处理「判断从哪来」：经验（第 5 章）、外部视角与参考类别预测（第 6 章），以及「不规划行不行」的争论（第 7 章）。</li>
+        <li><strong>第 5 章·经验常被误读。</strong>经验不是「干过年头」，而是「在同一类事上带着反馈练过很多次」；没有反馈的经历只是重复，不是经验。</li>
+        <li><strong>第 5 章·慎当第一个。</strong>别做「最大、最高、最长、最快」的第一个——「第一」意味着没有基准率可查、没有经验可借，等于主动选择肥尾。第一个吃螃蟹听着勇敢，账本上常常是学费。</li>
+        <li><strong>第 5 章·帝国大厦的对照。</strong>从第一张草图到 1931 年 5 月开业约 18 个月，耗资 4100 万美元、低于预算；靠的是钢梁、铆钉、工序全部提前算清、高度标准化——不是「赶工」，是把能提前做的都提前做完。</li>
+        <li><strong>第 5 章·胡佛大坝、747 与 iPod。</strong>胡佛大坝提前两年建成、成本略低于预算；波音 747 从设计到出厂 28 个月；iPod 从 2001 年 1 月招到第一位工程师，到 11 月就发货——快，是因为前面把该定的定死了。</li>
+        <li><strong>第 6 章·「你只是其中之一」。</strong>绝大多数项目都不独一无二；认为自己特殊，是拒绝外部视角的借口。正确的问法是「这类项目通常花多少钱、多久、成功率多少」。</li>
+        <li><strong>第 6 章·参考类别预测。</strong>不做「从零估算」，而是找同类项目的历史分布（基准率），把你的项目放进分布里定位，再据分布调整——这是卡尼曼「外部视角」在工程与政策里的制度化（英国财政部绿皮书已采用）。</li>
+        <li><strong>第 6 章·向尾部回归。</strong>面对肥尾分布，均值毫无意义，要看尾部：用基准率把乐观估计拉回现实，为最坏情形预留缓冲——把「黑天鹅」关在窗外，而不是祈祷它不来。</li>
+        <li><strong>第 7 章·「无知是福」吗。</strong>流行说法是「计划赶不上变化，不如先干起来」；作者用数据反驳——有规划的项目表现更好，问题不在「规划太多」，而在「规划得太晚、太草率、太乐观」。<strong>相信数据，而不是相信动听的故事。</strong></li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　怎么干：团队、模块化与 11 条启发式（第 8–9 章 + 结语）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>想清楚之后，成败落在「人」与「结构」：第 8 章讲上下一心的团队，第 9 章讲模块化这个规模化的秘密，结语收成 11 条启发式。</li>
+        <li><strong>第 8 章·一个有机体。</strong>希思罗机场 5 号航站楼——业主、设计方、承包商组成「同一支团队」、共址办公、利益共享，在不可更改的期限下按期按预算交付（工程交付层面；启用首日的行李系统故障是运营层面的另一课）。</li>
+        <li><strong>第 8 章·团队三件事。</strong>互信（把「我们」放在合同之前）、彼此理解（知道对方为什么这样想）、共同目标（都盯着「交付」而不是「我的合同段」）；「我们正在创造历史」的认同感，能把讨价还价变成协作。</li>
+        <li><strong>第 8 章·雇一位建筑大师。</strong>启发式 1–2「雇用一位建筑大师」「组建完美的团队」：主将要有同类项目的完整经验，团队要一起干过、彼此信得过；临时拼盘式的「全明星队」常常输给磨合过的普通队。</li>
+        <li><strong>第 9 章·庞然大物的诅咒。</strong>单件定制的巨型项目（核电站、航天飞机、一号工程）必然面对「每件都是新的」——没有重复、没有学习曲线，成本与工期只能靠运气。</li>
+        <li><strong>第 9 章·重复是成功之母。</strong>太阳能、风能之所以能像芯片一样指数级降本，是因为每个组件都小、可复制、可批量生产、可迭代——「许多小东西」打败「一个庞然大物」。</li>
+        <li><strong>第 9 章·你的乐高是什么。</strong>模块化的四个动作：把系统拆成标准模块、让模块可互换、在工厂造而非在工地造、用「重复」把每次经验累积成学习曲线（启发式 4「用好乐高积木」）。</li>
+        <li><strong>第 9 章·薄尾项目。</strong>模块化项目的成本分布是「薄尾」（波动小、可预测），定制化巨型项目则是「肥尾」（偶发灾难）；选择「薄尾」结构，本身就是最重要的风险决策。作者在「中国经验」一节以光伏等规模化制造为例说明重复的降本威力。</li>
+        <li><strong>结语·11 条启发式。</strong>①雇用建筑大师 ②组建完美团队 ③多问「为什么」 ④用好乐高积木 ⑤慢思考快行动 ⑥采用外部视角 ⑦注意自己的缺点 ⑧说「不」然后走开 ⑨广交朋友并维持友谊 ⑩考虑减缓气候变化 ⑪最大的风险是你自己——第 11 条是总纲：认知偏差与自我欺骗，才是最大的风险源。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「慢思考 = 拖延」。</strong>慢思考不是永远不动手，而是把「学习与试错」压缩到便宜的规划期；执行阶段反而要快、要狠、要不留变数窗口。</li>
+        <li><strong>误读二「计划无用，先干再说」。</strong>作者恰恰反对「边干边看」；第 7 章的数据表明，充分规划的项目表现更好。真正的对立不是「计划 vs 行动」，而是「慢思考快行动 vs 快思考慢行动」。</li>
+        <li><strong>误读三「模块化 = 拆小就行」。</strong>拆成互不兼容的小块没有意义；模块化要求标准化、可互换、可重复、可规模化生产，并且要接受「模块接口」的额外设计成本。</li>
+        <li><strong>误读四「拿清单就成」。</strong>11 条启发式是「启发式」不是「公式」；作者反复说最大的风险是你自己——不反思偏差的人，拿着清单也会把它用成自我确认。</li>
+        <li><strong>证据层一·数据库。</strong>1.6 万个项目、20 多个领域、136 个国家，属于大规模观察数据（非随机对照）；它能证明「超支超期是系统性的」，不能直接证明「某一条启发式必然因果有效」。</li>
+        <li><strong>证据层二·案例选择。</strong>悉尼歌剧院、加州高铁、蒙特利尔奥运、毕尔巴鄂、帝国大厦、皮克斯、希思罗 5 号——案例是精心挑选的「典型标本」，叙事性强，须警惕幸存者偏差与事后归因。</li>
+        <li><strong>证据层三·行业差异。</strong>不同行业的基准率差异极大（IT、核能、奥运的肥尾最重；太阳能、风电、公路更接近薄尾）；不查自己行业的基准率就照搬结论，会误判风险。</li>
+        <li><strong>证据层四·「0.5%」的读法。</strong>这个数字依赖「成功」的严格定义（三项全达标）与样本构成，不宜当成「任何项目只有 0.5% 成功率」的普适常数；它更像一盏警示灯，而不是命运判决书。</li>
+        <li><strong>版本与著录。</strong>英文原版 Currency 2023-02，ISBN 978-0-593-23951-3；简体《怎样做成大事》，贾拥民 译，浙江科学技术出版社·湛庐，2024-04，ISBN 978-7-5739-1125-4；繁体《超級專案管理》，許恬寧 譯，聯經，2024-04，ISBN 978-957-08-7330-6；金句均为中文概述／意译，非逐字引文。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（How Big Things Get Done，2023），以下 9 条均为中文概述／意译（首条为全书口号直译），非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">慢思考，快行动。<span>全书核心口号直译 · 第 1 章</span></div>
+  <div class="quote-item">你想要空乘是乐观主义者，但飞行员必须是悲观主义者。<span>中文概述／意译 · 第 2 章</span></div>
+  <div class="quote-item">夜长梦多：项目拖得越久，暴露在意外里的时间就越长。<span>中文概述 · 第 1 章</span></div>
+  <div class="quote-item">如果每件事都是第一次，你就没有经验可用；慎当第一个。<span>中文概述 · 第 5 章</span></div>
+  <div class="quote-item">你的项目并不独特——它只是「其中之一」。<span>中文概述 · 第 6 章</span></div>
+  <div class="quote-item">规划不是在花钱，规划本身就是在推进项目。<span>中文概述 · 第 2 章</span></div>
+  <div class="quote-item">重复是成功之母：许多小东西，胜过一个庞然大物。<span>中文概述 · 第 9 章</span></div>
+  <div class="quote-item">最大的风险是你自己。<span>启发式 11 · 结语</span></div>
+  <div class="quote-item">相信数据，而不是相信动听的故事。<span>中文概述 · 第 7 章</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>下一个大决定前，先做「从右往左」三问：</strong>我最终要的结果是什么？为什么是现在？如果只能保留一个目标，是哪个？<em>把「什么时候开工」放到最后问。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>拉一张「基准率表」：</strong>找 3–5 个同类先例，查清通常花多少钱、多久、成功率多少。<em>用外部视角校正你的「这次不一样」。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>先写「最坏情况」并留缓冲：</strong>成本 +50%、时间 +50% 时你还做不做？<em>做不了就缩小范围、拆成模块，或直接说「不」。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>用最便宜的试验替代最贵的猜测：</strong>先用一页纸、一个模型、一次小范围试运行去验证关键假设。<em>在便宜的阶段把错误犯完。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>拆成可重复的「乐高」：</strong>如果你在做的事「越大、越新、越快」，停下来问：能不能做成标准化、可复制的小模块？<em>优先选有学习曲线的做法，而非「一次性巨作」。</em></p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>项目结束做一次「失败预演式复盘」：</strong>如果它失败了，最可能死在哪一步？把答案写进下一次的检查清单。<em>最大的风险是你自己——把自我欺骗当常规风险来管理。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-30 · 怎样做成大事（How Big Things Get Done）<br>
+  单人份阅读时长约 240 分钟（中译正文 334 页；建议顺序：引言 → 第 1–2 章 铁律与承诺谬误 → 第 3–4 章 从右往左与皮克斯规划 → 第 5–7 章 经验·外部视角·数据 → 第 8–9 章 团队与模块化 → 结语 11 条启发式）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
