@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 自证预言</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #070b12 0%, #0f1a26 46%, #05070b 100%);
+    min-height: 100vh;
+    color: #b6b3ae;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(88,199,214,0.08);
+    border: 1px solid rgba(88,199,214,0.30);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #58c7d6;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #eef6f8, #58c7d6, #e8b04a, #b08ce0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #97948f;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #6d6a65;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #131c28, #070b12);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(88,199,214,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(88,199,214,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(232,176,74,0.11); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(255,255,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #58c7d6; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #e8b04a; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #b08ce0; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #e07a6a; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #6fbf9e; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8fa3bd; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #e9eff2;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(88,199,214,0.14); }
+  .b2 .branch-icon { background: rgba(232,176,74,0.14); }
+  .b3 .branch-icon { background: rgba(176,140,224,0.14); }
+  .b4 .branch-icon { background: rgba(224,122,106,0.14); }
+  .b5 .branch-icon { background: rgba(111,191,158,0.14); }
+  .b6 .branch-icon { background: rgba(143,163,189,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #aea9a2;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(88,199,214,0.42);
+  }
+  .leaf-list strong { color: #e9eff2; font-weight: 600; }
+  .leaf-list em { color: #f0c674; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #e9eff2; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #6d6a65; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #cdcac4;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(88,199,214,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #74716c; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(88,199,214,0.035);
+    border: 1px solid rgba(88,199,214,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #dff0f3; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(88,199,214,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #aea9a2; }
+  .action-card strong { color: #e9eff2; }
+  .action-card em { color: #f0c674; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #5e5c57;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🧪 2026年12月18日 · 每日一学</div>
+  <div class="book-title">自证预言</div>
+  <div class="book-subtitle">The Expectation Effect：不是吸引力法则，也不是「积极思考」。罗布森用五十多个实验与案例证明——大脑是一台先猜测、再体验的预测机器；而你的预期，会经由注意、解释、生理准备与行动四条通路，把「以为」变成「就是」。从止痛药到运动耐力，从一杯奶昔到一场考试，从对压力的看法到对自己年龄的看法，无一例外。</div>
+  <div class="book-author">作者：大卫·罗布森（David Robson），英国科学记者、作家，剑桥大学数学系毕业，曾任 BBC Future 资深记者与编辑；前作《智力陷阱》（The Intelligence Trap）。本书为<em>科学记者式综合写作</em>，不是自助手册<br>英文原版 The Expectation Effect: How Your Mindset Can Transform Your Life，Canongate Books，2022-01-06，304 页，ISBN 978-1-83885-326-6（美版 Henry Holt 以 How Your Mindset Can Change Your World 为副题，ISBN 978-1-250-82763-0）；获英国心理学会 2022 图书奖、BBC Radio 4「本周之书」、Financial Times 2022 年度健康与福祉好书<br>简体中文版《自证预言》，丁燕、乔晓燕 译，天津科学技术出版社（读客文化），2025，364 页，59.80 元，ISBN 978-7-5742-3337-9<br>繁体中文版《心念的力量：運用大腦的期望效應，找到扭轉人生的開關》，何玉方 譯，商業周刊，2022-07，320 頁，NT$450，ISBN 978-626-7099-56-8<br>定位：<em>期望效应（expectation effect）</em>的系统科普；<em>不是</em>「许愿即得」的吸引力法则，也<em>不是</em>教你用心态替代医疗</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>不是现实塑造预期，而是预期参与制造现实</h2>
+    <p>大脑不是摄像机，而是一台<b>预测机器</b>：先用经验与预期搭一个模型，再让身体照着模型执行<br>安慰剂与反安慰剂是同一台机器的一体两面；它会通过<b>人与人之间的传染</b>被放大<br>预期沿四条通路落地：<b>注意 → 解释 → 生理准备 → 行动</b>，叠加成「自证预言」<br>这不是许愿：不能靠想得到财富或治好癌症；能用的是——给这台机器<b>更准确的输入</b>，并在结构与疾病面前保持诚实</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>期望不是对未来的被动预测，而是大脑向身体下达的「执行脚本」。改脚本，就能改生理、表现与体验——前提是机制具体、行动跟上，而不是空想。</li>
+        <li><strong>核心命题一：大脑是预测机器，不是摄像机。</strong>它用过往经验与预期先造一个世界模型，再用感官数据去修正；我们「看见」「感到」的，有相当一部分其实是预测本身（ch1）。</li>
+        <li><strong>核心命题二：安慰剂与反安慰剂是同一台机器的两个方向。</strong>信念可以调出内源性阿片与多巴胺，也能凭空造出副作用；而且无需欺骗——「开标签安慰剂」同样有效（ch2–3）。</li>
+        <li><strong>核心命题三：预期会在人与人之间传染。</strong>镜像系统与社会学习，让症状、恐慌与信心像病毒一样在群体里扩散；「大家都说有问题」本身就是一个致病变量（ch4）。</li>
+        <li><strong>核心命题四：身体极限前有一道「大脑刹车」。</strong>疲劳不只是燃料耗尽，而是预测机器估算出的安全阈值；重新解释喘、酸、抖，耐力与训练收益都会改变（ch5–6）。</li>
+        <li><strong>核心命题五：压力、意志力、智力与衰老，都有一道可改写的「信念闸门」。</strong>把压力读成能量、把意志力读成可再生、把能力读成可增长、把年龄读成「仍有位置」——生理与结果随之改变（ch7–10）。</li>
+        <li><strong>一句话机制。</strong>预期 → 注意（找什么证据）→ 解释（这个信号意味着什么）→ 生理准备（资源怎么调）→ 行为（还试不试）。四条通路叠加，才会形成「自证预言」。</li>
+        <li><strong>不是吸引力法则。</strong>不能靠许愿变瘦、变富或治愈癌症；本书的边界是「在真实条件下最大化主观能动性」，而不是否认疾病、基因与结构性不利。</li>
+        <li><strong>一句总评。</strong>它把「积极思考」从玄学拽回实验室：先让你看清手里那台预测机器，再教你给它喂更准确的输入。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　预测机器：大脑如何制造现实（ch1）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（ch1「预测机器」）。</strong>知觉不是「接收世界」，而是「猜世界」。十九世纪赫尔姆霍兹提出的「无意识推理」，被现代预测加工（predictive processing）神经科学重新武装。</li>
+        <li><strong>硬证据：自上而下的信号更多。</strong>从眼睛往上传的原始感官信号，数量远少于从大脑往下传的预测信号——大脑大部分时间在提前告诉你「将会看到什么」。</li>
+        <li><strong>演示一：模糊照片。</strong>一张看不清的黑白照片，一旦被告知「里面有一只狗」，那只狗就再也无法不被看见——预期改写了知觉，且不可逆。</li>
+        <li><strong>演示二：苏黎世动物园的线条画。</strong>同一幅抽象画，十月时九成游客看成一只鸟；复活节期间几乎所有孩子都看成一只兔子——看到的，是当时被提示的框架。</li>
+        <li><strong>现实事故一：盖特威克机场「无人机」。</strong>2018 年 12 月，报告铺天盖地、机场瘫痪约 30 小时、十几万人滞留，却找不到一架无人机、没有一张现场照片；多数科学家认为，人们看到的是集体恐慌本身。</li>
+        <li><strong>现实事故二：苗族青年的「夜间猝死」。</strong>七十年代末，老挝苗族难民青年接连在睡梦中死去；普通的睡眠瘫痪被解释为恶灵达措压胸，恐惧触发致死性心律失常。请回萨满后，死亡显著减少。</li>
+        <li><strong>身体内部同样是预测。</strong>肠道、关节、免疫系统的信号同样暧昧不明，大脑必须猜「它意味着什么」；安慰剂效应，就是同一台机器在体内按预测改写生理。</li>
+        <li><strong>关键推论。</strong>预期藏在「注意—解释」这一层：你预期什么，就更容易注意什么、把模糊信号解释成什么。改变预期，最先改变的是这两件事。</li>
+        <li><strong>与《撞上幸福》（12-17）的分工。</strong>吉尔伯特讲「预测未来感受总失准」；罗布森讲「预期本身就在制造当下体验」。一个说预报有偏，一个说预报改写实测。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　信念的生理回路：安慰剂、反安慰剂与传染（ch2–4）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（ch2「善意的欺骗」/ ch3「避免消极影响」/ ch4「群体性癔症的根源」）。</strong>三章把「信念→生理」从机制说到社会放大：先是药，再是毒，再是传染。</li>
+        <li><strong>战场起源：比彻与生理盐水。</strong>二战时麻醉师亨利·比彻（Henry Beecher）在吗啡短缺时用生理盐水替代镇痛，效果接近真药；这项观察最终催生了「安慰剂对照试验」这一药物验证金标准。</li>
+        <li><strong>安慰剂是真实的生理事件。</strong>用安慰剂替代吗啡，大脑会释放内源性阿片；用纳洛酮阻断阿片受体，安慰剂的镇痛随之消失；帕金森病患者用安慰剂可释放更多多巴胺；哮喘患者用空喷雾也能获得部分真药疗效。</li>
+        <li><strong>手术也能「假」。</strong>心绞痛支架的假手术对照中（只插管、不放支架），患者在跑步机测试上的改善与真支架组不相上下——「有效」不等于「做了什么」。</li>
+        <li><strong>开标签安慰剂（Carvalho 等，2016）。</strong>里斯本团队给慢性腰背痛患者发一瓶明写「安慰剂·每日两次」的药，并如实告知；三周后疼痛评分下降约 30%，功能残疾也改善——仪式与期待本身就够用。</li>
+        <li><strong>反安慰剂（ch3）。</strong>花粉热女性对一朵「除净花粉的假玫瑰」当场喷嚏不止；服用非那雄胺的男性被明确警告性功能副作用后，报告人数成倍上升；新西兰一种甲状腺药换了外观、成分未变，副作用报告却暴涨约两千倍。</li>
+        <li><strong>同一事实，两种说法。</strong>告诉患者「27% 的人会嗜睡」与「73% 的人不会嗜睡」，副作用报告显著不同；硬膜外麻醉前说「像被大蜜蜂蜇一下」，比说「尽量让你舒适」更疼。</li>
+        <li><strong>传播机制（ch4）。</strong>里佐拉蒂的镜像神经元系统让我们自动「模拟」他人的状态；弗雷明汉研究发现，朋友更快乐，你快乐的概率约增加 15%，三度之隔仍有约 6%。</li>
+        <li><strong>群体现场与刹车。</strong>2006 年葡萄牙一部青春剧播出「致命怪病」后，近 300 名学生出现相同头晕、呼吸困难与皮疹；哈瓦那综合征与疫苗、降脂药的副作用报告潮，也被放入同一框架。注意：这不代表症状是装的，也不代表病不存在。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　身体与表现：运动、食物、压力、意志力（ch5–8）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（ch5「更快、更强、更健康」/ ch6「关于食物的悖论」/ ch7「缓解压力」/ ch8「无限的意志力」）。</strong>从「能跑多远、能吃多饱」到「能扛多大压、能撑多久」，逐项演示预期如何改写表现。</li>
+        <li><strong>运动：一针葡萄糖的「兴奋剂」。</strong>1997 年环法，维兰克以为注射了神秘新药（实为葡萄糖溶液），骑出职业生涯最好的一场计时赛；「大脑刹车」模型认为，疲劳是预测机器估算出的安全阈值。</li>
+        <li><strong>机制证据。</strong>力竭时只有约 50–60% 的肌纤维被动员；暗中调慢时钟、让骑手以为用时更短，耐力可提升约 18%；仅靠每天 15 分钟、连续 6 周的动作想象，前臂力量也有一成左右的增长。</li>
+        <li><strong>酒店女佣实验（Crum &amp; Langer）。</strong>只告诉女佣「每天吸尘、换床单已达到推荐运动量」，数周后其体重与血压下降；工作内容一点没变，变的是对工作的解释。</li>
+        <li><strong>食物（ch6）：同一杯奶昔，两种标签。</strong>同为一杯 380 千卡奶昔，贴「放纵款」则饥饿素大幅下降，贴「理智款」（标 140 千卡）则几乎不动——「克制」的叙事让身体停留在饥饿状态。</li>
+        <li><strong>记忆与饱腹。</strong>花几分钟回想午餐内容的人，之后吃饼干少约 45%；患者 H.M. 因无法形成新记忆而「永远吃不饱」——饱腹感同样取决于大脑认为你吃了什么。</li>
+        <li><strong>文化对照与用法。</strong>法国人更常把食物与「美味」相连、吃甜点负罪感更少；作者的建议是：别用剥夺与犯罪的语言描述食物，慢下来、记住它、把蛋糕当庆祝。</li>
+        <li><strong>压力（ch7）：把心跳读成供能。</strong>Jamieson 让考研学生把「心跳加速、手心出汗」理解为身体在供能，模考成绩更高、血管扩张而非收缩；Keller 等 2.8 万人研究：高压力 + 认为压力有害 → 死亡风险约 +43%，高压力 + 不认为有害 → 风险不升。</li>
+        <li><strong>睡眠与意志力（ch7–8）。</strong>「抱怨型好睡眠者」睡得够却因焦虑更疲惫；Baumeister 的「自我消耗」被 Job 与 Dweck 重新提问：只有相信意志力有限的人才会耗尽，相信它可再生的人表现不降甚至更好。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　潜能与长寿：智力、刻板印象与年龄（ch9–10）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（ch9「埋没的天才」/ ch10「超级老人」）。</strong>前几章改的是当下身体，后两章改的是「长期命运」：别人对你的预期、你对自己能力的预期、你对自己年龄的预期。</li>
+        <li><strong>皮格马利翁效应（ch9）。</strong>1968 年罗森塔尔与雅各布森在斯普鲁斯小学随机圈出「潜力股」，一年后这些孩子的智商增幅约为同伴两倍；教师没有多花时间，只是通过语调、眼神与耐心传出了信心。</li>
+        <li><strong>刻板印象威胁。</strong>负面标签会占用本来用于解题的认知资源（Steele &amp; Aronson 的种族与考试研究；性别与数理成绩）；「偏见泡沫」让同一份能力在不同评分框架下被放大或压低。</li>
+        <li><strong>改写剧本：价值观自我肯定。</strong>15 分钟写下对自己重要的价值观，在多项研究中缩小了黑人与白人学生的成绩差距、缩小了物理课性别差距——不是补课，而是让学生不必把「证明自己」带进考场。</li>
+        <li><strong>「天赋」信念。</strong>德韦克把能力看成可锻炼的肌肉：你相信能力可长，就更愿意把失败当反馈；但作者也如实标注，现实干预效应量不大、对低分群体更明显，不是万能药。</li>
+        <li><strong>衰老（ch10）：倒拨时钟的静修所。</strong>1979 年兰格把七八十岁老人带到还原成 1959 年的静修所住一周，让他们按当年的自己生活；结果多项认知与身体指标改善，旁观者看照片也觉得他们更年轻。</li>
+        <li><strong>年龄观的寿命账。</strong>耶鲁利维（Becca Levy）对 50 岁以上人群的长期追踪：对衰老持积极态度者平均多活约 7.5 年，差距超过多项生理风险因素；携带 APOE ε4 高风险基因者，积极年龄观也与更低的痴呆风险相关。</li>
+        <li><strong>积极年龄观不是「不服老」。</strong>撒丁岛努奥罗的百岁老人被家庭需要、仍有角色；八十多岁的萨尔萨舞者帕迪·琼斯「从不拿年龄说事」——关键是「仍被需要、仍能贡献」。</li>
+        <li><strong>闭环。</strong>开篇的苗族猝死与结尾医院培训 140 名萨满与医生并肩工作，是同一套系统的两面。全书最后一问：你口中的「我不行」，究竟是身体事实，还是你被告知应有的预期？</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>框架⑤　怎么用、能证明什么：实操边界与证据分层</div>
+      <ul class="leaf-list">
+        <li><strong>总纲。</strong>本书不是「许愿书」，作者反复声明它「不是《秘密》」。可用的是「给预测机器更准确的输入」，不可用的是「靠想改变客观条件」。</li>
+        <li><strong>原则一：具体而非笼统。</strong>预期要指向「会发生什么、为什么、我怎么做」（过程与机制），而不是空泛的「我会成功」；空想式的积极幻想反而会消耗行动能量（Oettingen 的研究）。</li>
+        <li><strong>原则二：重解释，不硬压。</strong>把唤醒读成「准备」，把疼读成「修复」，把喘读成「训练在起效」——是换标签，不是咬牙硬忍。</li>
+        <li><strong>原则三：换一个可验证的说法。</strong>面对副作用说明，主动把「27% 会」换算成「73% 不会」；面对症状，先停一停问：还有没有别的解释？</li>
+        <li><strong>原则四：把仪式用起来。</strong>固定、简短、有意义的赛前、睡前或服药仪式能稳定预期；开标签 placebo 的疗效说明，仪式不是迷信，而是预测机器偏好的「输入格式」。</li>
+        <li><strong>证据分层（较强）。</strong>预测加工与知觉建构、安慰剂镇痛及纳洛酮阻断、开放标签安慰剂三周疼痛约 −30%、奶昔—饥饿素、酒店女佣、压力心态的心血管反应、意志力信念的实验室效应。</li>
+        <li><strong>证据分层（中等或存疑）。</strong>压力心态与死亡率（Keller 2012 为观察性研究，反向因果与第三变量无法排除，与 12-09 已议一致）；积极年龄观与 7.5 年寿命（纵向相关，健康者更可能持积极观）；成长型思维与刻板印象干预（效应量小、复制有争议）；「倒拨时钟」原始研究样本极小。</li>
+        <li><strong>三条误读单列。</strong>①「心态能治病」——不能替代药物与手术，只能辅助；②「病是你想出来的」——反安慰剂绝不可滑向责怪患者；③「积极就行」——慢性压力、贫困与歧视的结构性伤害，不会被重构抵消。</li>
+        <li><strong>时代缺口与读法。</strong>2022 年成书；此后推荐算法与短视频把健康焦虑与模因式恐慌工业放大，而「协同思维干预」（Yeager 等，2022）已在青少年大样本中试验。读法：ch1 → ch2–3 → ch7 → ch8 → ch10，其余按兴趣；与《自控力：和压力做朋友》（12-09）、《撞上幸福》（12-17）接读最顺。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原文为英文，以下均为中文概述／意译，非逐字直译；引用时请以原书核对。</div>
+  <div class="quote-item">大脑不是摄像机，而是一台不断猜测世界的预测机器。<span>中文概述 · 第 1 章</span></div>
+  <div class="quote-item">我们看到的，不只是眼前的东西，也包括我们预期会看到的东西。<span>中文概述 · 第 1 章</span></div>
+  <div class="quote-item">安慰剂效应不是医学的噪音，而是信念在体内写下的生理记录。<span>中文概述 · 第 2 章</span></div>
+  <div class="quote-item">即使明知是安慰剂，吃药这个仪式本身，也足以让身体作出反应。<span>中文概述 · 第 2 章（开标签安慰剂研究）</span></div>
+  <div class="quote-item">同一件事实，换一种说法，就会变成另一种生理预告。<span>中文概述 · 第 3 章</span></div>
+  <div class="quote-item">症状会传染，恐慌也会传染——预期从一个人跳到另一个人身上。<span>中文概述 · 第 4 章</span></div>
+  <div class="quote-item">让你停下来的往往不是肌肉的燃料，而是大脑对「还剩下多少」的预测。<span>中文概述 · 第 5 章</span></div>
+  <div class="quote-item">心跳加速不是敌情，而是身体在为你调集能量。<span>中文概述 · 第 7 章</span></div>
+  <div class="quote-item">你此刻描述的，究竟是真实的身体，还是你被告知应该预期的结果？<span>中文概述 · 第 10 章／后记</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>给「我不行」做三问改写。</strong>写下最近一次「我太累／太紧张／老了／意志力用完了」，然后问：①这是身体事实，还是预期？②这个信号还能意味着什么？③如果它是准备、训练或适应，我会怎么做？<em>把「刹车」翻译成「供能」。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>做一次「机制标签」练习。</strong>吃药、运动或学习前，用 2 分钟具体想象它「如何起效」（成分→通路→结果），并保持一周记录；看到风险说明时，顺手换算成「不会发生」的比例。<em>给预测机器喂机制，而不是口号。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>把日常重新记成「运动」。</strong>像酒店女佣那样，把家务、通勤、上下楼按运动量记账；喘与酸出现时默念「阈值正在被重新校准」，而不是「我快不行了」。<em>解释变了，收益也会变。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>改食物语言一周。</strong>不把食物叫「放纵／罪恶／克制」，改说「享受／选择／滋养」；吃饭时放下手机、记住这一顿。<em>用记忆与仪式告诉大脑「已经够了」。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>建一个 30 秒「压力转译」口令。</strong>重要场合前心跳加速时，说「这是我的身体在供能」，配合一次慢呼气；夜里不对失眠做灾难化演算，把「我睡不着」改成「我在休息」。<em>对睡眠的焦虑，常比缺觉更伤人。</em></p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>做一次「年龄与角色」盘点。</strong>写下你对「到了这个年纪／这个位置」的默认剧本，圈出 3 条限制性条目，各改写为「仍可贡献」的一句，并安排一个本月就能做的新尝试（学一项技能／带一个人／接一个挑战）。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-18 · 自证预言（The Expectation Effect）<br>
+  单人份阅读时长约 270 分钟（简中 364 页；建议顺序：ch1 → ch2–3 → ch7 → ch8 → ch10）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
