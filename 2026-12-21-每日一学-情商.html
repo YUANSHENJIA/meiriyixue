@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 情商</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #100e16 0%, #1b1624 46%, #09080d 100%);
+    min-height: 100vh;
+    color: #b8b0a4;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(217,164,65,0.08);
+    border: 1px solid rgba(217,164,65,0.30);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #d9a441;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f5ead8, #d9a441, #c96a76, #7b9fd4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #a9a193;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #7e766a;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #e4b866; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #221c2c, #110f17);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(217,164,65,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(217,164,65,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(123,159,212,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #fff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(255,255,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #d9a441; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #c96a76; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #7b9fd4; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #8fbfae; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #b89bd0; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #a39a8c; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f2e9d8;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(217,164,65,0.14); }
+  .b2 .branch-icon { background: rgba(201,106,118,0.14); }
+  .b3 .branch-icon { background: rgba(123,159,212,0.14); }
+  .b4 .branch-icon { background: rgba(143,191,174,0.14); }
+  .b5 .branch-icon { background: rgba(184,155,208,0.14); }
+  .b6 .branch-icon { background: rgba(163,154,140,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #b5ada1;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(217,164,65,0.42);
+  }
+  .leaf-list strong { color: #f2e9d8; font-weight: 600; }
+  .leaf-list em { color: #e4b866; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f2e9d8; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #7e766a; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #d4cccc;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(217,164,65,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #877e70; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(217,164,65,0.035);
+    border: 1px solid rgba(217,164,65,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f5ead8; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(217,164,65,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #b5ada1; }
+  .action-card strong { color: #f2e9d8; }
+  .action-card em { color: #e4b866; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #6f685c;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🎭 2026年12月21日 · 每日一学</div>
+  <div class="book-title">情商</div>
+  <div class="book-subtitle">Emotional Intelligence：1995 年，戈尔曼把「情绪」从私事变成了公共智力——他综合脑科学、心理学与教育研究，提出：觉察自己的情绪、管住冲动、在挫折里自我激励、读懂他人的情绪、处理好关系，这五项能力是与智商并列的另一套「智力」；它决定一个人能不能把聪明用出来。</div>
+  <div class="book-author">作者：丹尼尔·戈尔曼（Daniel Goleman，1946– ），哈佛大学心理学博士，长期为《纽约时报》报道脑与行为科学；1995 年本书出版后「情商」（EQ）成为全球流行概念，1994 年参与联合创办 CASEL（学业、社交与情绪学习协作组织）。本书为<em>科普式综合与议程倡议</em>，不是系统综述或实证手册，也不是「情绪管理鸡汤」<br>英文原版：Emotional Intelligence: Why It Can Matter More Than IQ，Bantam Books，1995（2005 年出十周年纪念版）<br>简体中文版：《情商：为什么情商比智商更重要》，杨春晓 译，中信出版社，2010，353 页，ISBN 978-7-5086-2236-1；中信出版集团 2018 年第 2 版，476 页，ISBN 978-7-5086-8376-8<br>定位：<em>情绪智力的科普奠基与大众传播之作</em>；<em>不是</em>「智商不重要」，也<em>不是</em>「高情商 = 会做人」</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>情绪先到，判断可以后到；把判断权从情绪手里拿回来，才是「另一种智力」</h2>
+    <p>一句话主旨：智商只解释人生的一部分，决定一个人能不能把聪明用出来的，是情绪智力——<b>觉察自己、管住冲动、自我激励、读懂他人、处理关系</b>五件事<br>三条主线：<b>情绪大脑</b>（为什么情绪总比道理快）→ <b>五项能力</b>（从内到外怎么练）→ <b>场域与机会</b>（婚姻、职场、健康、家庭、学校）<br>总公式：<b>先看见（觉察）→ 再降温（调节）→ 后行动（选择）</b>；不是赶走情绪，而是不让它在峰值替你做决定<br>底色：不是「不发脾气」，也不是「讨好所有人」；是<b>在情绪里保住判断力，并用它换回关系与行动的余地</b></p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>情绪不是理性的噪音，而是演化留给我们的行动线索；戈尔曼要论证「情绪智力」是与智商不同的另一套能力，而且更直接地决定人生走向。</li>
+        <li><strong>核心命题一：情绪有功能。</strong>恐惧、愤怒、喜悦、爱、悲伤、厌恶都被塑造来为行动做准备；问题不在情绪存在，而在现代情境里它常「来得太快、强度失配」。</li>
+        <li><strong>核心命题二：不是关掉情绪，而是让它与理性协作。</strong>聪明人做蠢事，往往不是缺想法，而是冲动、自负、焦虑先占了上风；情商不是压掉情绪，是让判断有机会上线。</li>
+        <li><strong>核心命题三：五项能力。</strong>自我觉察、自我调控、自我激励、同理心、社交技能——从「看懂自己」到「与人协作」，是一条由内而外的能力链。</li>
+        <li><strong>核心命题四：情商可以学。</strong>情绪回路会因经验被重塑；童年是较大的机会窗口，成年后的有意识练习仍能改写反应习惯与关系模式——但可塑性有边界，不是无限。</li>
+        <li><strong>核心命题五：场域决定后果。</strong>同一套情绪能力，放进婚姻、管理、健康、家庭与学校，会分别变成复利或复损；脱离情境谈「情商高」没有意义。</li>
+        <li><strong>核心命题六：「聪明」的边界。</strong>IQ 高的人反而可能更擅长替自己的冲动辩护；跨过学业门槛之后，决定长期成绩的是抗挫恢复、延迟满足与协作能力。</li>
+        <li><strong>一句话机制。</strong>事件激活情绪 → 觉察并命名（认识自己）→ 调节与降温（不做冲动的奴隶）→ 重新选择行动 → 同理对方、处理关系（社交的艺术）→ 反复练习沉淀为性格与命运。</li>
+        <li><strong>一句总评与边界。</strong>它把「情绪」从私事变成可训练的能力，并给了可操作的语言（觉察、调节、共情式倾听）；但它本质是记者式综合与教育倡议，不是实证手册——「20/80」类数字、神经隐喻与「棉花糖」结论，都要按证据重新校准。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　情绪大脑：情绪为何能「劫持」理性（第 1–2 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（第 1 章 情绪的功能 / 第 2 章 情绪劫持的解剖）。</strong>先回答两个问题：情绪有什么用？为什么它有时会绕过理智直接接管行动？这两章是全书其余部分的生物学地基。</li>
+        <li><strong>情绪为行动做准备。</strong>愤怒时血涌向手、心率升高，便于攻击与威慑；恐惧时血涌向腿部大肌群、瞳孔放大，便于逃跑；喜悦时放松、恢复、愿意探索；爱让人温柔、依恋；悲伤降低活动、利于哀悼与求助；厌恶让人远离污染物。</li>
+        <li><strong>「为行动准备」是双重刃。</strong>同一套反应，放在原始威胁面前是保护，放在一封邮件、一句评价、一次争吵里就变成过度反应——现代生活的情绪难题，多半是「旧反应遇到了新场景」。</li>
+        <li><strong>双通路：快路与慢路。</strong>感觉信号有一条「丘脑→杏仁核」的短通路，信息少、速度快、反应粗；另一条「丘脑→皮层→杏仁核」的长通路，慢一些，但能辨别细节、修正误判。</li>
+        <li><strong>杏仁核劫持。</strong>在皮层还没搞清楚状况之前，杏仁核已按「这像过去的威胁」拉响警报、启动身体反应——戈尔曼称之为「情绪劫持」：事后才知道反应过头，但当下已经做出动作。</li>
+        <li><strong>压力下的前额叶。</strong>急性与慢性应激会占用前额叶的「工作记忆」资源，让人变得刻板、固执旧办法、失去灵活切换的能力——这为「生气时讲不通道理」「越焦虑越做不好」提供了机制解释。</li>
+        <li><strong>情绪记忆与早期设定。</strong>杏仁核保存的是「粗线条的情绪记忆」：碎片、感官、没有时间标签；童年经验会设下反应阈值——这是后文「创伤与情绪再学习」「气质不是宿命」的伏笔。</li>
+        <li><strong>前额叶是刹车。</strong>前额叶与杏仁核之间的连接提供抑制与重评；戈尔曼强调「神经可塑性」：练习可以让刹车更早、更稳地上线。</li>
+        <li><strong>本层提醒。</strong>这套「旧脑 vs 新皮层」「杏仁核劫持」的叙述是 1990 年代大众神经科学的简化（借自 LeDoux 等人的恐惧通路研究）；当代情绪科学对「一种基本情绪对应一个脑区」已有大量批评（见边界卡片）。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　情商的五项能力：从觉察自己到读懂他人（第 3–8 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（第 3 章 聪明为何会变笨 / 第 4 章 认识自己 / 第 5 章 冲动的奴隶 / 第 6 章 主导性能力 / 第 7 章 同理心的根 / 第 8 章 社交的艺术）。</strong>第 3 章立论「智商不是全部」，第 4–8 章把五项能力逐项拆开。</li>
+        <li><strong>自我觉察（第 4 章）：</strong>能在情绪发生的当下识别它、叫出它的名字、评估它的强度；说的是「我现在很生气」，而不是「我就是个愤怒的人」。能「观察自己」是全部情绪能力的起点。</li>
+        <li><strong>情绪词汇表是训练工具。</strong>能区分「烦躁—失望—羞耻—焦虑—委屈」的人，较少被笼统的「难受」牵着走；戈尔曼称之为对心境的「元认知」能力——先分得清，才谈得上管。</li>
+        <li><strong>自我调控（第 5 章）：</strong>管理冲动、延迟满足、从愤怒与焦虑中恢复、学会倾诉与自我安抚。核心不是压抑，而是「选择是否、何时、以何种方式表达与行动」。</li>
+        <li><strong>棉花糖：延迟满足。</strong>Mischel 的实验中，能把注意力从棉花糖上移开、或用想象重新框定诱惑的孩子，多年后在学业与社交上表现更好；戈尔曼把它当作「自控是可训练能力」的关键证据（复现争论见边界）。</li>
+        <li><strong>自我激励（第 6 章）：</strong>希望与乐观不是口号，而是解释风格的差异——把挫折看作暂时、局部、可改变的人，更愿意再试一次；「心流」让人在专注中获得回报，这两者合起来把情绪能量转成坚持。</li>
+        <li><strong>同理心（第 7 章）：</strong>「感受他人的感受」既包括从语调、表情、姿态里读信号，也包括自己情绪先稳下来、不被对方的情绪卷走；很多「不肯帮」其实是「没读懂」。</li>
+        <li><strong>社交技能（第 8 章）：</strong>组织、协商、连接、社交洞察四项能力；还包括「表演规则」——在合适的场合、以合适的方式表达情绪，而不是把所有真实感受一股脑外放。</li>
+        <li><strong>五项能力的关系。</strong>觉察是地基、调控是承重墙、激励是发动机、同理是桥梁、社交是出口——不是五个分数，而是同一条链的五个环节；戈尔曼的「混合模型」把能力与人格、动机混在一起，与学术界的「能力模型」并不相同。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　情商的运用：婚姻、职场、健康、家庭与创伤（第 9–13 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（第 9 章 亲密敌人 / 第 10 章 用心管理 / 第 11 章 心灵与医药 / 第 12 章 家庭熔炉 / 第 13 章 创伤与情绪再学习）。</strong>把前两层的能力放进五个真实场域检验：关系、工作、身体、家庭、创伤。</li>
+        <li><strong>亲密关系（第 9 章）：</strong>戈尔曼借 Gottman 的追踪研究——批评、轻蔑、辩护、冷战（「四骑士」）反复出现，是关系恶化的信号；「情绪泛滥」时讲什么都没用，能修复的伴侣才走得远。</li>
+        <li><strong>先接住情绪，再处理问题。</strong>对方抱怨时先同理、后建议，常比讲道理有效；冲突里能说出「我现在很生气，我需要……」而不是「你总是……」，是把情绪翻译成请求的能力。</li>
+        <li><strong>管理（第 10 章）：</strong>好老板不是不批评，而是「对事不对人、私下说、给出可以做的下一步」；领导者的情绪会传染整个团队，戈尔曼引用 McClelland 的胜任力研究发现：明星绩效者区别于普通人的，更多是情商类特质而非纯认知能力。</li>
+        <li><strong>最难的反馈。</strong>先安放对方的自我价值（承认其动机与长处），再讲事实与影响，最后一起定下一步；管理者既要表达自己的情绪，也要管理对方的情绪——这就是情绪劳动。</li>
+        <li><strong>心灵与医药（第 11 章）：</strong>敌意、愤怒与长期压力与心血管风险相关；社会支持与亲密关系与健康、预后相关；情绪管理不是养生偏方，而是健康管理的一部分。</li>
+        <li><strong>家庭熔炉（第 12 章）：</strong>家庭是情感教育的第一所学校。父母对情绪的处理方式会被孩子原样学走；「先承认情绪、再命名、再设界、一起找办法」的「情绪教练」型父母，比只会说「不许哭」「这有什么好怕」的父母，更能养出会处理感受的孩子。</li>
+        <li><strong>创伤与再学习（第 13 章）：</strong>创伤记忆是碎片化、感官化、没有时间标签的「杏仁核式记忆」；恐惧不是靠遗忘解决，而是在安全关系与可控暴露中「重新学习」——这解释了暴露疗法、认知加工与创伤治疗为什么有效。</li>
+        <li><strong>本层总结。</strong>五个场域共同说明：情商不是软技能——它决定关系能不能持续、团队有没有安全感、身体要不要为此付账、孩子能不能学会对待自己的感受。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　情绪素养：气质不是宿命，窗口不止一次（第 14–16 章 + 附录）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨（第 14 章 气质不是宿命 / 第 15 章 情绪文盲的代价 / 第 16 章 学校里的情绪教育 + 附录）。</strong>从「诊断」转向「希望」：气质有底色，但仍可被经验改写；教育是系统性的机会之窗。</li>
+        <li><strong>气质 ≠ 命运（第 14 章）。</strong>Kagan 的「行为抑制」研究：4 个月大时对陌生刺激高度敏感的婴儿，童年在陌生情境里更可能胆怯；但并非注定——养育方式、经验与「人—环境匹配」会改变走向。</li>
+        <li><strong>基因给的是底色。</strong>先天差异影响的是阈值与速度，不是在某个场景「必定怎样」；后被反复练习的觉察、调节与关系经验，能在回路层面补上「软件」。</li>
+        <li><strong>情绪文盲的代价（第 15 章）。</strong>戈尔曼用美国的青少年数据提出问题：暴力、抑郁、进食障碍、退学、霸凌，与情绪素养的缺失相互纠缠；他据此批评只重认知教育、忽视情绪教育的体系。</li>
+        <li><strong>学校里的情绪教育（第 16 章）。</strong>从纽黑文「社会发展计划」到 Nueva 学校「自我科学」课，再到 SEL 运动：把自我觉察、自我调控、同理心、冲突解决写进课程，并配合家庭与社区。</li>
+        <li><strong>SEL 的愿景。</strong>情绪能力像阅读和数学一样可以教、可以练、可以评估；1994 年戈尔曼参与联合创办 CASEL，把「情绪素养」从一本书变成一场教育运动。</li>
+        <li><strong>机会之窗不止一次。</strong>童年窗口较大，但青春期、职场、婚姻、为人父母，都会重新提出情绪学习的课题——书以家庭与学校为主线，成年人读同样可以自修。</li>
+        <li><strong>附录是复习页。</strong>情绪的定义、情绪心智的特征（快速、先于思、联想、以偏概全、自我印证、以过去当作现在）与恐惧回路、SEL 课程与结果清单——先读懂情绪，再谈管理。</li>
+        <li><strong>从个人到系统。</strong>全书最后落在：情绪教育不是「软课」，而是医疗、刑事、家庭与学校共同的基础设施——这是戈尔曼作为记者的倡议，而不是已被证实的因果结论。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一：情商 = 不发脾气 / 圆滑 / 会做人。</strong>五项能力的核心是「识别 + 选择」，不是「压下去」；把「没脾气」「八面玲珑」当高情商，是把能力误当人设。</li>
+        <li><strong>误读二：情商 = 操纵他人。</strong>社交技能与同理心可以是双刃：用于理解与协作是情商，用于操控、PUA 与情感勒索是操纵术——同一把刀，目的不同。</li>
+        <li><strong>误读三：IQ 不重要 / EQ 决定 80% 的成功。</strong>「IQ 只占成功 20%」这一广泛流传的数字来源模糊、统计基础薄弱；智力对学业与复杂工作的预测力非常稳固，情商更像「跨过门槛之后把能力兑现出来」的系数。</li>
+        <li><strong>误读四：情绪是「原始低级的」，理性是「高级的」。</strong>当代情绪科学（情绪建构论、预测加工）对「基本情绪各自对应脑区」提出严峻挑战；书中的「旧脑 vs 新皮层」「杏仁核劫持」是 1990 年代的大众化简化，不是今天的定论。</li>
+        <li><strong>证据层一：两条学术谱系不同。</strong>Salovey 与 Mayer（1990）提出「情绪智力」，走的是「能力模型」（觉察、运用、理解、管理情绪）；戈尔曼 1995 年把它写成大众书，并入动机、乐观、社交技能等，属「混合模型」，两者不是同一构念。</li>
+        <li><strong>证据层二：测量与增量效度有限。</strong>能力情商（如 MSCEIT 客观测验）在 IQ 与人格之外的增量解释力不大；混合模型情商与人格特质高度重叠——「EQ 决定成功」的强主张，在标准心理测量中拿不到干净的证据。</li>
+        <li><strong>证据层三：招牌研究多有待重估。</strong>棉花糖实验在 2018 年 Watts 等的大样本再分析中效应大幅缩小，且受家庭背景与认知能力影响；Terman 的高智商追踪未证明「高 IQ 必成功」、Gottman 的离婚预测、McClelland 的胜任力研究，均存在样本与重复性问题。</li>
+        <li><strong>证据层四：SEL 有效，但别吹大。</strong>学校 SEL 项目的多项元分析（Durlak 等 2011 等）显示对技能、行为、学业有正向但小的效应，且课后衰减较快；「上情绪课就能提分、减少犯罪」是过度承诺。</li>
+        <li><strong>时代缺口、文化边界与使用须知。</strong>① 成书于 1995 年，案例以美国中产家庭与企业为主，跨文化与不同阶层需重估；② 职场里「情商」常被用来要求员工做情绪劳动、把结构问题说成「你情商不够」；③ 抑郁症、PTSD、家暴等临床问题，本书只能补充、不能替代专业治疗；④ 金句均为中文概述／意译，非逐字直译。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（Emotional Intelligence，1995），以下 9 条均为中文概述／意译，非逐字引文；前 8 条对应各章主旨，末条为读书整理。引用请核对原书。</div>
+  <div class="quote-item">决定一个人能否把聪明用出来的，往往不是智商，而是他能不能管好自己的情绪。<span>中文概述 · 第 3 章（聪明为何会变笨）</span></div>
+  <div class="quote-item">情绪涌上来的那一刻，先行动的是带着旧经验的杏仁核，而不是还没看清状况的理性。<span>中文概述 · 第 2 章（情绪劫持）</span></div>
+  <div class="quote-item">愤怒时血先涌向手，恐惧时血先涌向腿——身体已经先一步替你做决定。<span>中文概述 · 第 1 章（情绪的功能）</span></div>
+  <div class="quote-item">真正的自知，不是没有情绪，而是能在情绪里看见自己。<span>中文概述 · 第 4 章（认识自己）</span></div>
+  <div class="quote-item">延迟满足的关键，不在你有多想要，而在等待时能不能把注意力从棉花糖上移开。<span>中文概述 · 第 5 章（冲动的奴隶）</span></div>
+  <div class="quote-item">希望不是盲目的乐观，而是相信「我还能找到办法」的那股韧劲。<span>中文概述 · 第 6 章（主导性能力）</span></div>
+  <div class="quote-item">同理心不是替对方难过，而是准确读到对方此刻正在经历什么。<span>中文概述 · 第 7 章（同理心的根）</span></div>
+  <div class="quote-item">亲密关系里的很多争吵，表面争的是对错，底下问的是「你有没有把我当回事」。<span>中文概述 · 第 9 章（亲密敌人）</span></div>
+  <div class="quote-item">家庭是孩子学习「情绪可以怎么被处理」的第一间教室；你怎么对待自己的情绪，孩子就怎么学会对待他的。<span>读书整理 · 全书主线（第 12 章）</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>给情绪起名字。</strong>每晚 3 分钟「情绪日志」：写下今天最强的一次情绪 + 触发事件 + 身体信号（哪里紧、哪里热）+ 给它起 2–3 个准确的名字（是烦躁、羞耻、失望，还是焦虑？）。<em>连续 2 周；目标是更快「看见」，不是「没有情绪」。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>6 秒与 20 分钟。</strong>情绪冲顶时，先做 6 次缓慢呼气或默数 10 秒再开口；强烈愤怒的生理唤起通常要 20 分钟左右才回落——重要回复、争吵、谈判，都放到「回来之后」再处理，不在峰值做决定。</p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>重评一句话。</strong>把「他就是故意针对我」改写成问题：「他为什么在这个时间点这样反应？还有别的解释吗？」写下 2 个替代解释 + 1 个可核实的事实，再决定要不要回应。</p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>情绪教练型对话。</strong>面对孩子／伴侣／下属的强烈情绪，按四步走：先命名（「你看起来很失望」）→ 接住（「这确实很难」）→ 设界（「但不能摔东西」）→ 找办法（「下次你想怎么试？」）。别急着讲道理。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>反馈前先降温。</strong>批评下属或同伴前，先问自己：「我想解决的是这件事，还是我此刻的情绪？」用「事实 → 影响 → 请求」三句式说，不在公开场合发起，不在情绪峰值说。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>每周一次「只倾听」。</strong>和亲近的人留 15 分钟，只做复述与提问，不给建议、不比较、不急着安慰；事后记下对方一个「没说出口的情绪」，下次回应它。</p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-21 · 情商（Emotional Intelligence）<br>
+  单人份阅读时长约 170 分钟（简中 2010 版 353 页 / 2018 版 476 页；建议顺序：第 1–2 章 → 第 4–8 章 → 第 9–11 章 → 第 14 章 → 第 16 章；第 12–13 章可作家庭与创伤延伸阅读）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
