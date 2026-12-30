@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 引爆点</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #06141b 0%, #0b2029 46%, #04101a 100%);
+    min-height: 100vh;
+    color: #a9bcc0;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(63,224,176,0.08);
+    border: 1px solid rgba(63,224,176,0.30);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #3fe0b0;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #e9fff8, #3fe0b0, #ff5a5f, #ffb54a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #9fb5b8;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #6f878d;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #3fe0b0; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #0f2c33, #06141b);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(63,224,176,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(63,224,176,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(255,90,95,0.12); }
+  }
+  .center-node h2 { font-size: 21px; color: #f0fffb; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(240,255,250,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #3fe0b0; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #ff5a5f; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #ffb54a; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #5cb8ff; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #c792ea; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8fa3b0; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f2fffb;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(63,224,176,0.14); }
+  .b2 .branch-icon { background: rgba(255,90,95,0.14); }
+  .b3 .branch-icon { background: rgba(255,181,74,0.14); }
+  .b4 .branch-icon { background: rgba(92,184,255,0.14); }
+  .b5 .branch-icon { background: rgba(199,146,234,0.14); }
+  .b6 .branch-icon { background: rgba(143,163,176,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a7b9bd;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(63,224,176,0.42);
+  }
+  .leaf-list strong { color: #f2fffb; font-weight: 600; }
+  .leaf-list em { color: #3fe0b0; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f2fffb; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #6f878d; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c9d8da;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(63,224,176,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #768c91; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(63,224,176,0.035);
+    border: 1px solid rgba(63,224,176,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f2fffb; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(63,224,176,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #a7b9bd; }
+  .action-card strong { color: #f2fffb; }
+  .action-card em { color: #3fe0b0; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #57707a;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🧫 2026年12月24日 · 每日一学</div>
+  <div class="book-title">引爆点</div>
+  <div class="book-subtitle">The Tipping Point: How Little Things Can Make a Big Difference——流行不是偶然的运气，也不只是大预算砸出来的：当少数关键人物、一条粘得住的信息、以及一个恰到好处的情境同时就位，观念、行为与潮流会在某个阈值处突然越过临界点、自行扩散；但同一套法则既解释成功，也解释为什么大量同样用心的尝试悄无声息。</div>
+  <div class="book-author">作者：马尔科姆·格拉德威尔（Malcolm Gladwell），《纽约客》特约撰稿人，曾任《华盛顿邮报》记者；本书为<em>记者式叙事</em>的通俗社科，以案例串联论点，<em>不是</em>系统实证研究，也<em>不是</em>「病毒式营销配方」<br>英文原版：The Tipping Point: How Little Things Can Make a Big Difference，Little, Brown，2000，279 页；Back Bay 2002 平装本增补新后记<br>简体中文版（同书多名）：《引爆点：如何引发流行》，钱清、覃爱冬 译，中信出版集团，2020-08 第 5 版，41+278 页，69.00 元，ISBN 978-7-5217-1938-3；《引爆点：如何引发流行》，中信出版社，2014，29+256 页，36.00 元，ISBN 978-7-5086-3573-6；更早另有 2006 版（ISBN 7-5086-0546-2）与 2009 版《引爆点：如何制造流行》（ISBN 978-7-5086-1582-0）<br>定位：<em>社会流行的条件清单</em>；<em>不是</em>「找对网红就能火」，也<em>不是</em>「破窗理论支持严打」</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>三法则 × 临界点：小改变如何引发大流行，又在哪里失效</h2>
+    <p>一句话主旨：流行是一种「社会流行病」——它由三类携带特殊社交天赋的少数人、一条粘得住的信息、以及一个高度敏感的情境共同点燃；变化不是渐变累积，而是在某个阈值处突然倾覆<br>三条主线：<b>个别人物</b>（联系员 / 内行 / 推销员）→ <b>附着力</b>（让信息值得记住并改变行为）→ <b>环境威力</b>（破窗与 150 人尺度）<br>总公式：<b>关键少数 × 粘性信息 × 情境敏感 = 越过临界点的社会流行</b>；三者是乘法，缺一项，投入再多也只是噪音<br>底色：不是「流行可以被制造」，而是<b>看清哪些微小变量真正改变了扩散条件，同时承认失败样本与运气</b></p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>观念、行为与潮流的扩散遵循流行病学逻辑：少量关键个体、一条有粘性的信息、一个合适的环境，就能在某个临界点引发剧变——小因可以有大果。</li>
+        <li><strong>书名与问题。</strong>「引爆点」借自流行病学（临界质量、阈值、沸点）；作者要回答：为什么有些产品、思想、行为突然流行，另一些同样用心的却无声无息？</li>
+        <li><strong>核心命题一：三大法则。</strong>个别人物法则（谁在传）、附着力因素法则（传的内容粘不粘）、环境威力法则（在什么情境里传）——三者共同作用，而不是各自单独成立。</li>
+        <li><strong>核心命题二：少数人做多数传播。</strong>社会流行的成败，高度依赖一批拥有罕见社交天赋的人：联系员把人连起来，内行把信息说准，推销员把意愿推过线。</li>
+        <li><strong>核心命题三：粘性可以被设计。</strong>信息被看见不等于被记住、更不等于改变行为；重复、节奏、包装与「翻译」上的小改动，能让同一条信息从滑走变成粘住。</li>
+        <li><strong>核心命题四：情境先于人格。</strong>人对自己所处环境的敏感程度远超承认：街区里的一扇破窗、群体的人数尺度、当下氛围，常常比「他是什么样的人」更能解释行为。</li>
+        <li><strong>核心命题五：翻译即命运。</strong>同一件东西换一个语境、换一群人解读，意义就完全不同——Airwalk 从小众滑板鞋变大众品牌再衰落，流言改一个字就换了性质，都是「翻译」的结果。</li>
+        <li><strong>一条机制链。</strong>少数关键人把信息带进跨圈层网络 → 信息经包装与翻译变得粘住 → 环境线索降低行动门槛 → 达到阈值 → 从众与模仿接棒，扩散自我维持。</li>
+        <li><strong>一句总评与边界。</strong>它提供了极好用的「三法则检查表」与一批迷人案例，但本质是事后叙事：成功故事被记住千万遍，同样具备三法则却失败的故事没人写。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　流行三法则总纲（导言与第 1 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 1 章把「流行」从玄学变成可拆解的结构：先给出「引爆点」的定义，再列出三条法则，后六章逐一展开。</li>
+        <li><strong>定义「引爆点」。</strong>观念、趋势或社会行为越过阈值、突然倾覆并像野火一样扩散的那一刻——临界质量、阈值、沸点，三者说的是同一件事。</li>
+        <li><strong>流行的三个特征。</strong>① 传染性：像病毒一样在人与人之间传递；② 小因大果：微小的初始差异被放大成巨大结果；③ 骤变而非渐变：多数变化在阈值前看似无效，过线后一夜之间完成。</li>
+        <li><strong>法则一「个别人物」。</strong>Law of the Few：少数拥有特殊社交天赋的人（联系员、内行、推销员）承担了大部分传播工作，符合「二八」式的极不均衡分布。</li>
+        <li><strong>法则二「附着力」。</strong>Stickiness Factor：信息本身要「粘得住」——被记住、被复述、被转化为行动；粘性不是内容好，而是包装与结构让人接得住。</li>
+        <li><strong>法则三「环境威力」。</strong>Power of Context：我们的行为高度依赖情境细节——街道的秩序、群体的人数、周围人的行为，都比我们自认的更起作用。</li>
+        <li><strong>与流行病学的类比。</strong>疫情需要传染源、传播途径与易感人群；社会流行同样需要「携带者（个别人物）」「病原体（信息粘性）」与「易感环境（情境）」，三者对应三条法则。</li>
+        <li><strong>三法则的乘法关系。</strong>不是加法而是乘法：人对了但信息不粘，火不起来；信息很粘但环境抵触，也火不起来；环境合适却无人跨圈传播，同样止步于小圈子。</li>
+        <li><strong>本层提醒。</strong>三法则是「条件清单」，不是「操作按钮」；作者在结论里也承认，粘性与时机很难事前判定，事后解释永远比事前预测容易。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　个别人物法则：谁在传（第 2 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 2 章用保罗·里维尔的夜骑开篇：同一条情报、同一个夜晚、两个信使，一个引爆了独立战争，一个无人响应——差别在人。</li>
+        <li><strong>联系员「Connectors」。</strong>认识极多人、跨圈层、擅长记住并连接他人；他们的力量来自「弱连接」：熟人圈之外的那根线，才通向新信息与新机会（Granovetter 1973 弱连接研究）。</li>
+        <li><strong>内行「Mavens」。</strong>信息专家与价格行家：知道哪家店便宜、哪款产品值、哪里能修；他们分享不是为了说服你，而是为了帮到你——「市场内行」概念由 Feick &amp; Price（1987）实证提出。</li>
+        <li><strong>推销员「Salesmen」。</strong>把意愿推过最后一道线的人：说服靠的不只是论据，还有非语言线索、情绪感染与「被读到的真诚」（与同作者《眨眼之间》的微表情研究相接）。</li>
+        <li><strong>三类人的分工。</strong>联系员负责「传得广」，内行负责「说得准」，推销员负责「推得动」；一场流行往往需要三类人同时在场，而非一个人全能。</li>
+        <li><strong>经典案例：里维尔 vs 道斯。</strong>里维尔既是联系员又兼具内行与推销员气质：知道该找谁、知道消息为什么重要、能把犹豫的人说动；道斯只是「一个普通的好人」。</li>
+        <li><strong>六度分隔的来处。</strong>Milgram（1967）的转信实验显示陌生人之间平均只需几跳相连；但真正送达的信件只占少数——「世界很小」与「你未必连得到」同时成立。</li>
+        <li><strong>组织里的对应角色。</strong>跨部门都喜欢找的那个人（联系员）、谁都来问「该买哪个」的那个人（内行）、临门一脚能说服客户的那个人（推销员）；找到他们，比群发一百封邮件有效。</li>
+        <li><strong>本层提醒。</strong>「关键少数」有很大成分是网络位置（中心性、跨界桥位）而非人格标签；把三类人当成人格测试来「扮演」，往往学成四不像。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　附着力与环境威力（第 3–5 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 3 章讲「信息如何粘住」，第 4 章讲「环境如何支配行为」，第 5 章把环境缩小到「人数尺度」：150 这个神奇数字。</li>
+        <li><strong>附着力是什么。</strong>不是「被看到」，而是「被记住并被行动」；作者的说法是：存在一种简单的包装方式，在合适条件下能让信息变得不可抗拒，关键在于把它找出来。</li>
+        <li><strong>案例「芝麻街」（1969）。</strong>把节目按孩子的注意力节奏重构：动画、幽默、重复、音乐与快切；教育测试局（ETS）评估显示，重度观看的学龄前儿童确实学到更多——「形式」让内容粘住。</li>
+        <li><strong>案例「蓝狗线索」（1996）。</strong>极致的重复与可预测：同一集一周播五遍，主持人「跟着孩子一起演」，把观看变成参与；用结构而不是新奇感制造粘性。</li>
+        <li><strong>粘性的关键与悖论。</strong>小改动（顺序、节奏、包装、加入互动）可能带来大差别；但什么会粘住往往事前不可知——这也是「粘性」最难被当作配方的原因。</li>
+        <li><strong>环境威力·破窗。</strong>Wilson &amp; Kelling（1982）提出破窗理论：可见的失序（涂鸦、逃票、破窗）传递「无人管」的信号，诱发更严重的越轨；书中以 1980 年代纽约地铁清理为例。</li>
+        <li><strong>破窗的源头实验。</strong>Zimbardo（1969）把两台弃置不用的汽车分别放在布朗克斯与帕洛阿尔托：前者很快被拆空，后者在「主动破坏」后才被破坏——环境线索改变行为门槛。</li>
+        <li><strong>神奇的数字「150」。</strong>Dunbar 以灵长类新皮层比例推算人类稳定社交上限约 150；作者举 Gore-Tex 工厂控制在 150 人内、Hutterite 教团分驻等例，说明人数尺度影响「彼此认识」与规范执行。</li>
+        <li><strong>基本归因错误（Ross）。</strong>我们习惯把行为解释成「他就是这样的人」，却低估情境的力量；环境威力法则要求先把情境当变量看，再谈性格——但情境不是决定论，作者也反对宿命读法。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　个案与转化：从信息到行为（第 6–8 章与后记）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 6–7 章用四个个案检验三法则如何组合：流言、运动鞋、青少年吸烟、自杀流行；第 8 章与后记收束为「可以做什么」。</li>
+        <li><strong>个案一「流言」。</strong>流言之所以流行，靠粘性（简单、具体、带情绪）与「翻译」（听上去合理比真的更重要）；小改动在转述中被放大成完全不同的故事。</li>
+        <li><strong>个案二「Airwalk 运动鞋」。</strong>从小众滑板鞋到主流时尚，是成功的「翻译」；当品牌进入大众语境、失去原初文化含义，同一套设计就失效——翻译既能引爆也能熄火。</li>
+        <li><strong>个案三「青少年吸烟」。</strong>吸烟流行不是「广告骗了孩子」，而是「酷」的同伴许可、个别人物示范与香烟本身的粘性叠加；只讲健康危害的劝阻，没打中真正让人开始的那一环。</li>
+        <li><strong>个案四「自杀流行」。</strong>密克罗尼西亚青少年自杀集群与「维特效应」（Phillips 1974 发现名人自杀报道后自杀率上升）说明：自杀在特定条件下也会成为被模仿的「可粘住」行为。</li>
+        <li><strong>结论章要义。</strong>小处着手：不要只靠大预算与宏大口号，而要聚焦少数关键人、改造信息的包装与所处情境；与环境合作，比对抗环境有效。</li>
+        <li><strong>后记的补充。</strong>2002 年平装本后记回应了「三法则被滥用为营销术」：作者强调这更像是理解世界如何运作的方式，而不是可保证成功的说明书。</li>
+        <li><strong>组织与个人应用。</strong>推动一项新习惯、新规范或新想法时，问三件事：谁在跨圈传递？信息是否翻译成对方已在意的语言？环境里有哪些线索在反对它？</li>
+        <li><strong>本层提醒。</strong>四个个案都是精心挑选的「讲得通」案例；用它们启发思考可以，用它们保证结果不行——个案的说服力与因果证据是两回事。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「三法则 = 成功配方」。</strong>书中从未承诺可复制：大量同样用足三法则的项目悄无声息；把条件清单读成操作手册，就是典型的幸存者偏差。</li>
+        <li><strong>误读二「影响者决定一切」。</strong>这是本书最受挑战处：Watts &amp; Dodds（2007）建模发现，大规模「易感人群」比少数影响者更能驱动社会级联；Goel、Watts &amp; Goldstein（2012）对在线扩散的分析也显示，多数级联由大量小影响者共同驱动。</li>
+        <li><strong>误读三「150 是硬定律」。</strong>Dunbar（1992）的数字来自灵长类新皮层比例的外推，属近似假设；Lindenfors 等（2021）重分析认为数据不支持 150 的硬上限；Gore 的 150 人上限是单一组织经验，不宜推广为管理学定律。</li>
+        <li><strong>误读四「破窗 = 严打轻罪」。</strong>作者本意是改善可见的秩序与环境，而非「零容忍」；Harcourt &amp; Ludwig（2006）对纽约与五城实验的再分析显示破窗警务效果有限，Sampson &amp; Raudenbush（1999）指出失序与犯罪同为集中贫困与低集体效能的结果。</li>
+        <li><strong>证据层一「记者式综合」。</strong>作者是记者而非研究者：全书用案例与二手研究串联，无原创实验，描述多于解释，且成功案例被系统性地过度呈现。</li>
+        <li><strong>证据层二「粘性的事前不可知」。</strong>芝麻街与蓝狗线索的评估属特定时代、单一频道的电视环境；书中也承认粘性往往只有做完才知道，这让「附着力法则」更接近事后描述而非可预测规律。</li>
+        <li><strong>证据层三「六度分隔的真伪」。</strong>Milgram 实验送达率有限；Facebook（2016）称任意两人平均相隔 3.57 度，但这是平台内的算法连通性；Watts &amp; Strogatz（1998）的小世界网络说明「短路径」是网络结构属性，不等于人人都是联系员。</li>
+        <li><strong>证据层四「时代缺口」。</strong>本书成于 2000 年：算法推荐、社交平台、网红经济与注意力碎片化既放大了三法则也改写了它——平台本身成为最大的「联系员」，而「破窗」思维正被搬去讨论平台内容治理。</li>
+        <li><strong>版本与使用须知。</strong>英文原版 Little, Brown 2000，279 页，Back Bay 2002 平装本附新后记；简中《引爆点：如何引发流行》钱清、覃爱冬 译，中信出版集团 2020-08 第 5 版，41+278 页，ISBN 978-7-5217-1938-3；2014 版中信出版社，ISBN 978-7-5086-3573-6；更早另有 2006 版与 2009 版《引爆点：如何制造流行》（ISBN 978-7-5086-1582-0），检索须合并同书多名；金句均为中文概述／意译。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（The Tipping Point，2000），以下 9 条均为中文概述／意译，非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">看身边的世界：它看上去坚不可摧，其实不是。只要在恰当的地方轻轻一推，它就会倾斜。<span>核心命题直译 · 结语</span></div>
+  <div class="quote-item">引爆点，就是观念、趋势或社会行为越过阈值、突然倾覆、像野火般扩散的那一刻。<span>中文概述 · 导言</span></div>
+  <div class="quote-item">流行的三法则：个别人物法则、附着力因素法则、环境威力法则。<span>中文概述 · 第 1 章</span></div>
+  <div class="quote-item">任何一场社会流行的成败，都高度依赖一批拥有罕见社交天赋的人是否参与其中。<span>中文概述 · 第 2 章</span></div>
+  <div class="quote-item">存在一种简单的包装方式，在合适的条件下能让信息变得不可抗拒；你要做的，是把它找出来。<span>中文概述 · 第 3 章</span></div>
+  <div class="quote-item">人对自己所处环境的敏感程度，远远超过我们愿意承认的。<span>中文概述 · 第 4 章</span></div>
+  <div class="quote-item">看得见的失序会发出「这里没人管」的信号——一扇破窗若不被修补，很快整栋楼都会被打破。<span>中文概述 · 第 4 章（破窗理论）</span></div>
+  <div class="quote-item">150 是一个人能维持「真正认识彼此」的关系的人数上限；超过它，规范就开始失灵。<span>中文概述 · 第 5 章</span></div>
+  <div class="quote-item">三法则不是配方，而是一张检查表：找对少数人，让信息粘住，改造情境——然后，仍然要敬畏运气与失败样本。<span>读书整理（全书总结）</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>推广任何想法前，先过三法则清单。</strong>写下三行：谁在跨圈层传递它（联系员／内行／推销员）？这条信息凭什么会被记住并照做？现在的环境里，有哪些线索在反对它？<em>一行答不上来，就别急着加大音量。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>把「说服」改成「翻译」。</strong>不要先证明你说得对，而是先问对方已经在乎什么、用什么语言想问题、在什么场景下会用到它；把同一件事为不同的人重写一遍。Airwalk 的教训是：语境一变，同一个东西就成了另一个东西。</p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>做一次「粘性改版」小实验。</strong>把要传达的内容压到「一句话 + 一个动作 + 一个重复节律」，然后做小样本测试：三天后对方能否复述？一周内是否真的做了？<em>不能复述、没有行动的「听过」，不算粘住。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>改环境，而不是只靠意志力。</strong>把提示放到视线必经处，把第一步的阻力降到最小，去掉默认的干扰源；反过来，想减少某行为，就先修补那扇「破窗」。你不需要更自律，你需要更少的摩擦。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>维护关键少数，但别把宝押在他们身上。</strong>标出你所在系统里的联系员、内行与推销员并善待他们；同时按 Watts 的提醒，培育大量愿意尝试的普通人的土壤——只靠几个大节点的传播，最脆弱。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>听到「爆红故事」就问三个反事实问题。</strong>① 同一时期有多少同类项目失败了？② 平台红利、时机与运气占了几成？③ 那些失败者是否同样用足了三法则？<em>把这三问答完，你会少交很多「方法论」的学费。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-24 · 引爆点（The Tipping Point）<br>
+  单人份阅读时长约 150 分钟（中译 2020 第 5 版 278 页；建议顺序：导言 → 第 1–2 章 → 第 4–5 章 → 第 3 章 → 第 6–8 章与后记）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
