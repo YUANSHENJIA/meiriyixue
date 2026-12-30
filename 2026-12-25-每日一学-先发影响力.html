@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 先发影响力</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #070b16 0%, #0c1428 46%, #04060e 100%);
+    min-height: 100vh;
+    color: #a8b3c7;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(245,182,66,0.08);
+    border: 1px solid rgba(245,182,66,0.32);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #f5b642;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #fff8e8, #f5b642, #4dd8c0, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #9aa8bf;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #67758f;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #f5b642; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #14203a, #070b16);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(245,182,66,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(245,182,66,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(77,216,192,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #f7f9ff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(240,244,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #f5b642; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #4dd8c0; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #ff6b6b; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #b18cff; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #7fd69b; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8b97ad; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f7f9ff;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(245,182,66,0.14); }
+  .b2 .branch-icon { background: rgba(77,216,192,0.14); }
+  .b3 .branch-icon { background: rgba(255,107,107,0.14); }
+  .b4 .branch-icon { background: rgba(177,140,255,0.14); }
+  .b5 .branch-icon { background: rgba(127,214,155,0.14); }
+  .b6 .branch-icon { background: rgba(139,151,173,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a6b1c4;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(245,182,66,0.42);
+  }
+  .leaf-list strong { color: #f3f6ff; font-weight: 600; }
+  .leaf-list em { color: #f5b642; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f7f9ff; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #67758f; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c6d0e2;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(245,182,66,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #72809a; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(245,182,66,0.035);
+    border: 1px solid rgba(245,182,66,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f7f9ff; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(245,182,66,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #a6b1c4; }
+  .action-card strong { color: #f3f6ff; }
+  .action-card em { color: #f5b642; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #4f5d78;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🔦 2026年12月25日 · 每日一学</div>
+  <div class="book-title">先发影响力</div>
+  <div class="book-subtitle">Pre-Suasion: A Revolutionary Way to Influence and Persuade——说服的胜负往往不在开口之后，而在开口之前：当你能在信息抵达前把对方的注意力引向某一点、并让这一点与你要说的话连在一起，同样的论据会被赋予完全不同的分量；但先发影响力只是放大器，不是替代品——窗口很短，信息本身站不住，一切归零。</div>
+  <div class="book-author">作者：罗伯特·西奥迪尼（Robert Cialdini），亚利桑那州立大学心理学与市场营销学名誉教授，「影响力教父」；本书是《影响力》（Influence，1984）的续作，聚焦说服的「时机」与「前奏」；本书为<em>说服研究的通俗综述</em>，案例大量来自作者团队与同行的现场实验，<em>不是</em>「读心术式控场秘籍」<br>英文原版：Pre-Suasion: A Revolutionary Way to Influence and Persuade，Simon &amp; Schuster，2016<br>简体中文版：闾佳 译，北京联合出版公司（湛庐文化），2017-09，320 页，69.90 元，ISBN 978-7-5596-0344-9<br>定位：<em>注意力与联想的顺序设计</em>；<em>不是</em>「话术模板」，也<em>不是</em>「注意力决定一切」</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>先布置「看什么、想起什么」，再让信息出场</h2>
+    <p>一句话主旨：说服的效果不只取决于信息本身，更取决于信息出现之前，对方的注意力落在哪里、哪些概念被激活——先发影响力就是安排这个「之前」<br>两大武器：<b>注意力</b>（把焦点放到哪里）→ <b>联想</b>（让焦点与什么相连）；再以<b>联盟</b>（共享身份）作为第七原则与放大器<br>关键公式：<b>先导线索 × 注意力焦点 × 联想方向 → 特权瞬间 → 信息获得更大权重</b>；窗口短暂，须与信息本身同向<br>底色：不是「学会套路就能操控人」，而是<b>理解人为何在开口之前就已被安排，并把这个知识用于正当的说服与自我防御</b></p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>说服不是从你开口那一刻才开始：在信息抵达前，对方处于什么心理状态（注意到什么、联想到什么、把自己看作哪一类人），决定了同一句话是被重视、被忽略还是被反驳。</li>
+        <li><strong>书名与问题。</strong>Pre-Suasion = pre（之前）+ persuasion（说服）；作者要回答的不是「该说什么」，而是「在说之前先做什么」。它是《影响力》（1984）的续作，而非替代。</li>
+        <li><strong>核心命题一：顺序即力量。</strong>先出现的线索会筛选后出现的信息；把最关键的因素提前置于对方注意中心，它就会在随后的判断里被赋予更高权重。</li>
+        <li><strong>核心命题二：两大武器。</strong>注意力（把焦点放到哪里）与联想（让焦点指向什么概念、画面与判断）；前者决定「权重」，后者决定「方向」。</li>
+        <li><strong>核心命题三：焦点就是原因。</strong>人们会把注意力所在的因素高估为更重要、更可能是原因——「被看见的变量」在解释与决策中享有系统性优惠。</li>
+        <li><strong>核心命题四：特权瞬间。</strong>当注意力被一个线索抓住，人会在很短的时间里变得更开放、更易顺从；说服者的工作，是在这扇窗打开时把信息递进去。</li>
+        <li><strong>核心命题五：联盟是第七武器。</strong>在六大原则（互惠、承诺一致、社会认同、喜好、权威、稀缺）之外，作者补上「联盟」：让对方感到「我们是一体的」。</li>
+        <li><strong>一条机制链。</strong>先导线索（问题／画面／场景／身份）→ 注意力转移 → 相关概念被激活 → 特权瞬间 → 信息获得更大权重 → 点头之后沉淀为自我概念与长期行为（长尾）。</li>
+        <li><strong>一句总评与边界。</strong>它把说服从「内容」推进到「时机与语境」，是近年最具操作性的说服框架；但其心理学根基——启动效应——正处在可复现性危机中，须把结论当作「有条件的线索设计」，而非「稳定的按钮」。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　注意力：特权瞬间与焦点（导言·第 1–3 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>导言提出「先发影响力」概念，第 1 章讲「特权瞬间」，第 2–3 章讲焦点为什么如此要紧（焦点最重要、焦点就是原因）。</li>
+        <li><strong>定义先发影响力。</strong>在传递信息之前，通过安排先导线索，让对方处于一种「准备好接受」的状态；作者称之为「把影响力武器用在信息出场之前」。</li>
+        <li><strong>特权瞬间（第 1 章）。</strong>注意力被某个线索抓住的那一瞬间，人的判断会向与该线索相关的方向倾斜；它是转瞬即逝的，不是永久的态度改变。</li>
+        <li><strong>为什么窗口会打开。</strong>人做判断时高度依赖当下最容易想起的内容；先导线索让某个概念「可及」，随后的评价便不自觉地用它作尺子。</li>
+        <li><strong>焦点最重要（第 2 章）。</strong>注意力落在哪，哪就被看作更重要；注意力移开，同一因素的分量随之下降——重要性不是固定属性，而是被注意力「临时授予」的。</li>
+        <li><strong>经典演示：问题顺序。</strong>先问「你对社交生活满意吗」再问「你对整体生活满意吗」，与反过来问，得到的生活满意度结论并不一致；先出现的问题决定了后面用什么尺子衡量。</li>
+        <li><strong>焦点就是原因（第 3 章）。</strong>若把注意力引向某个参与者、某个环节、某个细节，人们会高估它对结果的作用；解释世界时，被照亮的部分被当成原因，没被照亮的被忽略。</li>
+        <li><strong>实践含义。</strong>与其在论证里平均用力地堆十条理由，不如先安排对方「看向」你最有力的那一条——让它在对方的判断公式里占据分子位置。</li>
+        <li><strong>本层提醒。</strong>注意力只能改变权重，不能凭空造出事实；若被聚焦的因素与你的信息无关，或经不起追问，窗口打开之后也会迅速关上。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　注意力的开关与吸铁石（第 4–5 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 4 章「注意力开关」回答怎么把注意力吸过来；第 5 章「注意力吸铁石」回答怎么把它留住；先吸住，才能导向。</li>
+        <li><strong>开关一：生存相关刺激。</strong>与威胁、危险、性、食物等生存议题相关的线索，能近乎自动地捕获注意——这是进化写进注意力系统的优先级。</li>
+        <li><strong>开关二：意外与违和。</strong>打破预期的事物优先进入意识（「不对劲」比「对劲」更快被看见）；意外制造注意，但必须迅速与主题接上，否则只是惊扰。</li>
+        <li><strong>开关三：悬念与未解之谜。</strong>「想知道答案」的状态本身会锁住注意——谜题、悬念、被截断的叙述会让人留在原地等下文。</li>
+        <li><strong>吸铁石一：自我相关。</strong>「你」、自己的名字、与自己处境相关的信息会被优先注意并停留更久；谈话中把主语换成「你」，注意力就换了主人。</li>
+        <li><strong>吸铁石二：未完成的回路。</strong>被开启却未闭合的问题与任务会持续占用注意（常被援引为 Zeigarnik 效应；复制稳定性有争议，宜作经验规则而非定律）。</li>
+        <li><strong>吸铁石三：让对方参与。</strong>提问、请对方给建议、让对方做预测，比单向灌输更能维持注意——人对自己参与生成的结论记得更牢，也更愿负责。</li>
+        <li><strong>实施要点。</strong>先用开关赢得最初一秒，再用自我相关与参与把这一秒拉长成一段时间；然后用清晰的一句话把注意力「交接」给你的信息。</li>
+        <li><strong>本层提醒。</strong>吸来的注意力若不承接，就是标题党式空转：靠威胁或猎奇拉来的注意，若与信息不一致，只会激活与目标相反的联想。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　联想：语言与情境（第 6–8 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 6 章讲语言联想（文字与图像），第 7 章讲情境联想（外部环境与内在体验），第 8 章交代适用范围、实施方法与失效方式。</li>
+        <li><strong>语言联想·隐喻。</strong>同一件事换一个隐喻，判断与对策就变：把城市犯罪比作「猛兽」更支持严打与围捕，比作「病毒」更支持预防与治理。</li>
+        <li><strong>语言联想·韵律。</strong>押韵的句子更容易被当作真理（rhyme-as-reason）；谚语、口号、对仗之所以有力，是它们绕过了分析，把「顺口」误认成「正确」。</li>
+        <li><strong>语言联想·具象与命名。</strong>能被「看见」的描述比抽象论证更有说服力；给现象起什么名字、贴什么标签，决定了人们用什么框架去对待它。</li>
+        <li><strong>情境联想·外部环境。</strong>背景中的钱、清洁、温度、光线、音乐、气味与场所，都会激活一套概念并渗进判断——这是「环境先于论证」在起作用。</li>
+        <li><strong>情境联想·内在体验。</strong>情绪与身体感受常被当作「对当前对象的评价」（情绪即信息）：带着好心情评价产品或方案，分数会更高；先前体验会渗进后面的判断。</li>
+        <li><strong>情境联想·顺序与对比。</strong>先看到什么，会改变后看到东西的参照系：先呈现高价再呈现中价，后者显得便宜；先让对方面对困难，再提出方案，方案就更像解药。</li>
+        <li><strong>第 8 章·实施方法。</strong>三问自检：我希望对方此刻聚焦什么？什么线索能自然带来这个焦点？这个焦点与我的信息是否同向？三问答不齐，就不要动手。</li>
+        <li><strong>第 8 章·失效方式。</strong>焦点与信息错位、线索太强反客为主、被识破为操纵引发逆反、窗口关闭后无内容支撑——四种情况下，先发影响力会失效甚至反噬。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　联盟与长尾（第 9–12 章与尾声）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第三部分把先发影响力接到《影响力》的六大原则上：第 9 章讲放大，第 10–11 章给出第七武器「联盟」，第 12 章谈伦理，尾声谈影响力的长尾。</li>
+        <li><strong>影响力放大器（第 9 章）。</strong>把注意力与联想先导向互惠、承诺一致、社会认同、喜好、权威、稀缺中的任意一条，该原则的效力会被放大——因为人们会更愿意用那条原则来解释眼前的事。</li>
+        <li><strong>联盟是什么（第 10–11 章）。</strong>不是交换利益，而是共享身份：让对方感到「我们是一体的」「你是自己人」，此时帮忙不再被算作交易，而被当作分内之事。</li>
+        <li><strong>身心合一（第 10 章）。</strong>血缘、家族、籍贯、地域、母校、宗教、民族等「同类」身份；「我们」这个代词本身就能提升合作意愿。</li>
+        <li><strong>行动合一（第 11 章）。</strong>同步行动——一起唱歌、行军、跳舞、敲击节奏——会提升彼此的亲近感与配合意愿；共同经历与共同节律制造「同在一队」的体感。</li>
+        <li><strong>共同创造。</strong>一起动手做出来的东西会被更珍视（常被援引为 IKEA 效应）；共同付出本身就在制造联盟感——「我们一起做的」比「我给你的」更牢。</li>
+        <li><strong>使用次序。</strong>先建联盟，再谈请求：不是「拉关系走后门」，而是先确认共享身份（同一个团队／城市／职业／经历），再提出具体请求。</li>
+        <li><strong>道德伦理（第 12 章）。</strong>影响与操纵的分界：可公开性测试（对方事后知道我的用意，是否仍会认可）、是否对对方有利、是否基于真实信息——技巧不能成为越界的借口。</li>
+        <li><strong>尾声·影响力长尾。</strong>真正持久的影响不是一次点头，而是改变对方的自我概念与长期行为（「我是会做这件事的人」），并让支持这一身份的环境线索持续在场。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「先发影响力 = 话术套路」。</strong>它讲的是顺序与语境的设计，不是背几句金句；不理解注意与联想的机制，套路一换场景就失灵。</li>
+        <li><strong>误读二「抓住注意力就够了」。</strong>注意力只是权重，不是论据；窗口打开之后，仍要由信息质量与理由来承接，否则只是把噪音放大。</li>
+        <li><strong>误读三「联盟 = 拉关系」。</strong>联盟是共享身份感（同类、共同行动、共同创造），不是利益交换或私交；把「我们」当口头禅而无共同经历，很快会被识破。</li>
+        <li><strong>证据层一：启动效应的复现危机。</strong>书中倚重的多项经典启动研究（老年人词汇→走得更慢、钱的概念→更自私、热咖啡→评价他人更温暖）在后续严格重复中效应缩小或未复现；机制方向或许成立，剂量须大幅下调。</li>
+        <li><strong>证据层二：现场实验的效应量。</strong>作者引用的证据多为慈善募捐、销售、谈判等现场实验，效应量普遍偏小、情境特定，存在发表偏倚与「选择性举例」。</li>
+        <li><strong>证据层三：同步与共同行动。</strong>同步动作促进合作有元分析支持（效应中等偏小、异质性大），但不宜读成「一起跳个舞就能让人答应一切」。</li>
+        <li><strong>证据层四：伦理与反噬。</strong>一旦被识破为操纵，会触发逆反与不信任；把同样的技术用于损害对方利益的方向，就跨过了影响与操纵的界线——作者划了线，但执行靠使用者自省。</li>
+        <li><strong>证据层五：时代缺口。</strong>本书成于 2016 年，平台推荐算法与短视频已经把「注意力先发」工业化到极致；今天的读者更应把它当防御框架：识别谁在安排我看到什么、先想什么。</li>
+        <li><strong>版本与使用须知。</strong>英文原版 Simon &amp; Schuster 2016；简体中文版 闾佳 译，北京联合出版公司（湛庐文化）2017-09，320 页，69.90 元，ISBN 978-7-5596-0344-9；建议先读《影响力》再读本书；金句均为中文概述／意译，非逐字引文。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（Pre-Suasion，2016），以下 9 条均为中文概述／意译，非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">最出色的说服者，其高明之处往往不在于他们说了什么，而在于他们开口之前做了什么。<span>核心命题意译 · 导言</span></div>
+  <div class="quote-item">先发影响力，是在信息遇见接收者之前，先安排接收者进入愿意接受的状态。<span>中文概述 · 导言</span></div>
+  <div class="quote-item">注意力所落之处，便是分量所加之处；被看见的，会被当成更重要的。<span>中文概述 · 第 2 章</span></div>
+  <div class="quote-item">凡是被置于焦点之上的因素，都会被高估为原因——我们解释世界时，总是先看被照亮的那一部分。<span>中文概述 · 第 3 章</span></div>
+  <div class="quote-item">说服者要做的，是趁那扇窗还开着，把话递进去。<span>中文概述 · 第 1 章</span></div>
+  <div class="quote-item">吸引注意力靠的是生存线索、意外与悬念；留住注意力靠的是「这和我有关」与「我正在参与」。<span>中文概述 · 第 4–5 章</span></div>
+  <div class="quote-item">语言不只是传递内容，它在说出内容之前就替内容定了调。<span>中文概述 · 第 6 章</span></div>
+  <div class="quote-item">让对方感到「我们是一体的」，比任何一条论据都更能让请求变成分内之事。<span>中文概述 · 第 10–11 章</span></div>
+  <div class="quote-item">先发影响力是放大器，不是替代品：把注意力与联想安排在正确的位置上，但最终仍要让信息本身站得住。<span>读书整理（全书总结）</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>开口前先问一句：我希望对方此刻把注意力放在哪一件事上？</strong>只选一个、与你最有力的理由同一方向的焦点；如果连你自己都答不出来，就先别急着开口。<em>先选焦点，再选措辞。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>用一个真实的「开关」开场。</strong>挑与对方处境相关、略带意外或带问题感的线索（一个数字、一个反差、一个真实案例），别用与主题无关的猎奇标题——吸来注意却接不上，等于自伤。</p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>把「你」放进句子里。</strong>把「这个产品有……功能」改写成「你会发现它在……时替你省下……」，并请对方先回答一个与自己有关的小问题——让对方在参与中听。</p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>检查你的隐喻。</strong>先写下目标画面：你想让对方觉得这是「投资」还是「消费」、是「解药」还是「警报」？删掉与目标相反的比喻（想让人稳，就别全程用战争词汇）。</p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>先建「微联盟」再请求。</strong>确认一个真实共享身份（同一团队、同一座城、同一段经历），用「我们」提出请求；不要把虚构的同乡／同类当开场白——联盟靠共同经历，不靠称呼。</p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>每天做一次「反向先发」复盘。</strong>睡前记一条：今天哪个画面、哪句话先一步占据了我的注意，随后我做了什么判断？<em>把这本书先当盾牌，再当长矛。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-25 · 先发影响力（Pre-Suasion）<br>
+  单人份阅读时长约 160 分钟（中译 320 页；建议顺序：导言 → 第 1–5 章 → 第 6–8 章 → 第 9–12 章 → 尾声，读前可先翻《影响力》了解六大原则）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
