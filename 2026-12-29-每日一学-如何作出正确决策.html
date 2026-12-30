@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 如何作出正确决策</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #140d0a 0%, #1d1410 46%, #0a0606 100%);
+    min-height: 100vh;
+    color: #b6a89a;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(240,180,106,0.08);
+    border: 1px solid rgba(240,180,106,0.32);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #f0b46a;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #fdf3e3, #f0b46a, #7fc8c0, #e2705c, #9fb0e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #a79889;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #6d6156;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #f0b46a; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #22160f, #140d0a);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(240,180,106,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(240,180,106,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(127,200,192,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #fdf8f2; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(253,246,236,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #f0b46a; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #7fc8c0; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #e2705c; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #9fb0e8; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #b9a7dd; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8c8378; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #fdf8f2;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(240,180,106,0.14); }
+  .b2 .branch-icon { background: rgba(127,200,192,0.14); }
+  .b3 .branch-icon { background: rgba(226,112,92,0.14); }
+  .b4 .branch-icon { background: rgba(159,176,232,0.14); }
+  .b5 .branch-icon { background: rgba(185,167,221,0.14); }
+  .b6 .branch-icon { background: rgba(140,131,120,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #b1a294;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(240,180,106,0.42);
+  }
+  .leaf-list strong { color: #fdf6ec; font-weight: 600; }
+  .leaf-list em { color: #f0b46a; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #fdf8f2; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #6d6156; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #d3c5b5;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(240,180,106,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #7d7064; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(240,180,106,0.035);
+    border: 1px solid rgba(240,180,106,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #fdf8f2; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(240,180,106,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #b1a294; }
+  .action-card strong { color: #fdf6ec; }
+  .action-card em { color: #f0b46a; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #5d5148;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🚒 2026年12月29日 · 每日一学</div>
+  <div class="book-title">如何作出正确决策</div>
+  <div class="book-subtitle">直击决策真相，揭秘是什么在影响你作决定（Sources of Power: How People Make Decisions）——真实世界里的高手，很少「先列选项再比较」；他们先认出这是什么情况，再取出一个可行做法，在脑子里演一遍，够用就做。</div>
+  <div class="book-author">作者：加里·克莱因（Gary Klein），美国认知心理学家，自然决策（Naturalistic Decision Making）研究奠基者之一；自 1985 年起研究消防、军队、医疗、航空等高压现场中的人如何作判断，<em>本书即这一路研究的总结</em>，<em>不是</em>速成话术、<em>不是</em>「直觉万能论」，也<em>不是</em>实验室决策理论的教科书<br>英文原版：Sources of Power: How People Make Decisions，MIT Press，1998；20 周年纪念版 2017（MIT Press，360 页，ISBN 978-0-262-53429-1）<br>简体中文版：《如何作出正确决策：直击决策真相，揭秘是什么在影响你作决定》，黄蔚 译，中国青年出版社，2016-04，352 页，58.00 元，ISBN 978-7-5153-4019-7（中文版共 17 章）<br>定位：<em>从「人为什么会错」转向「人在困难条件下如何做对」</em>——识别启动（RPD）、心理模拟、杠杆点、洞察力、经验与团队</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>高手不是比出来的，是认出来的</h2>
+    <p>一句话主旨：在<strong>时间紧、信息缺、后果重</strong>的真实情境里，专家靠<strong>识别</strong>而非<strong>比较</strong>作决策——认出情境类型，取出一个可行方案，做一次<strong>心理模拟</strong>，够用就执行<br>四层骨架：<strong>RPD 识别启动</strong>（认出→取案→模拟）→ <strong>心理模拟</strong>（想象力的威力与失真）→ <strong>洞察·杠杆·非线性</strong>（怎么解题）→ <strong>经验·读心·团队·理性</strong>（直觉的燃料与刹车）<br>核心工具：<strong>情境识别、单选项评估、心理模拟、事前验尸、杠杆点、异常捕捉、团队心智模型</strong><br>底色：这是对「人是有缺陷的决策者」这一主流叙事的一次<strong>反向补正</strong>——只有看到人怎么做对，才知道偏差清单只讲了一半</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>好决策很少是「比较出来的」，多数是「认出来的」：专家把眼前情境识别为某个熟悉类型，从经验里取出一个可行方案，在脑中演一遍，走不通就改——而不是把选项排成一列逐一打分。</li>
+        <li><strong>问题从哪里来。</strong>1985 年前后，克莱因开始研究消防指挥官：时间以秒计、信息残缺、后果关系生死、责任落在个人。他们几乎从不「列出所有选项比较」，却做得很好——既有的决策理论解释不了这件事。</li>
+        <li><strong>与主流叙事的分工。</strong>1980 年代的决策研究以「人的局限」为主线（启发式与偏差、实验室里的概率任务）；克莱因则坚持在<strong>自然情境</strong>里记录「人的能力」——两条路线后来在「直觉何时可靠」上交汇。</li>
+        <li><strong>什么叫「自然情境」。</strong>时间压力、高风险、信息不全、目标模糊甚至冲突、条件在过程中漂移、决策者要对结果负责且需与他人协同。这些条件下，穷举选项既不可能，也不必要。</li>
+        <li><strong>单选项假设。</strong>RPD 模型最重要的发现：专家通常只认真评估<strong>一个</strong>方案；用的是串行方式——想到一个，模拟，不行再改或换下一个，而不是并行比较多个方案。</li>
+        <li><strong>直觉不是赌。</strong>直觉是经验压缩成的模式识别：大量带反馈的案例，把「这一类情境→通常怎么做」压成一眼。它可靠有前提——领域有规律可学、反馈及时、且练得足够多。</li>
+        <li><strong>理性分析并未缺席。</strong>本书不是反理性：第 15 章专门处理理性分析的边界，主张直觉与分析互补——分析用来外化判断、检查假设，直觉用来在信息不足时先站起来。</li>
+        <li><strong>双主线：决策与解题。</strong>前半部讲「选哪个」（识别与模拟），第 8–11 章讲「怎么解」（杠杆点、非线性、洞察力、故事）；两者交替出现，不能互相替代。</li>
+        <li><strong>一句话总评与边界。</strong>这是自然决策学派的奠基之作，由 52 个一线案例织成；但它是<strong>经验研究</strong>而非对照实验，结论是「专家实际怎么做」，不是「这样做必然最优」——把它当「看懂专家思维的样本库」，别当操作手册。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　识别启动：RPD 模型（第 1–4 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>四章回答一个问题：为什么老手「看一眼就知道怎么办」，而且往往真的对。答案不在算得更快，而在<strong>看得不同</strong>——他们看到的是类型，不是零件。</li>
+        <li><strong>第 1 章·提问方式决定答案。</strong>作者把问题从「人为什么偏离理想策略」换成「人在困难条件下如何作出好决策」；开篇以 1949 年曼恩峡谷山火（Mann Gulch）等现场为例，说明孤立看来的「怪招」往往是对火行为模式的准确识别。</li>
+        <li><strong>第 2 章·向优秀决策者学习。</strong>方法不是问卷打分，而是让当事人复盘真实案例、把经过讲成故事，再从故事里抽出他们真正用的策略——这后来被称为「认知任务分析」式的访谈路径。</li>
+        <li><strong>第 2 章·认知策略清单与关键点。</strong>作者把观察到的做法整理成可对照的清单：先判断情境类型、别急着比较、让方案在脑内跑一遍、找到真正卡住的那一点；这些不是口号，是从案例里长出来的。</li>
+        <li><strong>第 3 章·RPD 三步。</strong>①<strong>识别</strong>：这是哪一类情况（典型线索、合理目标、典型动作、预期结果一并被激活）；②<strong>取案</strong>：第一个想到的可行做法；③<strong>模拟</strong>：在脑中演一遍，通过就执行，不通过就修改或换下一个。</li>
+        <li><strong>第 3 章·单选项 vs 多选项。</strong>比较多个方案需要共同尺度，而高压下的选项常常不可比、算不完；RPD 用「是否可行、是否够好」替代「是否最优」——这就是「满意即可」在高压力场景的版本。</li>
+        <li><strong>第 3 章·不是草率。</strong>只评一个方案并不等于偷懒：识别过程本身已经筛掉了大量不合适的方向；真正省下的是「横向比较」的成本，而不是「检验」的步骤。</li>
+        <li><strong>第 4 章·直觉的力量。</strong>直觉如何长出来：大量案例→模式库→相似情境的快速匹配。新生儿重症监护室的护士在化验结果出来之前就觉得「这个孩子不对」，追问下去，她能说出观察到的细微线索——直觉是有内容的。</li>
+        <li><strong>第 4 章·直觉的边界。</strong>能识别，是因为见过；没见过的新情境里，直觉会「自信地错」。识别启动不是免检通行证，它的效力取决于模式库与当前情境的匹配度——第 6、15、16 章都在处理匹配失败的情形。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　心理模拟：想象力的用与险（第 5–7 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>RPD 的第三步是「在心里放电影」。这是专家最强的工具，也是最容易失真的环节——模拟得好，省下一次真实试错；模拟得坏，让人误以为已经排查过风险。</li>
+        <li><strong>第 5 章·模拟做什么。</strong>把方案在脑中演一遍，预测后果、提前发现问题；它不追求精确计算，只回答「这条路走不走得通、哪一步会先断」。</li>
+        <li><strong>第 5 章·不纠结细枝末节。</strong>模拟抓主要变量与关键转折，不复刻现实；细节堆得太多，脑子反而转不动——「大致对」的推演比「精确但算不完」更有用。</li>
+        <li><strong>第 5 章·高效模拟的特征。</strong>可分段推进、可中途停下、可改写情节、能指出「哪一步开始不对」；它以叙事为骨架，所以人能在脑内「看见」过程，而不只是列出数字。</li>
+        <li><strong>第 5 章·波兰经济的启示。</strong>作者以波兰经济的推演为例说明：专家用叙事化模拟做出的判断，可以超越手头数据的边界——这也是「模拟」不同于「统计外推」的地方。</li>
+        <li><strong>第 5 章·模拟何时失败。</strong>情境太新、变量太多、反馈太慢、希望或恐惧扭曲推演、以及锚定在第一个脑内画面上不肯改写——这几种情况，模拟会变成自我确认。</li>
+        <li><strong>第 5 章·事前验尸（premortem）。</strong>先假设「这个方案已经失败了」，再倒推原因：借「前瞻性后见之明」让人敢说出原本沉默的顾虑——克莱因后来把它推广为团队工具，源头就是这类心理模拟研究。</li>
+        <li><strong>第 6 章·压力下的错误决策。</strong>文森号事件（USS Vincennes，1988-07-03，击落伊朗航空 655 航班，290 人遇难）：信息越堆越多、时间越来越紧、预期越来越强，团队把一架正在爬升的客机读成了「俯冲的战斗机」。</li>
+        <li><strong>第 6 章·失误的机制。</strong>不是「不知道」，而是「看到的就是自己以为的」：固化的情境判断、确认偏误、信息过载与职责压力一起收紧了可能的解释；第 7 章进一步说明，模拟既检验方案也塑造判断——好的模拟让人更敢行动，坏的模拟让人以为已经查过。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　洞察、杠杆点与非线性（第 8–10 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>从「选方案」转向「怎么解题」：第 8 章的杠杆点、第 9 章的非线性问题解决、第 10 章的洞察力——三章合起来，是一套在资源有限、问题会变形时找切口的方法。</li>
+        <li><strong>第 8 章·杠杆点的力量。</strong>不是把所有资源堆上去，而是找到「一改就通」的那个点；小小的改变带来大大的不同，前提是你改的是结构，不是症状。</li>
+        <li><strong>第 8 章·怎么找杠杆点。</strong>从「哪一步卡住」入手、从焦点问题入手、从别人不看的碎片入手；作者反复强调，杠杆点往往藏在被当作背景的细节里。</li>
+        <li><strong>第 8 章·碎片式行动方案。</strong>杠杆点给的常常只是「碎片」——一个可尝试的切口，而非完整计划；把几个碎片串起来，才长成路径。这也解释了为什么它适合时间紧的现场。</li>
+        <li><strong>第 9 章·问题解决的非线性。</strong>传统模型假设「界定问题→分析原因→选方案→实施」是直线；真实问题常在过程中变形：方案会改变问题，问题的重新定义又会造出新方案。</li>
+        <li><strong>第 9 章·阿波罗 13 号。</strong>氧气罐爆炸后，任务从「登月」改写成「把人带回来」：目标被重新定义、约束被重组、地面用飞船上的有限器材拼出二氧化碳吸收装置——边做边改，而不是先做完计划再动手。</li>
+        <li><strong>第 9 章·解题 ≠ 决策。</strong>决策是在已知选项里挑；解题是<strong>造出</strong>选项。两者交替出现：先解题造出可选项，再决策；把它们当成一回事，是很多流程僵化的根源。</li>
+        <li><strong>第 10 章·洞察力。</strong>识别典型模式、捕捉异常（「这里不对劲」是洞察的入口）、看透内在结构、把散落细节串起来、借机遇随机应变、用过去对照未来、掌握细微差异——洞察常常以「异常」敲门。</li>
+        <li><strong>第 10 章·应对自身局限。</strong>专家也会漏看、也会过度自信；作者的办法是让判断外化（说出来、写下来）、请别人看、回看过去的类似案件——用制度性的动作补认知的缝。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　经验、读心、团队与理性（第 11–15 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>RPD 的燃料是经验（第 12 章），经验的载体是故事（第 11 章），运转在人与人之间（第 13–14 章），最后必须与理性分析接上（第 15 章）。</li>
+        <li><strong>第 12 章·经验的力量。</strong>经验不是「活得久」，而是「带反馈地练过很多次」；专家与新手的差别，在于能看见哪些线索、以及能立刻想到哪个做法——这正是识别能力的两半。</li>
+        <li><strong>第 11 章·故事的力量。</strong>人靠故事理解眼前事件、记住教训、动员行动；好故事具体、有转折、有因果链。经验的传递主要靠故事，而不是靠规则条文。</li>
+        <li><strong>第 11 章·故事的陷阱。</strong>只学故事的「结论」而不学「条件」，就会变成生搬硬套；听案例时最该追问的是：当时的环境、约束与线索是什么，换到现在还成立吗。</li>
+        <li><strong>第 13 章·读心术的力量。</strong>判断他人的意图、从对方视角看局面；消防与军事里这是生存技能，日常里它是沟通、谈判与协作的底层能力——许多「方案不通」其实是「没读懂人」。</li>
+        <li><strong>第 13 章·读心的限度。</strong>投射偏差（以为别人和我一样想）、情绪遮眼、信息不全；读心只是假设，需要用提问、复述与观察去校准。</li>
+        <li><strong>第 14 章·团队心理。</strong>团队不是个体判断的简单加总：共享的心智模型、团队身份与共同目标、长期磨合出的默契，让一支队伍「像一个人那样想」；作者概括了团队决策的四个决定性因素。</li>
+        <li><strong>第 14 章·团队的陷阱与个体心理。</strong>等级压制异议、信息只向上不横向流、过早收敛（群体思维）都会让团队心理变成团队幻觉；对策包括明确角色、保护反对意见、事后复盘——同时别忘了「团队」仍由会偏、会累、会怕的个体组成。</li>
+        <li><strong>第 15 章·理性分析的力量与边界。</strong>分析的价值是把判断外化、可检验、可协作；它的局限是慢、依赖数据质量、易被表面精度迷惑、在信息不足时给不出答案。作者反对「超理性」——用一套看似严密的流程掩盖没有判断；也反对「不一致就是错」，有时不一致恰是问题的入口。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「直觉至上」。</strong>RPD 不是「想都不用想」：它要求先识别、再模拟、可修改。把直觉当免检通行证，是对本书最常见的滥用——作者本人反复讲直觉会失灵的三种情形。</li>
+        <li><strong>误读二「专家永远对」。</strong>克莱因说的是「有反馈的领域里，经验能变成可靠直觉」；没有稳定反馈的领域（短期股市、政治预测、他人喜好），经验只会积累自信，不会积累准确。</li>
+        <li><strong>误读三「比较选项是错的」。</strong>选项少、可比、后果重大且不可逆时（买房、择校、并购），系统比较仍然必要；RPD 针对的是时间紧、信息缺、情境典型的现场，不是所有决策。</li>
+        <li><strong>误读四「这是操作手册」。</strong>它是 52 个案例的归纳与一套理论，不是清单式工具书；想拿清单，得自己从案例里提炼——书里的方法含量高，但形态是叙事而非步骤。</li>
+        <li><strong>证据层一·方法。</strong>以现场访谈、案例复盘与观察为主，非随机对照实验；证据强度属于「过程追踪」类——它擅长告诉你专家在想什么，不擅长证明「RPD 一定优于比较」。</li>
+        <li><strong>证据层二·样本与时代。</strong>案例集中在美国消防、军队、护理、航空等 1980–90 年代场景；移植到别的行业前，先检查两件事：这里有没有可学的规律、有没有及时的反馈。</li>
+        <li><strong>证据层三·后续争论。</strong>与卡尼曼的分歧后来收敛为「直觉可靠的两个条件」（高有效性环境 + 充分反馈，Kahneman &amp; Klein, 2009）；因此书中对偏差学派的批评，应读作「补上一半」而非「推翻对方」。</li>
+        <li><strong>证据层四·中译本。</strong>书名与宣传语（「3 秒思考 2 秒决定」）属营销包装，易被误读为速成术；术语译法（识别启动、心智模型等）与英文原书略有出入，精读建议对照原版章节。</li>
+        <li><strong>版本与著录。</strong>英文原版 Sources of Power: How People Make Decisions，MIT Press，1998；20 周年纪念版 2017（360 页，ISBN 978-0-262-53429-1）；简体《如何作出正确决策：直击决策真相，揭秘是什么在影响你作决定》，黄蔚 译，中国青年出版社，2016-04，352 页，58.00 元，ISBN 978-7-5153-4019-7；金句均为中文概述／意译，非逐字引文。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（Sources of Power，1998），以下 9 条均为中文概述／意译，非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">专家不是从所有选项里挑最好的，而是先认出这是哪一类问题，然后取出一个可行的做法。<span>中文概述 · 第 3 章</span></div>
+  <div class="quote-item">直觉不是跳过思考，而是把成千上万次思考压缩成一眼。<span>中文概述 · 第 4 章</span></div>
+  <div class="quote-item">先在心里演一遍，看这条路走不走得通；走不通就改，而不是硬推。<span>中文概述 · 第 3、5 章</span></div>
+  <div class="quote-item">在火场里，指挥官不需要最好的方案，他需要一个能让队员活着出去的方案。<span>中文概述 · 第 1–2 章</span></div>
+  <div class="quote-item">决策失误往往不是因为看不到真相，而是因为看到的正是自己已经在找的东西。<span>中文概述 · 第 6 章</span></div>
+  <div class="quote-item">先假定这个计划已经失败，再倒推它为什么失败——风险就从沉默里被说出来。<span>中文概述 · 第 5 章（事前验尸）</span></div>
+  <div class="quote-item">问题在解决的过程中会变形；阿波罗 13 号起飞时的任务，和落地时的任务不是同一个。<span>中文概述 · 第 9 章</span></div>
+  <div class="quote-item">专家记得的是故事，不是规则；故事里装着条件，规则里只剩下结论。<span>中文概述 · 第 11 章</span></div>
+  <div class="quote-item">经验不是活了多少年，而是你带着反馈练过多少次。<span>中文概述 · 第 12 章</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>先给情境命名：</strong>遇事先用一句话说出「这是哪一类情况」（「这是新手在赶工」「这是有人在试探底线」）。命名对了，做法会自动浮现。<em>只挑一个最可行的方案，别急着列五个。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>做一次脑内预演：</strong>给方案五分钟，从头到尾走一遍，写下「第一步会卡在哪」；卡住就改方案或换方案。<em>走不通的方案，不值得靠意志力硬推。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>事前验尸（premortem）：</strong>项目启动前，让每个人写下「三个月后项目失败了，原因是什么」，再逐条讨论并设对策。<em>把沉默的风险提前搬到桌面上。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>给直觉查「反馈账」：</strong>回顾最近十次凭感觉拍板的事，逐项判断：这个领域有稳定规律吗？我有及时反馈吗？<em>两项都无，就改用清单、外部意见与数据。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>建一份个人案例库：</strong>每次重要判断后写三行——当时看到的线索、想到的做法、结果与复盘。<em>半年后，它会成为你自己的「52 个案例」。</em></p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>非常规问题先重写问题：</strong>像阿波罗 13 号那样，先问「现在真正要达成的是什么」，把目标改写一遍，再去找那个「一改就通」的杠杆点。<em>问题定义错了，答案越优越偏。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-29 · 如何作出正确决策（Sources of Power）<br>
+  单人份阅读时长约 200 分钟（中译正文 352 页；建议顺序：第 1–4 章 RPD 模型 → 第 5–7 章 心理模拟 → 第 8–10 章 杠杆点·非线性·洞察力 → 第 11–15 章 故事·经验·读心·团队·理性 → 第 16–17 章 失误与总结）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
