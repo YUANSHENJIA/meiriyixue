@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 魔鬼数学</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #07100c 0%, #0e1a14 46%, #050a07 100%);
+    min-height: 100vh;
+    color: #a9b8ae;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(232,216,160,0.08);
+    border: 1px solid rgba(232,216,160,0.32);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #e8d8a0;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f7f1dc, #e8d8a0, #8fd6c0, #ef8f7a, #a7b6e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #93a69a;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #66796d;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #e8d8a0; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #13211a, #07100c);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(232,216,160,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(232,216,160,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(143,214,192,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #f8fbf9; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(240,248,244,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #e8d8a0; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #8fd6c0; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #ef8f7a; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #a7b6e8; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #c9a7e0; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8a9a90; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f8fbf9;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(232,216,160,0.14); }
+  .b2 .branch-icon { background: rgba(143,214,192,0.14); }
+  .b3 .branch-icon { background: rgba(239,143,122,0.14); }
+  .b4 .branch-icon { background: rgba(167,182,232,0.14); }
+  .b5 .branch-icon { background: rgba(201,167,224,0.14); }
+  .b6 .branch-icon { background: rgba(138,154,144,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a9b6ac;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(232,216,160,0.42);
+  }
+  .leaf-list strong { color: #f4f9f5; font-weight: 600; }
+  .leaf-list em { color: #e8d8a0; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f8fbf9; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #66796d; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c6d4c9;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(232,216,160,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #6d8377; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(232,216,160,0.035);
+    border: 1px solid rgba(232,216,160,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f8fbf9; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(232,216,160,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #a9b6ac; }
+  .action-card strong { color: #f4f9f5; }
+  .action-card em { color: #e8d8a0; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #4d5f54;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">📈 2026年12月28日 · 每日一学</div>
+  <div class="book-title">魔鬼数学</div>
+  <div class="book-subtitle">大数据时代，数学思维的力量（How Not to Be Wrong: The Power of Mathematical Thinking）——数学不是让你算得更快，而是让你看得更清：把曲线当直线、把噪声当信号、把相关当因果、把期望当预言，都是同一种病的四种症状。</div>
+  <div class="book-author">作者：乔丹·艾伦伯格（Jordan Ellenberg），美国数学家，威斯康星大学麦迪逊分校数学教授，主攻数论与算术几何，另著有《形状》（Shape）；本书由他为大众写的数学随笔结集，<em>属数学普及与思维校准</em>，<em>不是</em>教科书、<em>不是</em>解题手册，也<em>不是</em>「数学万能论」<br>英文原版：How Not to Be Wrong: The Power of Mathematical Thinking，Penguin Press，2014（Penguin Books 2015 平装本，480 页，ISBN 978-0-14-312753-6）<br>简体中文版：《魔鬼数学：大数据时代，数学思维的力量》，胡小锐 译，中信出版社，2015-09，正文 24+383 页（版权页 408 页），59.00 元，ISBN 978-7-5086-5243-6<br>定位：<em>用五个关键词重装直觉</em>——线性、推理、期望、回归、存在；中译名「魔鬼」取其「磨人」之意，原书名直译其实是「如何不出错」</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>数学不是算得更快，而是看得更清</h2>
+    <p>一句话主旨：数学是<strong>常识的延伸</strong>——它磨快直觉、驯服不确定性，让我们在嘈杂表象下看见结构<br>五段骨架：<strong>线性</strong>（把曲线当直线的代价）→ <strong>推理</strong>（在噪声里辨认信号）→ <strong>期望</strong>（不确定下的定价）→ <strong>回归</strong>（均值与相关）→ <strong>存在</strong>（不可加总的民意与人造的世界）<br>核心工具：<strong>分母换算、显著性检验、期望值、回归均值、相关与因果、不可能定理</strong><br>底色：既不把数字当护身符，也不把数字当敌人——而是学会追问一句<b>「如果这样，会怎样？」</b></p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>数学不是「算得更快」，而是「看得更清」：它延长常识，让我们在噪声中辨认结构、在不确定中校准判断——作者说，数学像一双 X 光眼，能照见混沌表象下的隐性结构。</li>
+        <li><strong>数学是常识的延伸。</strong>全书题眼：数学不是与常识对立的抽象规则，而是把「如果这样，会怎样」的追问系统化。任何人只要肯问「为什么」，就已经站在数学的门口。</li>
+        <li><strong>五个关键词。</strong>线性、推理、期望、回归、存在——五个部分对应五种最常被误用的思维形式；每一部分先讲一个直觉上「显然」的结论，再用案例说明它在哪里开始骗人。</li>
+        <li><strong>直觉为什么会失准。</strong>直觉是在小规模、即时反馈的环境里磨练出来的；一旦面对大数、概率、相关、非线性与高维，它不会报错，只会安静地给出错误答案——所以需要数学来「校准」，而不是取代。</li>
+        <li><strong>「魔鬼」是误译感。</strong>中文书名易被读成「可怕的数学」，原书名 How Not to Be Wrong 直译是「如何不出错」；作者的语气始终是轻松、幽默、反权威的，他甚至花很多篇幅讲「数学家也会错」。</li>
+        <li><strong>关键态度：怀疑但不敌视。</strong>既要问「这个数字从哪里来、分母是什么、试了多少次」，也要问「如果没有这个数字，我们会错过什么」——拒绝数字与崇拜数字，是同一种懒惰。</li>
+        <li><strong>数学不替你做价值判断。</strong>它能算清「如果这样，会怎样」，却不告诉你「该要什么」；目标、伦理与意义在数学之外——把数学当判决书，是对它最大的误用。</li>
+        <li><strong>可读性来自案例。</strong>拉弗曲线、圣经密码、死鲑鱼的脑成像、麻省理工学生买彩票、体育画报封面魔咒、孔多塞投票悖论——每个案例都先让你「觉得对」，再让你「发现哪里不对」。</li>
+        <li><strong>一句总评与边界。</strong>它能把「我不懂数学」改写成「我一直在用数学，只是没检查」；但它是随笔不是综述，案例为叙事挑选，结论依赖模型假设——把它当「校准直觉的第一本书」，而不是「数学的全部」。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　线性：把曲线当直线的代价（第一部分，第 1–5 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>五章讲同一件事：线性思维在局部有效、在全局危险——曲线、饱和、尺度与图形编码，都会让「按比例推算」失真。</li>
+        <li><strong>第 1 章·拉弗曲线。</strong>「税率越高，税收越多」是线性直觉；真实关系可能弯曲。作者同时提醒：拉弗曲线也常被反过来误用为「减税必然增加税收」——曲线位置取决于起点，而起点恰恰是未知的。</li>
+        <li><strong>第 2 章·局部直线，整体弯曲。</strong>微积分的基本洞见：任何光滑曲线在足够小的范围内近似直线；线性近似的边界也在这里——范围一大，误差就吞噬结论。</li>
+        <li><strong>第 2 章·穷竭法与极限。</strong>阿基米德用多边形逼近圆、芝诺悖论里「永远到不了的冰激凌店」——「无限逼近」是数学处理弯曲的工具，不是逻辑漏洞；把「无限步」当成「不可能」，是直觉的又一次抢答。</li>
+        <li><strong>第 3 章·到 2048 年人人都是胖子？</strong>把肥胖率的年度增幅按直线外推到 2048 年，会得出「全体国民都超重」的荒谬结论；真实过程多为 S 形（logistic），有饱和、有拐点——线性外推错在忽略了约束。</li>
+        <li><strong>第 4 章·分母决定叙事。</strong>同一个绝对数，换一个人口基数就换一种观感；「每 10 万人」「每单位 GDP」「每千次操作」——不做分母换算的比例比较，几乎必然误导；书中用「洪都拉斯元」一类换算说明「先统一单位，再谈大小」。</li>
+        <li><strong>第 4 章·大数的游戏。</strong>抛硬币、法国警察的帽子：小样本会自然出现「离谱」的偏差，大数才让比例稳定；把小数当规律、或把大数当保证，都是同一枚硬币的两面。</li>
+        <li><strong>第 5 章·比盘子还大的饼状图。</strong>饼图、气泡、3D 柱状图常把「面积／体积」与「数值」错配；读图先看三件事：纵轴是否从零起、视觉编码是长度还是面积、百分比的分母是什么。</li>
+        <li><strong>该学什么。</strong>作者借「学生该从数学课上学什么」发问：不是背公式、不是速算，而是判断「这个模型在哪段区间成立、什么时候会拐弯、约束条件是什么」——这是比解题更值钱的能力。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　推理：在噪声里辨认信号（第二部分，第 6–10 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>从「看到模式」到「相信模式」之间，隔着多重比较、显著性、发表偏倚与基率；推理的任务，是估算「这个发现有多大概率只是噪声」。</li>
+        <li><strong>第 6 章·圣经密码。</strong>在足够长的文本里，按等距字母去搜，总能「预言」出名人凶吉——不是密码，是搜索空间太大；判断任何「惊人发现」的第一问是：你试了多少次？</li>
+        <li><strong>第 6 章·巴尔的摩股票经纪人。</strong>给不同组发不同的预测邮件，总有一组连续命中——幸存者偏差的教科书演示；样本足够大时，「七连中」是必然，不是能力。</li>
+        <li><strong>第 7 章·大西洋鲑鱼不会读心术。</strong>对一条死鲑鱼做 fMRI，在未校正多重比较时仍能「显著」标出脑区激活——当成百上千个体素同时检验，p&lt;0.05 几乎是自动产生的。</li>
+        <li><strong>第 7 章·p 值是什么。</strong>它回答「如果原假设为真，看到这么极端数据的概率」；它不回答「原假设为真的概率」，也不衡量效应大小。「不显著」≠「无效应」，「显著」≠「重要」。</li>
+        <li><strong>第 7 章·手热效应。</strong>Gilovich 等 1985 年据此否定「手热」；后来 Miller 与 Sanjurjo（2018）指出原分析存在选择偏倚，修正后效应虽小但确实存在——一次教科书级的科学自我修正。</li>
+        <li><strong>第 8 章·随机不等于均匀。</strong>素数、硬币、随机数都会成簇；人对「随机」的直觉是「均匀铺开」，于是把正常的簇误读成模式——赌徒谬误与「热手」幻觉共用同一个错误直觉。</li>
+        <li><strong>第 9 章·文件柜与赢家诅咒。</strong>不显著的研究被锁进抽屉（发表偏倚），已发表的效应被高估（赢家诅咒）；作者的名言：显著性检验是调查员，不是审判员。</li>
+        <li><strong>第 10 章·贝叶斯与大数据。</strong>先验 + 证据 → 后验；「脸谱网能否预测恐怖分子」受基率支配——极罕见事件即使准确率很高，也会产生大量误报；大数据能提高预测力，但改变不了基率的算术。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　期望：不确定下的定价（第三部分，第 11–13 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>期望值 = 概率加权平均；它回答「反复下注的平均结果」，不回答「这一次会怎样」；而风险与效用，决定人愿不愿意接受这个平均。</li>
+        <li><strong>第 11 章·别玩强力球。</strong>彩票的期望值低于票价，「别玩」是算出来的结论，不是道德劝诫；但同一套算法也能告诉你：什么时候它不再是赌博。</li>
+        <li><strong>第 11 章·麻省理工学生买彩票。</strong>当奖池滚存足够大、且规则允许大量购买时，期望值转正——Cash WinFall 案例：同一张彩票，在错误的时点是消费，在正确的时点是套利。</li>
+        <li><strong>第 11 章·期望值的巧算。</strong>从布封投针到「面条问题」，期望值常可用对称性与线性性算出，不必穷举；「期望的线性性」是最被低估的工具，它不要求事件独立。</li>
+        <li><strong>第 12 章·圣彼得堡悖论。</strong>期望值无穷大的游戏，人们只愿付几块钱——说明人评估的不是金额，而是效用；伯努利用对数效用解释：财富每翻一倍，带来的主观增量递减。</li>
+        <li><strong>第 12 章·帕斯卡的赌注。</strong>用无穷收益为信仰下注——期望值论证的力量与它的越界：当概率本身无法定义时，「期望」就失去了意义；不是所有不确定都能定价。</li>
+        <li><strong>第 13 章·选别人不选的号码。</strong>中奖概率不变，但分奖人数会改变净收益；射影几何与彩票设计说明：期望值取决于规则设计，而不只是运气。</li>
+        <li><strong>第 13 章·非理性为何存在。</strong>买彩票的人并非不会算，而是在购买「希望」这种效用；理解这一点，比嘲笑「愚蠢」更有用——效用是主观的，不能拿你的尺子量别人的选择。</li>
+        <li><strong>用法与边界。</strong>期望值适用于可重复、可分散的决策；对一次性、不可逆、后果巨大的选择，必须同时看最坏情况与效用曲线——平均值不能替你承担尾部风险。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　回归与存在：均值、相关与不可加总（第四、五部分，第 14–18 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第四部分讲「回归均值」与「相关不等于因果」；第五部分讲「存在」——投票、民意与数学对象不是被发现的，而是被构造的，却具有客观后果。</li>
+        <li><strong>第 14 章·回归均值。</strong>极端表现之后往往「回到平常」：「体育画报封面魔咒」、本垒打大赛诅咒、以及「表扬后变差、惩罚后变好」的实验，多半是回归效应，而非奖惩本身有效。</li>
+        <li><strong>第 14 章·实践含义。</strong>评价任何干预（教学法、药物、管理措施）之前，先问「基线有多极端」；不做回归均值校正，就会把自然回落记成「干预有效」，把自然回升记成「干预有害」。</li>
+        <li><strong>第 15 章·父母高，孩子不一定也高。</strong>身高、智力等特质呈均值回归；相关系数 r 衡量的是线性关联强度——r 小不等于无关，r 大也不等于因果，它只描述「一起变动」。</li>
+        <li><strong>第 15 章·相关的几何。</strong>散点图、主成分与「蒙娜丽莎的压缩」——相关矩阵能揭示高维数据的结构；「十维空间的探险」说明：维度一多，直觉的几何感就会失效。</li>
+        <li><strong>第 16 章·因果的方向。</strong>肺癌与吸烟：相关可以来自反向因果与混杂；作者借「错误未必总是错的」讨论——一个模型可以预测准而解释错，实用与真实是两件事。</li>
+        <li><strong>第 16 章·英俊与不友善。</strong>择偶中的权衡与相关：统计关联背后常站着第三方变量（机会成本、匹配机制），不能直接读成「因为……所以……」。</li>
+        <li><strong>第 17 章·民意不可加总。</strong>孔多塞悖论（多数循环）与阿罗不可能定理：「人民的意志」无法由个体偏好无矛盾地合成；选举制度是一种选择，不是一种发现。</li>
+        <li><strong>第 17 章·规则决定结果。</strong>澳大利亚的排序复选、美国式选举、「疯狂的绵羊」与悖论——讨论「民意是什么」之前，先问「规则怎么算」；换规则，结论就换。</li>
+        <li><strong>第 18 章·人造的实在。</strong>形式主义与悖论（集合论危机、哥德尔）、「一个凭空创造出来的新奇世界」——数学对象是人造的，但一旦定义，其后果不由人；「伟大的数学家并不都是天才」，数学是共同体的事业。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「数学万能」。</strong>本书是随笔式科普，不给决策公式；数学能澄清结构，不能替代价值判断、伦理取舍与领域知识。</li>
+        <li><strong>误读二「数学=计算」。</strong>作者反复强调，数学的核心是「问为什么」与「建模」，算术只是其中最小的一块；速算能力与数学思维是两件事。</li>
+        <li><strong>误读三「相关无用」。</strong>作者反对的是「相关即因果」，不是「相关无用」；相关是发现线索的第一步，实验、机制与三角验证才是判决。</li>
+        <li><strong>误读四「期望值最大就该选」。</strong>期望值最大化忽略了效用、风险承受力与一次性决策；圣彼得堡悖论正是反例——平均值不是决策的全部。</li>
+        <li><strong>证据层一·案例为叙事挑选。</strong>MIT 彩票、圣经密码、鲑鱼 fMRI、手热效应都是真实事件或真实研究，但写作目标是「校准直觉」，不是系统综述；不能把书当文献综述引用。</li>
+        <li><strong>证据层二·案例的后续。</strong>鲑鱼 fMRI 是方法学讽刺，不是「鲑鱼有思维」的证据；手热效应经 Miller &amp; Sanjurjo（2018）修正后存在但幅度小；回归均值是统计事实，但具体某次奖惩仍可能有真实效应——统计解释不能取消机制追问。</li>
+        <li><strong>证据层三·模型的假设。</strong>期望、回归、相关都依赖模型假设；「回归均值」描述的是群体趋势，不是个体命运——它不意味着「努力无用」，只意味着「别把一次运气当实力」。</li>
+        <li><strong>证据层四·制度不可照搬。</strong>书中的美国案例（选举、医保、教育、种族）需按本地制度校准；数学结构可以迁移，制度细节不能照搬。</li>
+        <li><strong>版本与著录。</strong>英文原版 How Not to Be Wrong: The Power of Mathematical Thinking，Penguin Press，2014（Penguin Books 2015 平装，480 页，ISBN 978-0-14-312753-6）；简体《魔鬼数学：大数据时代，数学思维的力量》胡小锐 译，中信出版社 2015-09，24+383 页（版权页 408 页），59.00 元，ISBN 978-7-5086-5243-6；金句均为中文概述／意译，非逐字引文。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（How Not to Be Wrong，2014），以下 9 条均为中文概述／意译，非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">数学是常识借助另一种手段的延伸。<span>引言 · 全书题眼（中文概述）</span></div>
+  <div class="quote-item">数学不会让你更确定，它让你更不容易被糊弄。<span>中文概述 · 引言</span></div>
+  <div class="quote-item">并非所有的线都是直线——在足够小的范围里，曲线看起来像直线；这既是微积分，也是大多数误判开始的地方。<span>中文概述 · 第 2 章</span></div>
+  <div class="quote-item">每一个「每年增长多少」的预测，都该被追问一句：那拐点在哪？<span>中文概述 · 第 3 章</span></div>
+  <div class="quote-item">在足够长的文本里，你总能搜到想找的词；问题不是它存不存在，而是你找了多少次。<span>中文概述 · 第 6 章</span></div>
+  <div class="quote-item">显著性检验是调查员，不是审判员。<span>中文概述 · 第 9 章</span></div>
+  <div class="quote-item">别玩强力球。<span>第 11 章 · 章内小标题直译</span></div>
+  <div class="quote-item">期望值告诉你的，不是「这一次会怎样」，而是「如果反复下注，平均会怎样」。<span>中文概述 · 第 11–12 章</span></div>
+  <div class="quote-item">极端之后回到平常，往往不是惩罚或奖励起了作用，而是运气不会一直站在你这边。<span>中文概述 · 第 14 章</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>给每个趋势配一条曲线：</strong>看到「每年增长 X%」「连续 N 年上升」，先写下三个问题——这段区间有多大？约束条件是什么？饱和点可能在哪？<em>然后用 S 形曲线重画一遍。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>换分母，再看图：</strong>把「惊人数字」统一换算成同一分母（每 10 万人／每单位 GDP／每千次操作）再比较；读任何图表，先确认纵轴是否从零起、面积还是长度在编码数值。<em>分母一换，结论常常反转。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>先问「你试了多少次」：</strong>听到「研究发现」「我说准了」「连续命中」，先问搜索空间、预注册与对照；对连续命中者，先算同期还有多少人也在预测。<em>样本够大，奇迹是标配。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>做一张期望值小账本：</strong>把重要选择写成「收益 × 概率 − 损失 × 概率」，算一次期望；再单独写下「最坏情况」与「我能不能承受」。<em>平均值用来排序，尾部用来否决。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>做一次回归均值减法：</strong>面对一次爆红或暴跌、表扬或批评，先减去「运气回归」的部分，再评价人、方法或干预。<em>别把一次幸运当实力，也别把一次失手当定论。</em></p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>三重复盘法：</strong>对已发生的事各写一句——如果因果反过来会怎样？如果换个分母会怎样？如果尺度放大十倍会怎样？<em>把「如果这样，会怎样」练成条件反射。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-28 · 魔鬼数学（How Not to Be Wrong）<br>
+  单人份阅读时长约 220 分钟（中译正文 383 页；建议顺序：引言 → 第 1–5 章 线性 → 第 6–10 章 推理 → 第 11–13 章 期望 → 第 14–16 章 回归 → 第 17–18 章 存在 → 结语）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
