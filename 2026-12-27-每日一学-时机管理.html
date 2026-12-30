@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 时机管理</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #070b13 0%, #101827 46%, #05070c 100%);
+    min-height: 100vh;
+    color: #a8b2c2;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(242,179,94,0.08);
+    border: 1px solid rgba(242,179,94,0.32);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #f2b35e;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #fff4e2, #f2b35e, #5fc9c0, #ef8f6b, #a99cf0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #93a0b3;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #66758a;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #f2b35e; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #141d2e, #070b13);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(242,179,94,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(242,179,94,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(95,201,192,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #f7faff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(240,246,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #f2b35e; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #5fc9c0; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #ef8f6b; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #a99cf0; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #8fc98a; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8b97ad; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f7faff;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(242,179,94,0.14); }
+  .b2 .branch-icon { background: rgba(95,201,192,0.14); }
+  .b3 .branch-icon { background: rgba(239,143,107,0.14); }
+  .b4 .branch-icon { background: rgba(169,156,240,0.14); }
+  .b5 .branch-icon { background: rgba(143,201,138,0.14); }
+  .b6 .branch-icon { background: rgba(139,151,173,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a8b3c3;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(242,179,94,0.42);
+  }
+  .leaf-list strong { color: #f4f8fd; font-weight: 600; }
+  .leaf-list em { color: #f2b35e; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f7faff; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #66758a; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c6d0de;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(242,179,94,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #6d7c92; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(242,179,94,0.035);
+    border: 1px solid rgba(242,179,94,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f7faff; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(242,179,94,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #a8b3c3; }
+  .action-card strong { color: #f4f8fd; }
+  .action-card em { color: #f2b35e; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #4d5c70;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">⏰ 2026年12月27日 · 每日一学</div>
+  <div class="book-title">时机管理</div>
+  <div class="book-subtitle">When: The Scientific Secrets of Perfect Timing——决定结果的常常不是「做什么」或「怎么做」，而是「什么时候做」。精力、情绪与判断力在一天里按高峰—低谷—回升起伏，项目在起点、中点、结尾各有不同的心理规则；时机不是玄学，而是一门可以测量、也可以排进日程的科学。</div>
+  <div class="book-author">作者：丹尼尔·H·平克（Daniel H. Pink），美国趋势作家、前副总统戈尔首席演讲撰稿人、《连线》杂志特约编辑，著有《驱动力》《全新思维》《未来在等待的销售人才》，四次入选全球 50 位最具影响力的商业思想家（Thinkers50）；本书是<em>研究证据的通俗整合</em>，<em>不是</em>「鸡血式自律手册」，也<em>不是</em>「几点起床决定人生」的成功学<br>英文原版：When: The Scientific Secrets of Perfect Timing，Riverhead Books（Penguin），2018-01<br>简体中文版（2018）：《时机管理：完美时机的隐秘模式》，张琪 译，浙江教育出版社（湛庐文化），2018-07，238 页，69.90 元，ISBN 978-7-5536-7398-1<br>简体新译（2026）：《顺「时」而为：用时间规律打造理想生活》，姜帆 译，机械工业出版社，2026-05，248 页，ISBN 978-7-111-78359-6（<em>同一本书的另名新译</em>；繁体版《什麼時候是好時候》，趙盛慈 譯，大塊文化）<br>定位：<em>把「何时做」当成可设计的变量</em>；<em>不是</em>「违背节律靠意志硬扛」，也<em>不是</em>「一切命中注定看时辰」</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>与其管理时间，不如管理时机</h2>
+    <p>一句话主旨：同一件事放在不同时间做，效果不同——<b>时机是可以被测量、设计、排进日程的变量</b>，不是玄学也不是运气<br>三层尺度：<b>一天</b>（高峰—低谷—回升）→ <b>一个过程</b>（起点—中点—结尾）→ <b>一群人</b>（同步与共时）<br>关键匹配：<b>分析型任务放高峰，洞察型任务放低谷与回升</b>；<b>休息不是奖励，是产能的一部分</b>；<b>起点、中点、结尾各有各的杠杆</b><br>底色：不是「任何时间都该自律高效」，而是<b>先承认自己是被节律塑造的生物，再在节律之上把选择权拿回来</b></p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>时机不是艺术，是一门科学：人的认知、情绪与判断在时间轴上呈可预测的波动，把任务放到与节律匹配的时点，比在错误时点加倍用力更有效。</li>
+        <li><strong>从时间管理到时机管理。</strong>时间管理问「如何在更少时间里塞进更多事」，默认人是恒定的机器；时机管理问「这件事该在什么时候做」，默认人是有节律、会疲惫、受情境影响的生物。</li>
+        <li><strong>核心模型：高峰—低谷—回升。</strong>约 79% 的人一天按「高峰 → 低谷 → 回升」走（云雀型与「第三种鸟」）；约 21% 的猫头鹰型顺序相反（回升 → 低谷 → 高峰）；「第三种鸟」占人口 60%–80%，是多数派。</li>
+        <li><strong>你是哪种鸟。</strong>时间类型（chronotype）至少部分来自基因，并随年龄漂移：孩子偏云雀，青少年与二十多岁偏向猫头鹰，年长后重新变早。粗略自测：算自由日「入睡到醒来」的中点，越早越像云雀。</li>
+        <li><strong>任务要配时段。</strong>需要逻辑、专注与抑制的分析型任务（算账、写报告、审合同、做决策）放高峰；需要发散、联想、跳出框架的洞察型任务（起标题、想点子、改结构）放到低谷与回升更合适。</li>
+        <li><strong>警觉与抑制最先失守。</strong>低谷时不是「变笨」，而是注意力与克制力先松：更容易分心、更容易被情绪带走、更容易做出草率判断——大约出现在起床后 7 小时前后。</li>
+        <li><strong>三个尺度，一套逻辑。</strong>小尺度是「一天」（第 1–2 章），中尺度是「一个过程」（第 3–5 章：起点、中点、结尾），大尺度是「一群人」（第 6 章：同步）与「你如何谈论时间」（第 7 章：时态思维）。</li>
+        <li><strong>可操作，而非只讲道理。</strong>每章末尾都附一份「时间玩家攻略／时机管理手册」，把研究翻译成可以今天就试的小动作——这是本书最实用的部分。</li>
+        <li><strong>一句总评与边界。</strong>它把「自律失败＝道德失败」改写成「节律错配＝设计问题」，这是真正的解放；但节律是概率不是命令，效应多为小到中等、证据多为观察性数据，不能读成「几点起床决定命运」。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　一天：节律、类型与恢复（第 1–2 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 1 章给出一天之内的隐藏模式「高峰—低谷—回升」与三种时间类型；第 2 章讲如何用休息、午餐与午睡对这一天做「适度控制」。</li>
+        <li><strong>第 1 章·情绪也有起伏。</strong>书中从「情绪波动与股价波动」讲起：日内情绪与判断存在系统性节律，下午的决策更易悲观、急躁或保守——不是个人修养问题，是时段问题。</li>
+        <li><strong>第 1 章·分析在高峰，洞察在低谷后。</strong>实验证据（如 Wieth &amp; Zacks 的时间类型研究）：云雀型上午做分析题更强、下午晚间做洞察题更好；猫头鹰型反向。关键不是「几点」，而是「相对你的高峰还是低谷」。</li>
+        <li><strong>第 1 章·组织层面的证据。</strong>对 2100 多家上市公司、26000 多次财报电话会议的分析显示：下午的会议情绪更负面、语气更急躁；丹麦约 200 万份标准化考试数据也显示成绩随时段推移而下滑、休息后回升（均属观察性数据）。</li>
+        <li><strong>第 1 章·安全与判断。</strong>医疗操作、麻醉、驾驶、审判等需要持续警觉的场景，下午出错与偏差更多；这也是为什么「警觉性暂停」（vigilance break）被引入手术室、管制室与法庭。</li>
+        <li><strong>第 2 章·警觉性递减。</strong>长时间连续专注会稳定地消耗警觉与抑制；「百慕大三角」与塑料卡片的故事说明：人会在以为自己还专注时已经漏掉了关键信号，短休息能把注意力拉回来。</li>
+        <li><strong>第 2 章·恢复性休息五原则。</strong>①有休息比没休息好；②动起来比坐着好；③社交比独自好；④户外比室内好；⑤彻底放空比「半吊子休息」（刷手机、回消息、顺手聊工作）好。</li>
+        <li><strong>第 2 章·52 / 17 节律。</strong>时间追踪公司 DeskTime 的数据显示，高产者平均连续工作约 52 分钟、休息约 17 分钟；这是单一公司数据、非对照实验，可当起点而非教条。</li>
+        <li><strong>第 2 章·午餐是一天中最重要的一餐。</strong>不吃、在工位吃、独自吃是三重损失；把午餐排进日程、尽量社交、别在午餐时段塞会议——它是下午产能的开关。</li>
+        <li><strong>第 2 章·咖啡盹与午睡。</strong>「咖啡盹」：先喝一杯咖啡、随即闭眼 10–20 分钟，咖啡因约 25 分钟起效，醒来正好叠加；午睡 10–20 分钟最理想，超过 30 分钟易进入睡眠惯性，5 分钟几乎无效。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　起点与中点：开始与半程的杠杆（第 3–4 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 3 章讲「起点」的三招：正确开始、再次启程、携手启程；第 4 章讲「中点」：U 形松懈、啊哦效应与中场调整。</li>
+        <li><strong>起点效应。</strong>开始的状态对后续有长臂效应：第一印象、首日体验、学期开头会持续影响很久——起点不是「刚开始而已」，它设定了此后被解释的框架。</li>
+        <li><strong>正确开始。</strong>第 3 章以「第一日」为例：新工作、新学期、新项目的第一天，既要兑现小承诺建立可信度，也要给自己留出「学习者」的位置；开局别急着证明自己什么都懂。</li>
+        <li><strong>时间地标（temporal landmark）。</strong>任何把时间切成「之前／之后」的节点——元旦、每月 1 日、周一、生日、开学、入职、搬家、节日——都会让人产生「旧的翻篇、新的开始」的心理，从而更愿意追求目标。</li>
+        <li><strong>再次启程（fresh start effect）。</strong>Dai、Milkman 与 Riis（2014）等研究发现：时间地标之后，健身、节食、储蓄等目标行为明显上升；一年里大约有 86 个这样的「可以重新开始」的日子。</li>
+        <li><strong>重新开始不是拖延。</strong>把「等下周一开始」当借口会陷入循环；正确用法是：承认前面那段失败但不把它算进新账，用时间地标做一次真实的分段与重启。</li>
+        <li><strong>携手启程。</strong>和别人一起开始——同期同学、队友、共读伙伴、公开宣布的目标——比独自开始更容易坚持；群体起点制造共同的时间地标与相互监督。</li>
+        <li><strong>中点效应。</strong>走到一半，大脑会突然算账：「时间已经用了一半，进度还差这么远。」这种「啊哦效应」既可能引发中段懈怠（觉得反正来不及），也可能触发冲刺（觉得还来得及）——取决于中点被解释成什么。</li>
+        <li><strong>中年的 U 形。</strong>多国大样本调查显示，幸福感在中年（约 45–50 岁前后）触底再回升，形成 U 形；Pink 用它解释「中年不是终点，而是中点」。但要注意：U 形在部分国家与面板数据中并不稳健。</li>
+        <li><strong>越过中点的方法。</strong>把中点设为里程碑而非审判日：切出「后半程的第一个小目标」、公开进度、把中段当成新的起点——「中场休息」是调整战术的时刻，不是宣判失败的时刻。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　结尾：激活·编码·编辑·升华（第 5 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 5 章讲结局的四种力量：激活（越近终点越拼）、编码（结尾定义记忆）、编辑（终点前主动修剪）、升华（苦乐参半带来意义）。</li>
+        <li><strong>激活：终点线前的加速。</strong>临近结束时人会更努力：马拉松中年龄以 9 结尾（29、39、49 岁）的跑者成绩往往更好，像是「这一岁要结束了」在催促；项目截止前的效率跃升也属同理。</li>
+        <li><strong>编码：结尾决定记忆。</strong>峰终效应（peak–end rule）：我们对一段经历的记忆，主要取决于最强烈的那一刻和它如何结束，而不是持续时长；一场旅行的最后一天，常常决定了整趟旅行的评价。</li>
+        <li><strong>编辑：削尖存在主义的红铅笔。</strong>越接近结尾，人越会划掉「不重要的人与事」，只留下最在意的几样——书里用「红铅笔」比喻这种收束；这既是限制，也是把优先级说清楚的礼物。</li>
+        <li><strong>升华：苦乐参半才有意义。</strong>最打动人的结局往往不是纯粹的大团圆，而是悲喜交加（bittersweet）：毕业、告别、谢幕、退休，混合情绪让人感到「这件事有意义」。</li>
+        <li><strong>收尾的设计。</strong>既然结尾被高估地记住，就值得设计：给项目一个交付仪式、给关系一次认真告别、给一天留一个「好的最后半小时」，而不是在刷手机里草草结束。</li>
+        <li><strong>结尾也是新起点。</strong>结束与开始是同一枚硬币：把「最后一天」过成「第一天的前夜」，能让结束的失落转成下一次开始的方向。</li>
+        <li><strong>把结尾搬到中段。</strong>不必等到终点：人为制造「小结尾」（阶段交付、季度复盘、周五收束）能把激活、编码、编辑、升华四种力量提前用上。</li>
+        <li><strong>提醒。</strong>结局效应不等于「唯结果论」：过程依然决定能力与关系；但如果你希望一段经历被记住、被珍惜，值得认真设计它的最后一段。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　同步与时态：群体时机与三种时态（第 6–7 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 6 章讲群体时机的秘密——同步；第 7 章讲「时态思维」——我们如何谈论过去、现在、未来，会改变当下的行为；结语收束为「一切都是时机」。</li>
+        <li><strong>同步的三层。</strong>与「指挥者」同步（节奏感）、与「同伴」同步（归属感）、与「内心」同步（意义感）——群体不是个体的简单相加，而是共享节拍的系统。</li>
+        <li><strong>与指挥者同步。</strong>合唱团看指挥、赛艇队听舵手、学校听铃声、团队看时钟：一个外部的「授时者」（zeitgeber）把分散的节奏对齐；领导者最重要的工作之一，就是给团队一个稳定可预期的节拍。</li>
+        <li><strong>与同伴同步。</strong>一起唱歌、行军、跳舞、划船、做操，甚至 NBA 队友间的击掌与碰肩，都与更强的合作、信任与表现相关；同步让人「觉得自己属于这里」。</li>
+        <li><strong>与内心同步。</strong>当努力与意义对上了拍（做的事与在乎的事一致），人会进入沉浸与「狂喜」的状态；反之，节奏错位会带来消耗与疏离。</li>
+        <li><strong>第 7 章·三种时态。</strong>过去时（回忆、感恩、叙事）、现在时（专注、感知、陪伴）、未来时（规划、期待、储蓄）各有功能；心理健康的人不是只用一种时态，而是能按情境切换。</li>
+        <li><strong>第 7 章·把未来拉近。</strong>用「几天后」而不是「几年后」描述未来的目标，人会感到未来更具体、更可控，从而更愿意当下行动；「未来的自己」越连续，越愿意为它储蓄与节制。</li>
+        <li><strong>第 7 章·时间胶囊与敬畏。</strong>写下今天、几个月后重读，价值常高于预期；敬畏（自然、艺术、宏大）会让人感觉时间变宽裕，从而更愿意帮助他人、减少急躁。</li>
+        <li><strong>结语。</strong>平克自述从「相信时机就是一切」转向「相信一切都是时机」——不是被动等待良辰吉日，而是理解每件事都有它合适的时点，并在那个时点到来时准备好。</li>
+        <li><strong>从个人到群体。</strong>个人时机管理是「把自己的节律排对」；群体时机管理是「把彼此的节律对齐」——后者才是工作与关系里更难也更值钱的那一半。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「时机决定论」。</strong>节律是概率不是命令：同一时段里个体差异极大，真正的用法是记录自己的数据、按自己的曲线调日程，而不是照搬「几点该干什么」的通用时刻表。</li>
+        <li><strong>误读二「早起万能、猫头鹰该被改造」。</strong>对猫头鹰强行早起，效果约等于长期时差；分析型任务放自己的高峰、洞察型任务放自己的低谷，才是本书原意。</li>
+        <li><strong>误读三「中点必危机」。</strong>中点既可松懈也可冲刺，研究发现的是「中点会被注意到」，而不是「中点一定垮掉」；把中点变成小起点，才是可操作的结论。</li>
+        <li><strong>误读四「休息就是刷手机」。</strong>半吊子休息（刷短视频、回邮件、边吃边开会）不算恢复；五原则里最容易被忽略的一条是「彻底抽离」。</li>
+        <li><strong>证据层一·多为观察性数据。</strong>财报会议语气、考试分数、马拉松成绩、法院裁决都是相关性证据，混杂因素（任务难度、人群构成、案件排序）难以排除，不能直接读成因果。</li>
+        <li><strong>证据层二·著名的反例。</strong>「法官午饭后更宽容」的研究（Danziger 等 2011）后来被质疑：案件排序（律师按难易排案）可能才是主因；U 形幸福曲线在部分样本不成立；「52/17」来自单一公司数据；同步提升合作的实验样本小、后续复现效应量缩水。</li>
+        <li><strong>证据层三·效应量有限。</strong>时段效应多数为小到中等，节律不会抵消能力、资源与制度；把它当「提效的几个百分点」比当「人生开关」更诚实。</li>
+        <li><strong>证据层四·文化与制度边界。</strong>研究多来自西方职场与学校；轮班制、夜班、新手父母、跨国远程团队，节律被制度外置，此时优先保证睡眠总量与连续休息，而非追求「标准作息」。</li>
+        <li><strong>版本与著录。</strong>英文原版 Riverhead Books 2018；简体 2018 版《时机管理》张琪 译，浙江教育出版社，238 页，ISBN 978-7-5536-7398-1；简体 2026 新译《顺「时」而为》姜帆 译，机械工业出版社，ISBN 978-7-111-78359-6（同书另名，检索时须合并）；繁体《什麼時候是好時候》趙盛慈 譯，大塊文化。金句均为中文概述／意译，非逐字引文。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（When: The Scientific Secrets of Perfect Timing，2018），以下 9 条均为中文概述／意译，非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">时机不是艺术，它是一门科学。<span>导论 · 核心命题直译</span></div>
+  <div class="quote-item">休息不是懒惰的象征，而是力量的标志。<span>中文概述 · 第 2 章</span></div>
+  <div class="quote-item">一年里大约有 86 个「可以重新开始」的日子——问题不是有没有机会重启，而是你愿不愿意把它当成重启。<span>中文概述 · 第 3 章</span></div>
+  <div class="quote-item">走到一半，脑子里会响一声「啊哦」：时间已经用了一半，路还那么长。<span>中文概述 · 第 4 章</span></div>
+  <div class="quote-item">当结尾变得清晰，我们就会削尖存在主义的红笔，划掉一切不重要的人与事。<span>中文概述 · 第 5 章</span></div>
+  <div class="quote-item">最好的结局不是纯粹的大团圆，而是苦乐参半——辛酸才让意义显形。<span>中文概述 · 第 5 章</span></div>
+  <div class="quote-item">同步让人感觉良好，感觉良好让团队转得更顺；与他人同拍，会让我们更愿意替他人着想。<span>中文概述 · 第 6 章</span></div>
+  <div class="quote-item">用「几天后」而不是「几年后」去谈未来，现在的你才会真的为未来动手。<span>中文概述 · 第 7 章</span></div>
+  <div class="quote-item">曾经我相信时机就是一切；现在我相信，一切都有时机。<span>结语 · 全书总结</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>画一张自己的精力地图：</strong>连续 5 天每 90 分钟给「清醒度」和「身体活力」各打 1–10 分；再用自由日「入睡—醒来」的中点粗判时间类型。<em>先有自己的曲线，再谈别人的时刻表。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>按任务类型重排日程：</strong>分析型任务（对账、写合同、算数、做重大决定）移进高峰；洞察型任务（起标题、想方案、改结构）放到低谷后的回升。<em>重大决定避开起床后 7 小时前后的低谷。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>执行「52/17」与五原则休息：</strong>每工作约 50 分钟，起身走 5–15 分钟——动、出门、找人说话、彻底离屏。<em>刷手机不算休息。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>守住午餐这一餐：</strong>不在工位吃、不独自吃、不在午餐时段排会议；每周至少三次和人一起吃饭。<em>午餐是下午产能的开关。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>学会「咖啡盹」：</strong>下午低谷前喝一杯咖啡，随即闭眼 10–20 分钟；别超过 30 分钟，否则醒来更昏沉。<em>咖啡因约 25 分钟起效，正好叠加。</em></p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>给卡住的事设「中点仪式」：</strong>写下「已走一半 + 下一里程碑 + 本周一个小胜」，把中点改写成新起点；并用时间地标（月初、周一、生日）启动下一轮。<em>终点前记得设计一个收尾动作。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-27 · 时机管理（When）<br>
+  单人份阅读时长约 150 分钟（中译 238 页；建议顺序：序言 → 第 1–2 章 → 第 3–4 章 → 第 5 章 → 第 6–7 章 → 结语，每章末「时间玩家攻略」可单独回看）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
