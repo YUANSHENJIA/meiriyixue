@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 情绪</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #05100f 0%, #0a1d1e 46%, #030808 100%);
+    min-height: 100vh;
+    color: #a8b8b6;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(244,162,97,0.08);
+    border: 1px solid rgba(244,162,97,0.32);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #f4a261;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #fff6ec, #f4a261, #4fd1c5, #ff7b9c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #93aaa6;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #62787a;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #f4a261; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #12292b, #05100f);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(244,162,97,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(244,162,97,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(79,209,197,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #f7fbff; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(240,248,255,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #f4a261; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #4fd1c5; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #ff7b9c; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #b9a0ff; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #8ed081; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8b97ad; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f7fbff;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(244,162,97,0.14); }
+  .b2 .branch-icon { background: rgba(79,209,197,0.14); }
+  .b3 .branch-icon { background: rgba(255,123,156,0.14); }
+  .b4 .branch-icon { background: rgba(185,160,255,0.14); }
+  .b5 .branch-icon { background: rgba(142,208,129,0.14); }
+  .b6 .branch-icon { background: rgba(139,151,173,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #a6b8b5;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(244,162,97,0.42);
+  }
+  .leaf-list strong { color: #f3f9f7; font-weight: 600; }
+  .leaf-list em { color: #f4a261; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f7fbff; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #62787a; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c6d6d3;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(244,162,97,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #6d8482; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(244,162,97,0.035);
+    border: 1px solid rgba(244,162,97,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f7fbff; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(244,162,97,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #a6b8b5; }
+  .action-card strong { color: #f3f9f7; }
+  .action-card em { color: #f4a261; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #4c6164;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">🧵 2026年12月26日 · 每日一学</div>
+  <div class="book-title">情绪</div>
+  <div class="book-subtitle">How Emotions Are Made: The Secret Life of the Brain——情绪不是被外界「触发」的固定程序，而是大脑在当下用身体感觉、过往概念与所处情境现场「造」出来的。你不是被动接收情绪的人，你是情绪的建造者；理解它如何被建造，才有真正的情绪掌控。</div>
+  <div class="book-author">作者：莉莎·费德曼·巴瑞特（Lisa Feldman Barrett），美国东北大学心理学教授、美国艺术与科学学院院士，曾任美国心理科学协会（APS）主席，情绪科学领域被引用最多的研究者之一；本书为<em>情绪建构论（theory of constructed emotion）</em>的系统通俗阐述，<em>不是</em>「情绪管理鸡汤」，也<em>不是</em>「情绪都是假的」<br>英文原版：How Emotions Are Made: The Secret Life of the Brain，Houghton Mifflin Harcourt，2017<br>简体中文版：周芳芳 译（黄扬名、魏坤琳、阳志平 作序推荐），中信出版集团，2019-02，404 页，68.00 元，ISBN 978-7-5086-9785-7<br>定位：<em>情绪如何被建构的认知科学</em>；<em>不是</em>「消灭负面情绪」，也<em>不是</em>「想开点就没情绪」</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>情绪不是被触发的，是大脑现场建造的</h2>
+    <p>一句话主旨：情绪不是藏在身体里的固定程序被外界按了开关，而是大脑用「身体预算 + 核心情感 + 情绪概念 + 情境」在每一刻重新造出来的分类<br>三层机制：<b>内感受与身体预算</b>（原料）→ <b>核心情感</b>（悦—不悦 × 唤醒度）→ <b>概念与预测</b>（把原料解释成愤怒、委屈、焦虑……）<br>关键公式：<b>身体信号 × 概念分类 × 社会约定 → 情绪实例 → 行动与表达</b>；概念来自文化与经验，因此可以被学习、被细化、被改写<br>底色：不是「情绪都是想出来的、忍一忍就没了」，而是<b>承认身体感觉的真实，同时把「这是愤怒」从事实改回假设</b></p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>情绪不是外界刺激「按下开关」后从身体里弹出的固定程序；它是大脑当下用身体信号、习得的概念和所处情境，现场「建造」出来的一个解释与行动准备。</li>
+        <li><strong>两种情绪观的对决。</strong>古典情绪观：情绪是进化留下的基本种类，有生理指纹、有普遍表情，被触发即出现；情绪建构论：情绪是大脑对核心情感的分类与意义赋予，随情境、文化与经验而变。</li>
+        <li><strong>核心命题一：没有情绪指纹。</strong>找不到只属于「愤怒」的心率、皮肤电、面部肌肉组合或脑区模式；同一情绪在不同人、不同时刻的生理模式差异极大，不同情绪之间又大量重叠。</li>
+        <li><strong>核心命题二：情绪是预测，不是反应。</strong>大脑先预测身体会怎样、世界将怎样，再用感觉输入校正误差；情绪是这套预测与分类的产物，而不是刺激的被动回声。</li>
+        <li><strong>核心命题三：原料是核心情感。</strong>身体预算的盈亏经内感受上传，汇成「悦—不悦 × 平静—唤醒」的二维底色；它没有对象、没有故事，只是身体天气。</li>
+        <li><strong>核心命题四：概念是配方。</strong>同一团不悦加高唤醒，可以被造成愤怒、焦虑、兴奋、嫉妒或羞耻——取决于你拥有哪些情绪概念，以及此刻激活了哪一个。</li>
+        <li><strong>核心命题五：情绪是社会现实。</strong>情绪像货币、国界、法律：只在人类共享的约定中为真，却有完全真实的生理与关系后果；文化给你概念，也给你「该怎么感受」的剧本。</li>
+        <li><strong>一条机制链。</strong>身体预算状态 → 内感受信号 → 核心情感（悦/不悦·唤醒）→ 大脑检索情绪概念 → 预测并分类「这是怎么回事」→ 情绪实例（感觉 + 身体反应 + 行动脚本）→ 表达与行动 → 反过来改变身体预算与他人反应。</li>
+        <li><strong>一句总评与边界。</strong>它把情绪从「体内固有物」改写为「大脑的即时建构」，为情绪调节开出新路；但建构<em>不等于</em>虚构，也不等于「想怎样就怎样」——身体感觉真实、概念需要长期习得、改变是慢变量。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　古典情绪观的支柱与裂缝（前言·第 1–3 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>前言抛出问题「情绪是与生俱来的吗」；第 1 章追问情绪指纹是否存在，第 2 章给出建构论的正面主张，第 3 章拆解「情绪具有普遍性」的神话。</li>
+        <li><strong>古典观三支柱。</strong>①基本情绪清单（愤怒、恐惧、厌恶、惊喜、悲伤、快乐等）；②每种情绪有一套可测量的生理／面部／神经指纹；③这套指纹跨文化普遍，为人人共有。</li>
+        <li><strong>第 1 章·指纹难寻。</strong>数十年研究找不到「一种情绪 = 一种固定生理模式」：愤怒者的心率可以升也可以降，恐惧者的皮肤电反应彼此差异巨大；情绪之间重叠远多于区分。</li>
+        <li><strong>第 1 章·杏仁核不是恐惧中心。</strong>同一脑区参与恐惧、奖赏、注意、决策等多种功能；「情绪脑 vs 理性脑」的两级制是过度简化，情绪与认知共用同一套神经机器。</li>
+        <li><strong>第 2 章·情绪是怎样炼成的。</strong>从达尔文的表情进化论、詹姆斯—兰格的身体理论，到艾克曼的面部动作编码与六种「基本表情」，古典观逐步成型；作者在这里宣布：这条路走不通，情绪是大脑「造」出来的。</li>
+        <li><strong>第 2 章·方法学的裂缝。</strong>经典实验多让受试者从六张摆拍照片里做强制选择，或先给情境提示；一旦改为自由命名、去掉语境提示、扩大样本，面部表情与情绪的对应就大幅松动。</li>
+        <li><strong>第 3 章·普遍性神话。</strong>作者团队的大规模综述（涵盖约 200 项研究）显示：面部表情与情绪的匹配率远低于教科书描述；孤立文化研究结论也不一致，受试者往往按自己文化的概念来归类面孔。</li>
+        <li><strong>第 3 章·表情是沟通。</strong>面部动作更多是「做给别人看」的信号，用来影响对方的行动，而非内部状态的忠实泄漏；在没人看见时，许多「表情」根本不出现。</li>
+        <li><strong>实践含义与提醒。</strong>下次说「我很愤怒」时，把它从「身体里读出的读数」改写成「大脑当前的最佳解释」；同时记住古典观并非全错——表情有跨文化成分，争论在「是否为天生固定的指纹」。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　情绪的原料：身体预算·核心情感·概念（第 4–5 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 4 章回答「情绪的源头在哪里」：身体预算、内感受与核心情感；第 5 章回答「如何成为情绪专家」：概念、目标与词汇如何把原料变成情绪。</li>
+        <li><strong>身体预算（allostasis）。</strong>大脑的首要任务不是思考，而是管理身体资源：预测需求、提前调配血糖、氧气、血压、体温与免疫，让身体在各种处境下都「付得起账」。</li>
+        <li><strong>内感受（interoception）。</strong>身体内部信号上传的通道：心跳、呼吸、胃肠、肌肉紧张、炎症与疲劳；绝大多数在意识门槛之下运行，却构成了情绪的底色。</li>
+        <li><strong>核心情感（core affect）。</strong>悦—不悦 × 平静—唤醒，两条连续坐标构成的「身体天气」；它没有对象、没有故事、没有行动脚本，只是感觉。</li>
+        <li><strong>感觉不等于情绪。</strong>核心情感是原料，情绪是成品：给它安上对象（「针对谁」）、意义（「这意味着什么」）与行动脚本（「我该做什么」），原料才变成愤怒、委屈、焦虑。</li>
+        <li><strong>身体预算赤字。</strong>缺觉、脱水、饥饿、咖啡因过量、慢性疼痛或炎症、孤独与被排斥，都会让核心情感整体偏向不悦与高唤醒——于是同一件事更容易被读成威胁或冒犯。</li>
+        <li><strong>第 5 章·概念从哪来。</strong>概念是从过去经验中抽出的类别；词汇、故事、他人的反馈、影视与社交媒体，都在教你「这种情况下该有什么感觉、该叫什么名字」。</li>
+        <li><strong>第 5 章·概念级联。</strong>一个概念激活下一个：「烦躁」→「被冒犯」→「他不尊重我」→「必须反击」；整条链在一秒内走完，当事人只觉得「我自动就生气了」。</li>
+        <li><strong>第 5 章·情绪粒度。</strong>把感觉切得更细的能力：高粒度的人能分清委屈、羞耻、失望、倦怠、焦虑、嫉妒，因而调节更准、冲动与攻击更少、心理更健康；粒度是练出来的。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　大脑如何制造情绪：预测、概念与社会现实（第 6–8 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 6 章「如何利用情绪进行预测」讲预测大脑的机制；第 7 章讲情绪作为社会现实与文化脚本；第 8 章提出新的人性观：身体预算的预算师 + 社会现实的参与者。</li>
+        <li><strong>第 6 章·大脑是预测机器。</strong>大脑不断生成「接下来会发生什么」的假设，再拿感觉输入来校正误差；我们「看见」的世界，很大程度是大脑的模拟，而非外界的直接拷贝。</li>
+        <li><strong>第 6 章·情绪是预测的输出。</strong>大脑先预测身体将如何反应（心跳、血流、呼吸、表情），并把预测与概念合成一个情绪实例；不是先有情绪再找解释，而是预测先于感觉。</li>
+        <li><strong>第 6 章·预测可被校准。</strong>经验改写预测：新词汇、新反馈、新情境会改变下一次建构；这也是「情绪可以学习」的机制基础——不是意志硬压，是预报系统被更新。</li>
+        <li><strong>第 7 章·情绪作为社会现实。</strong>情绪像货币、国界、法律：只在共享约定里为真；一旦人们共同承认，它便产生真实的生理反应、关系后果与制度安排。</li>
+        <li><strong>第 7 章·文化给的剧本。</strong>什么场合该愤怒、什么场合该羞愧、什么场合该「无所谓」，文化早有答案；中文的「委屈」、日语的「甘え」、德语的「Schadenfreude」，是别的语言里没有的情绪概念。</li>
+        <li><strong>第 7 章·情绪不是私事。</strong>被他人看见、命名、接住，会改变情绪的形态与强度；父母如何回应孩子的哭、伴侣如何解释沉默，都在参与共同建构。</li>
+        <li><strong>第 8 章·新的人性观。</strong>不是「理性 vs 情绪」的上下级斗争，而是同一个预测大脑的两面：理性判断同样依赖概念、身体状态与情境，情绪也不是理性的反面。</li>
+        <li><strong>第 8 章·社会连接属于身体预算。</strong>孤独与被排斥被大脑当作资源赤字来处理，会推高炎症与疾病风险；关系不是「软需求」，而是生理与心理健康的硬条件。</li>
+        <li><strong>本层提醒。</strong>社会建构<em>不等于</em>虚构：正如货币不是假的，情绪一旦被共享，就会产生真实的疼痛、冲突与和解；把「建构」听成「编造」是最常见的误读。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　应用：情绪专家·健康·法律·动物（第 9–13 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 9 章「如何掌控情绪」给出方法；第 10 章疾病、第 11 章法律、第 12 章动物、第 13 章新探索，把建构论推向健康、制度与其他物种。</li>
+        <li><strong>第 9 章·情绪专家三件事。</strong>①细化概念（给感觉更准的名字）；②改写预测（换解释、换脚本、换情境）；③照顾身体预算（睡眠、饮食、运动、关系）。掌控不是压下去，是「重新分类」。</li>
+        <li><strong>第 9 章·情绪标签。</strong>给感觉起更准确的名字（远不止「生气/难过」）；命名本身是一道重新分类的工序，能降低唤醒与冲动——但名字可以更准，事实不能改。</li>
+        <li><strong>第 9 章·重新分类不等于正向思考。</strong>把「焦虑」读成「身体在备战/因为在意」，把「嫉妒」读成「我在意这段关系」；这是换一个更贴切的解释，不是强行的「一切都会好」。</li>
+        <li><strong>第 9 章·拆解情绪。</strong>把当下的情绪拆成三块分别处理：身体感觉（部位、强度、温度）+ 概念（我把它叫作什么）+ 目标（它在保护我什么）。拆开之后，情绪从命令变回信息。</li>
+        <li><strong>第 9 章·别硬压。</strong>长期表达抑制与「咬牙忍住」会抬高生理负荷与人际代价；重评、重新分类、正念观察、改变情境，比压制更可持续。</li>
+        <li><strong>第 10 章·情绪与疾病。</strong>慢性压力、孤独、社会威胁与炎症、免疫、心血管风险相关；机制多为关联证据、个体差异大，不能读成「情绪决定疾病」。</li>
+        <li><strong>第 11 章·情绪与法律。</strong>面部不等于内心，「情绪识别与测谎」证据薄弱；「激情犯罪」「责任能力」假设了一种「情绪劫持理性」的模型，建构论要求重新审视这些常识。</li>
+        <li><strong>第 12 章·动物有情绪吗。</strong>动物有核心情感（痛、怕、舒适、挫折）与学习能力，但「露齿＝愤怒」常是人的投射；应依据行为、情境与物种习性判断，而非套用人类情绪词。</li>
+        <li><strong>第 13 章·新探索。</strong>大脑—身体—社会一体；身体预算与抑郁、孤独、炎症的后续研究；作者此后的《关于大脑的七又二分之一堂课》把这套预测大脑观做得更凝练。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「情绪都是假的、想开点就好」。</strong>建构<em>不等于</em>虚构：核心情感是真实的身体事件，疼痛、恐惧、炎症都有生理基础；社会现实也有真实约束，不是「换个想法就没事」。</li>
+        <li><strong>误读二「既然能建构，就能随意选择情绪」。</strong>概念由长期经验与文化塑造，不是当场想换就换；情绪调节是慢变量，改变发生在「反复练习新词汇与新解释」之中。</li>
+        <li><strong>误读三「情绪=生理唤起+事后贴标签」。</strong>那是 1960 年代的两因素理论；建构论主张预测先行、感觉输入用于校正，身体反应与概念解释是同一个循环，不是「先唤起、再贴签」的两步。</li>
+        <li><strong>证据层一·方法学与复现危机。</strong>经典面部识别研究确有缺陷（强制六选一、摆拍照片、WEIRD 样本）；但建构论自身的实验同样面临复现挑战——争论双方处在同一场心理学复现危机里。</li>
+        <li><strong>证据层二·大综述的读数。</strong>作者团队 2019 年的大规模综述（约 200 项研究）发现面部表情与情绪的对应远低于教科书；但「一致性低」<em>不等于</em>零，表达有真实的沟通与社会成分。</li>
+        <li><strong>证据层三·跨文化证据。</strong>孤立文化（如纳米比亚辛巴族）研究结果不完全一致，刺激材料、翻译与任务设计影响很大；「普遍性」与「完全由文化决定」两边都站不住。</li>
+        <li><strong>证据层四·预测加工是研究纲领。</strong>「大脑做预测」在神经科学中影响巨大，但概念如何表征、预测误差如何计算、情绪概念与一般概念是否同构，仍在争论之中。</li>
+        <li><strong>证据层五·临床与自助的边界。</strong>基于建构论的情绪训练、正念与认知重评，效应量多为小到中等；它可作日常自助与教育方法，<em>不能</em>替代药物或专业心理治疗，重性抑郁、创伤与焦虑障碍须求专业帮助。</li>
+        <li><strong>版本与使用须知。</strong>英文原版 Houghton Mifflin Harcourt 2017；简体中文版 周芳芳 译，中信出版集团 2019-02，404 页，68.00 元，ISBN 978-7-5086-9785-7（繁体版《情緒跟你以為的不一樣》，李明芝 譯）；金句均为中文概述／意译，非逐字引文。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（How Emotions Are Made，2017），以下 9 条均为中文概述／意译，非逐字引文；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">情绪不是被触发的，而是被建构的。<span>核心命题直译 · 第 2 章</span></div>
+  <div class="quote-item">没有一种固定模式能在每个人身上对应「愤怒」——情绪没有指纹。<span>中文概述 · 第 1 章</span></div>
+  <div class="quote-item">大脑不是等着世界来刺激它的器官，它一直在预测接下来会发生什么。<span>中文概述 · 第 6 章</span></div>
+  <div class="quote-item">感觉是连续的身体天气，情绪是你学会用来解释这天气的那套概念。<span>中文概述 · 第 4–5 章</span></div>
+  <div class="quote-item">情绪不是发生在你身上的事，而是你的大脑正在做的事。<span>中文概述 · 第 2 章</span></div>
+  <div class="quote-item">社会现实不是虚构：货币、法律与情绪都只在共享的约定中为真，却产生非常真实的后果。<span>中文概述 · 第 7 章</span></div>
+  <div class="quote-item">你以为自己在识别别人的愤怒，其实是在用自己的概念去建构对方的意图。<span>中文概述 · 第 7、11 章</span></div>
+  <div class="quote-item">给身体的感觉起一个更准确的名字，不是压抑它，而是换一种更贴切的解释。<span>中文概述 · 第 9 章</span></div>
+  <div class="quote-item">别把情绪当命令，把它当作身体与经验给你的一条建议——你可以听，也可以再想想。<span>读书整理（全书总结）</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>每天三次「核心情感打卡」：</strong>写下此刻的悦—不悦（−5 到 +5）、唤醒度（0 到 10）、身体哪个部位有感觉、触发情境一句。<em>先记天气，不急着起情绪的名字。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>情绪上头先查身体预算：</strong>睡眠够吗、吃了吗、水喝了吗、有没有疼痛或炎症、最近是否孤独。<em>身体不对时，别相信自己对世界的解释。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>把断言改写成假设句：</strong>不说「他故意气我」，改说「我此刻缺觉 + 又被他无视，我把这团感觉叫成了愤怒——还有别的解释吗？」<em>从事实退回到解释，就有了选择空间。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>每周扩充两个情绪词：</strong>委屈、羞恼、忐忑、倦怠、如释重负、不甘、窘迫……每个词配一个自己的例句。<em>粒度越细，调节越准。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>改预测，而不是改台词：</strong>对反复触发你的场景，提前写下「如果他又迟到，我的解释是……我的行动是……」，并排练一次。<em>预测变了，情绪随之改变。</em></p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>情绪过后追问目标：</strong>这次强烈情绪想保护我什么——安全、公平、归属还是自主？再决定行动。<em>重大决定，别交给刚建构出来的那一个概念。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-26 · 情绪（How Emotions Are Made）<br>
+  单人份阅读时长约 200 分钟（中译 404 页；建议顺序：前言 → 第 1–3 章 → 第 4–5 章 → 第 6–8 章 → 第 9–13 章，附录可后读）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
