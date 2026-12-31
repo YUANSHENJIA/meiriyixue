@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日一学 · 五维思考法</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(168deg, #0e1512 0%, #16241f 46%, #070c0a 100%);
+    min-height: 100vh;
+    color: #a9b8b2;
+    padding: 20px;
+  }
+  .header { text-align: center; padding: 40px 20px 30px; animation: fadeInDown 0.8s ease; }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .date-badge {
+    display: inline-block;
+    background: rgba(232,180,94,0.08);
+    border: 1px solid rgba(232,180,94,0.32);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #e8b45e;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .book-title {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f4f8f4, #e8b45e, #e4694f, #8fc4dc, #72b8a6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    line-height: 1.35;
+  }
+  .book-subtitle {
+    font-size: 16px;
+    color: #93a49e;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .book-author {
+    font-size: 13px;
+    color: #62736d;
+    line-height: 1.85;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .book-author em { color: #e8b45e; font-style: normal; }
+  .mind-map { max-width: 1100px; margin: 30px auto; position: relative; }
+  .center-node {
+    background: linear-gradient(135deg, #1a2b25, #0e1512);
+    border-radius: 20px;
+    padding: 24px 36px;
+    text-align: center;
+    margin: 0 auto 40px;
+    width: fit-content;
+    max-width: 920px;
+    box-shadow: 0 8px 32px rgba(232,180,94,0.09);
+    position: relative;
+    animation: pulse 3.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{ box-shadow: 0 8px 32px rgba(232,180,94,0.09); }
+    50%{ box-shadow: 0 8px 48px rgba(143,196,220,0.13); }
+  }
+  .center-node h2 { font-size: 21px; color: #f3f8f4; font-weight: 700; letter-spacing: 1.5px; line-height: 1.55; }
+  .center-node p { font-size: 13px; color: rgba(238,247,243,0.90); margin-top: 10px; line-height: 1.95; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+  .branch {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .branch:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.62); }
+  .branch:nth-child(1) { border-left: 4px solid #e8b45e; animation-delay: 0.1s; }
+  .branch:nth-child(2) { border-left: 4px solid #cf8a5c; animation-delay: 0.18s; }
+  .branch:nth-child(3) { border-left: 4px solid #e4694f; animation-delay: 0.26s; }
+  .branch:nth-child(4) { border-left: 4px solid #8fc4dc; animation-delay: 0.34s; }
+  .branch:nth-child(5) { border-left: 4px solid #72b8a6; animation-delay: 0.42s; }
+  .branch:nth-child(6) { border-left: 4px solid #8d9a94; animation-delay: 0.5s; }
+  .branch-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+    color: #f3f8f4;
+  }
+  .branch-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .b1 .branch-icon { background: rgba(232,180,94,0.14); }
+  .b2 .branch-icon { background: rgba(207,138,92,0.14); }
+  .b3 .branch-icon { background: rgba(228,105,79,0.14); }
+  .b4 .branch-icon { background: rgba(143,196,220,0.14); }
+  .b5 .branch-icon { background: rgba(114,184,166,0.14); }
+  .b6 .branch-icon { background: rgba(141,154,148,0.14); }
+  .leaf-list { list-style: none; padding: 0; }
+  .leaf-list li {
+    padding: 7px 0 7px 16px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #aab9b3;
+    border-bottom: 1px solid rgba(255,255,255,0.034);
+    position: relative;
+  }
+  .leaf-list li:last-child { border-bottom: none; }
+  .leaf-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(232,180,94,0.42);
+  }
+  .leaf-list strong { color: #edf6f1; font-weight: 600; }
+  .leaf-list em { color: #e8b45e; font-style: normal; }
+  .quote-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .quote-section h3 { font-size: 19px; margin-bottom: 8px; color: #f3f8f4; letter-spacing: 1px; }
+  .quote-note { font-size: 12px; color: #62736d; margin-bottom: 16px; line-height: 1.7; }
+  .quote-item {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: #c4d3cd;
+    padding: 12px 0 12px 18px;
+    border-left: 2px solid rgba(232,180,94,0.30);
+    margin-bottom: 10px;
+  }
+  .quote-item span { display: block; font-size: 12px; color: #6f8079; margin-top: 6px; }
+  .action-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: rgba(232,180,94,0.035);
+    border: 1px solid rgba(232,180,94,0.16);
+    border-radius: 16px;
+    padding: 28px 30px;
+  }
+  .action-section h3 { font-size: 19px; margin-bottom: 18px; color: #f3f8f4; letter-spacing: 1px; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .action-card {
+    background: rgba(255,255,255,0.024);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .action-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgba(232,180,94,0.82);
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .action-card p { font-size: 13px; line-height: 1.88; color: #aab9b3; }
+  .action-card strong { color: #edf6f1; }
+  .action-card em { color: #e8b45e; font-style: normal; }
+  .footer {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 12px;
+    color: #4f615b;
+    line-height: 2;
+  }
+  @media (max-width: 760px) {
+    .branches, .action-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 30px; letter-spacing: 3px; }
+    body { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="date-badge">⚗️ 2026年12月31日 · 每日一学</div>
+  <div class="book-title">五维思考法</div>
+  <div class="book-subtitle">思考不是天赋，而是五个可以练的元素：向下扎根（土）、敢错会错（火）、对自己追问（气）、顺着思想史看（水）、把自己改掉（能）。</div>
+  <div class="book-author">作者：爱德华·伯格（Edward B. Burger），美国西南大学校长，曾任威廉姆斯学院教授、贝勒大学副教务长，近五十年数学教学经验；迈克尔·斯塔伯德（Michael Starbird），得克萨斯大学奥斯汀分校杰出教学教授。两人把课堂里反复验证的思维训练，提炼成一本可以随身练的小册子。<em>本书是「教学经验 + 名人范例」的实践手册</em>，<em>不是</em>实证认知科学，<em>不是</em>学科知识书，也<em>不是</em>速成学习法<br>英文原版：The 5 Elements of Effective Thinking，Princeton University Press，2012，viii + 157 页（精装 168 页），ISBN 978-0-691-15666-8<br>简体中文版：《五维思考法》，邹智敏 译，中信出版集团，2020-04，xxiv + 185 页，48.00 元，ISBN 978-7-5217-1048-9（更早另有《有效思考的5大元素》，科学出版社 2014，邹智敏、欧阳枫 译）<br>繁体中文版：《原來數學家就是這樣想問題：掌握 5 個元素讓你思考更有效》<br>定位：<em>从「你有没有天赋」转向「你用什么习惯去想」</em>——土（深刻理解）／火（利用错误）／气（创造问题）／水（看见连续）／能（主动改变）</div>
+</div>
+
+<div class="mind-map">
+
+  <div class="center-node">
+    <h2>思考不是天赋，而是五个可以练的元素</h2>
+    <p>一句话主旨：有效思考是一套可训练的<strong>习惯</strong>，不是聪明人的专利；把<strong>土、火、气、水、能</strong>五个元素练成条件反射，普通人的思考也能有纵深、有弹性、有原创<br>五元素骨架：<strong>土</strong>（夯实基础·深刻理解）→ <strong>火</strong>（用错误引燃洞见）→ <strong>气</strong>（凭空创造问题）→ <strong>水</strong>（看见思想的连续性）→ <strong>能</strong>（践行改变·改造自己）<br>核心工具：<strong>「你知道什么」自测清单、本质提纯、看清缺了什么、九次失败法、故意失败、苏格拉底式追问、「真正的问题是什么」、写前传、把每个答案当逗号</strong><br>底色：这不是「天才方法论」——两位数学老师教了几十年书，全书只有 157 页，每个元素给「一条原则 + 几个练习 + 一个范例」；它更像一本<strong>思维体操手册</strong>，而不是一本讲道理的书</p>
+  </div>
+
+  <div class="branches">
+
+    <div class="branch b1">
+      <div class="branch-title"><div class="branch-icon">◆</div>核心洞见</div>
+      <ul class="leaf-list">
+        <li><strong>一句话主旨。</strong>思考的差距不是天赋差距，而是<strong>习惯差距</strong>：有效思考是一组可以拆开、可以单练、可以迁移的动作，而不是一种与生俱来的能力。</li>
+        <li><strong>核心命题。</strong>「非凡的人只是用不同方式思考的普通人」——作者反复用自己学生的转变证明：方法换了，普通学生也能独立解出难题。</li>
+        <li><strong>范例·「问号马克」。</strong>学生 Mark 起初只是机械重复术语、成绩平平；当他把注意力从「背词」转回「词背后的思想」，开始追问为什么，最终独立解出了一道难题。</li>
+        <li><strong>五个元素是助记符，不是分类学。</strong>作者明说：土、火、气、水、能只是帮你记住五类动作的<strong>标签</strong>，真实思考不会整齐地分成五格，不必硬套。</li>
+        <li><strong>既是顺序，也是循环。</strong>可以先土（懂透）→ 火（敢错）→ 气（会问）→ 水（放进脉络）→ 能（改自己）；卡住时任选一个入口，五个元素互相喂养。</li>
+        <li><strong>为什么用「元素」命名。</strong>借古希腊四元素意象——<strong>土</strong>是地基、<strong>火</strong>是试错、<strong>气</strong>是提问、<strong>水</strong>是流动；第五元素（quintessence，精华／「能」）则是<strong>改变者本人</strong>。</li>
+        <li><strong>病因诊断·「我以为我懂」。</strong>学生 Silas 期中只考 58%，却坚称「我真的懂，只是犯了一堆蠢错」；作者的诊断是：把知识当孤立事实去背，而不是建概念之间的联系——<em>如果你解释不出来，你就是不懂</em>。</li>
+        <li><strong>与「一万小时」的分工。</strong>本书不争「要练多少小时」，只回答「1 到 9999 小时里，你到底在练什么」：练哪块地基、怎么用错误、问什么问题、放进哪条脉络、改掉哪个习惯。</li>
+        <li><strong>证据形态先声明。</strong>全书靠两位数学教师的课堂经验、学生案例与名人轶事（毕加索、海明威、牛顿、丘吉尔、巴菲特）说理，属「实践手册」而非实验研究；它给的是可执行的动作，不是被证明的定律。</li>
+      </ul>
+    </div>
+
+    <div class="branch b2">
+      <div class="branch-title"><div class="branch-icon">①</div>框架①　土：夯实思考的基础——深刻理解（第 1 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 1 章给「土」：最深的理解来自最简单的概念——先向下扎根，才谈得上向上生长；真正的精通不在做难题，而在把基础动作做到精细。</li>
+        <li><strong>范例·小号大师课。</strong>国际小号演奏家托尼·普洛格（Tony Plog）让学生先吹炫技名曲，再请他们吹最简单的暖身练习，然后自己示范同一句——同样的简单乐句，他吹得细腻、有控制力；大师与天才学生的差距，常在<strong>最基本的那一层</strong>。</li>
+        <li><strong>范例·毕加索《公牛》。</strong>1945–1946 年的一连串石版画：从细节完备的公牛逐版删减，最后一版只剩几笔曲线与两个椭圆，却提炼出公牛的力量感——<strong>系统的删减，逼你看清什么才最重要</strong>。</li>
+        <li><strong>练习·本质提纯。</strong>把一门学科或一个议题一层层砍到只剩一个本质要素（不是「唯一」的本质，是「一个」本质）；也可以拿自己练：<em>我最本质的特点是什么？</em>看清它，才好在关键选择上不被杂音带走。</li>
+        <li><strong>看清「那里有什么」。</strong>先准确描述眼前的事实，不急着解释、不急着评价；很多错误不是想错了，而是<strong>看见了却没看清</strong>——把「实际存在」与「我以为存在」分开。</li>
+        <li><strong>发现「缺了什么」。</strong>理解的缺口往往不在「已看到的部分」，而在「没被提到的部分」；作者称之为「看见缺失」——缺口就是下一步学习的入口。</li>
+        <li><strong>练习·「你知道什么」清单。</strong>拿一张纸、不查资料，写下你对某个主题的全部核心概念及其关系；写不连贯、写不全，正是你真实的认知地图——缺哪补哪，每补一次理解就深一层。</li>
+        <li><strong>范例·学生理解「供需均衡」。</strong>先脑暴列出利润最大化、自由市场、供给与需求、均衡……再看清：均衡是两条曲线的交点；数量在交点左边时价格高于供给价格——「我不知道那是什么意思」；这条<strong>被标出来的无知</strong>，就是最该先补的一块。</li>
+        <li><strong>最后的思考·越深越好。</strong>深挖基础不是倒退，而是给后面所有学习修地基；但地基是发射台，不是候车室——检验标准是「你在更难的题上表现有没有变好」。</li>
+      </ul>
+    </div>
+
+    <div class="branch b3">
+      <div class="branch-title"><div class="branch-icon">②</div>框架②　火：用错误引燃智慧——从失败走向成功（第 2 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 2 章给「火」：把「怕错」的心态换成「用错」的技术——<strong>创造错误，然后利用错误</strong>；把错误当毒药的心态会把人冻在行动之前。</li>
+        <li><strong>九次失败法。</strong>接一项艰巨任务时，先对自己说「这件事我要失败九次才会成」；每失败一次就提醒自己「已经完成 10%」——把能量从「怕失败」转到「解决问题」。</li>
+        <li><strong>别盯着空白纸面。</strong>先写下一版烂草稿，再从糟糕的草稿改起；好作品从来不是一次写成，书中以<strong>海明威的反复重写</strong>为例——初稿只是让思考有东西可改。</li>
+        <li><strong>课堂上的「错误展示」。</strong>作者会请学生把错误解法拿出来给全班讨论「为什么行不通」；与此相反，把糟糕的作业埋进笔记本最底层的，才是真正「愚蠢的错误」。</li>
+        <li><strong>隔离失败的要素。</strong>尽力做一遍，失败后只做一件事：把「哪一步、哪个假设坏了」单独拎出来；错误的价值在于<strong>定位</strong>，不在于自责。</li>
+        <li><strong>为错误答案找到正确问题。</strong>有时「答错」不是失败，而是恰好回答了另一个问题；作者提醒最后检查一次——<em>这次失败的努力，会不会正是另一个问题的答案？</em></li>
+        <li><strong>故意失败（Failing by intent）。</strong>明知错的方案也认真试一次，用来暴露真正的缺陷在哪；主动犯错比被动犯错更能看清边界——「故意」两个字，是把错误当实验变量。</li>
+        <li><strong>最后的思考·修正后的思维方式。</strong>允许犯错 ≠ 允许不检查；「错误是向导」的前提是你会回头看路、修正假设，而不是把「我敢错」当勋章。</li>
+        <li><strong>边界（作者未展开、须自加）。</strong>这套方法最适合低风险、反馈快的场景（草稿、练习、原型）；在不可逆、高代价的场合（手术、飞行、大额资金）不能「故意失败」，只能「模拟失败」——用演练、沙盘、检查表把错误挪到便宜的阶段。</li>
+      </ul>
+    </div>
+
+    <div class="branch b4">
+      <div class="branch-title"><div class="branch-icon">③</div>框架③　气：凭空创造问题——做自己的苏格拉底（第 3 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 3 章给「气」：用问题给思考供氧；<strong>答案会关闭思考，问题会打开思考</strong>——把提问从「不会才问」变成「会了更要问」。</li>
+        <li><strong>孩子为什么总问「为什么」。</strong>儿童靠提问学习；成人却常被自己的事务占满注意力，把提问当成打扰；作者主张把「追问」重新变成习惯，而不是成熟的代价。</li>
+        <li><strong>答案如何催生问题。</strong>每得到一个答案，都能顺势再问：那又怎样？为什么成立？有没有反例？边界在哪？——把每一个结论变成下一个问题的起点。</li>
+        <li><strong>做自己的苏格拉底。</strong>苏格拉底不灌知识，只用追问逼出定义与漏洞；你可以对自己扮演这个角色：追问定义、追问前提、追问反例、追问后果。</li>
+        <li><strong>问「愚蠢」的问题。</strong>作者鼓励向任何懂行的人提问（当面、网络、评论区），也鼓励在课堂上问最基础的问题；「我基础不好所以不敢问」恰恰是理解无法起步的原因。</li>
+        <li><strong>创造问题，活跃好奇心。</strong>给自己设「问题清单」：关于你正在做的事，列出 10 个你真心想知道答案的问题——好奇心不是等来的，是问出来的。</li>
+        <li><strong>真正的问题是什么。</strong>很多争论卡住，是因为大家在答错题；先问「我们要解决的到底是什么问题」——比如「交通拥堵」未必是「多修路」，而可能是「人们为什么非得在这个时间移动」。</li>
+        <li><strong>元问题练习。</strong>开始一项任务前先问「这个任务的目标是什么？它能带来什么好处？」——作者说这能省时间、聚焦核心；答不上来，说明你正准备正确地做一件错事。</li>
+        <li><strong>最后的思考·提问与积极倾听。</strong>提问的另一半是听：听对方真正主张什么、前提是什么、自己哪一句没听懂；好的追问永远建立在对答案的认真接收之上；而提不出好问题时，就先回到「土」去补理解。</li>
+      </ul>
+    </div>
+
+    <div class="branch b5">
+      <div class="branch-title"><div class="branch-icon">④</div>框架④　水与能：看见思想的连续性 + 践行改变（第 4–5 章）</div>
+      <ul class="leaf-list">
+        <li><strong>章旨。</strong>第 4 章给「水」：新想法从旧想法里流出来；第 5 章给「能」（第五元素）：学了不用，等于没学——前四个元素教你怎么想，第五个要求你<strong>真正去改</strong>。</li>
+        <li><strong>想法不是灯泡。</strong>漫画里「头顶亮起灯泡」的灵感隐喻并不准确——每个新想法都有自己的历史，是既有想法的变体、重组与延伸；「凭空原创」多半是没看见它的来路。</li>
+        <li><strong>范例·灯泡的历史。</strong>去查一件发明（如电灯）的来龙去脉，会发现它站在一长串改进者肩上；把「发明史」与今天的应用、明天的可能连起来看，才算真懂它。</li>
+        <li><strong>写「前传」。</strong>给现在的观点或项目补一段「它从哪里来」：前人怎么想、卡在哪、为什么轮到现在这一步；把问题放回脉络，它会变得更稳、更清楚。</li>
+        <li><strong>每次进展都是逗号。</strong>作者提醒：「找到解」不是终点，而是站上一座更高山峰的下坡；「正在建设中」（under construction）才是常态，停止追问就是停止理解。</li>
+        <li><strong>改变靠练习不靠顿悟。</strong>新动作要练成「第二习惯」；作者建议把书读三遍、每遍只练一个元素——五个元素最终要变成本能，而不是挂在嘴边的口号。</li>
+        <li><strong>范例·钢琴家。</strong>不背手指动作，而是理解曲式结构、听辨和声进行；「成为本质的你」= 把方法化进你做事的方式里，而不是把方法当成知识收藏。</li>
+        <li><strong>从旧思想里造新思想。</strong>把两个不同领域的旧想法放在一起，看能不能生出一个新组合；「新」往往不是凭空造，而是把已有的东西重新编排（与《伟大创意的诞生》的「重组」一脉相承）。</li>
+        <li><strong>边界。</strong>个人改变受环境、资源与处境制约，「想变就能变」是误读；本书给的是可练的动作，不处理创伤、疾病与结构性困境——那需要专业帮助，而不是再读一遍励志书。</li>
+      </ul>
+    </div>
+
+    <div class="branch b6">
+      <div class="branch-title"><div class="branch-icon">⑤</div>边界、误读与证据</div>
+      <ul class="leaf-list">
+        <li><strong>误读一「深刻理解 = 回到基础死磕」。</strong>深挖不是永远停在基础；作者自己说地基是发射台不是候车室，检验标准是「更难的题上表现有没有变好」。</li>
+        <li><strong>误读二「多犯错就能变好」。</strong>犯错有用有前提——能反馈、能复盘、能修正；在惩罚错误、没有反馈的组织里，「多犯错」只会变成鲁莽的借口（可与《黑匣子思维》的复盘闭环对照）。</li>
+        <li><strong>误读三「提问就是反驳／挑刺」。</strong>本书的提问首先是「对自己提问」以打开思路，其次是「积极倾听」地追问；把提问当攻击，会把「气」变成敌意。</li>
+        <li><strong>误读四「五元素是五种思维类型」。</strong>作者明说它们只是助记符：真实思考混合使用、可从任意入口进入；硬套分类，就是把手册当教条。</li>
+        <li><strong>证据层·来源。</strong>两位数学教师从数十年课堂（威廉姆斯学院、得州大学奥斯汀分校、西南大学）提炼；证据是学生案例（Silas、Mark 等）、名人轶事（毕加索、海明威、牛顿、丘吉尔、巴菲特）与教学经验，属「经验手册」而非实验研究。</li>
+        <li><strong>批评与局限。</strong>《卫报》书评（Steven Poole，2012-09-07）肯定它把批判性思维的许多实用原则讲得清楚，也调侃「回头看／向前看」这条轴线本身，曾是德博诺想用横向思考解放的心智牢笼——<em>创新不止「沿流而下」一种</em>。</li>
+        <li><strong>情境校准。</strong>案例底色是美国本科课堂与通识教育；在应试与绩效压力下，「慢下来深挖基础」要算时间账；成人学习者可先从「元问题」与「九次失败法」两个动作切入，再回头补「土」。</li>
+        <li><strong>与相邻书目分工。</strong>波利亚《怎样解题》给「解题四阶段」，《学会提问》给「论证批判」，《元认知》给「监测自己的思考」，本书给「五个可练的日常动作」——互补，不替代。</li>
+        <li><strong>版本与著录。</strong>原书 Princeton University Press 2012，viii+157 页，ISBN 978-0-691-15666-8；简体《五维思考法》邹智敏 译，中信出版集团 2020-04，xxiv+185 页，48.00 元，ISBN 978-7-5217-1048-9（豆瓣约 7.5）；更早另有《有效思考的5大元素》（科学出版社 2014，邹智敏、欧阳枫 译）；繁体《原來數學家就是這樣想問題》；金句均为英文原句直译或中文概述／意译，非逐字引文核对版。</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-section">
+  <h3>金句摘录</h3>
+  <div class="quote-note">原书为英文（The 5 Elements of Effective Thinking，2012）。以下 9 条：第 1–3、6–7 条为书中英文原句直译，第 4–5 条为章首引语直译（丘吉尔、巴菲特），第 8–9 条为中文概述／意译；标注章节为对应主旨，引用请核对原书。</div>
+  <div class="quote-item">如果你解释不出来，你就是不懂。<span>If you can't explain it, you don't know it. · 第 1 章</span></div>
+  <div class="quote-item">简单而熟悉的事物，藏着复杂与未知的秘密。<span>The simple and familiar hold the secrets of the complex and unknown. · 第 1 章</span></div>
+  <div class="quote-item">非凡的人，只是用不同方式思考的普通人——而那个人也可以是你。<span>Extraordinary people are just ordinary people who are thinking differently—and that could be you. · 绪论</span></div>
+  <div class="quote-item">成功，就是从一次失败走向另一次失败，却不失热情。<span>丘吉尔语，第 2 章章首引语 · 直译</span></div>
+  <div class="quote-item">一条长期漏水的船，与其花力气补漏，不如把力气用来换船。<span>巴菲特语，第 5 章引语 · 直译</span></div>
+  <div class="quote-item">越深越好。<span>Deeper is better. · 第 1 章章末</span></div>
+  <div class="quote-item">「正在建设中」，才是常态。<span>"Under construction" is the norm. · 第 4 章章末</span></div>
+  <div class="quote-item">接下难事时先告诉自己：我要失败九次，第十次才会成。<span>第 2 章「九次失败法」· 中文概述</span></div>
+  <div class="quote-item">每解决一个问题，不是登顶，而是站上一座更高山峰的下坡。<span>第 4 章 · 中文概述／意译</span></div>
+</div>
+
+<div class="action-section">
+  <h3>行动建议</h3>
+  <div class="action-grid">
+    <div class="action-card"><div class="action-number">01</div><p><strong>做一次「你知道什么」清单：</strong>选一个你自认精通的领域，不查资料，15 分钟写下核心概念及其关系；写不出来的地方就是缺口。<em>用 30 分钟只补其中一个概念，直到能讲给别人听。</em></p></div>
+    <div class="action-card"><div class="action-number">02</div><p><strong>给手头最难的事设「九次失败额度」：</strong>把它拆成 9 个可承受的小失败，每次只记录「哪一步坏了、下次改什么」。<em>把「怕错」换成「收集错误样本」。</em></p></div>
+    <div class="action-card"><div class="action-number">03</div><p><strong>开始重要任务前先问元问题：</strong>这个任务的目标是什么？交付给谁？能带来什么好处？<em>答不上来就先别动手——你可能在正确地做一件错事。</em></p></div>
+    <div class="action-card"><div class="action-number">04</div><p><strong>本周挑一个「理所当然」的问题重问一次：</strong>把「怎么更快回消息」换成「我为什么必须及时回」；<em>写下那个让你意外的答案。</em></p></div>
+    <div class="action-card"><div class="action-number">05</div><p><strong>给你的观点写一段「前传」：</strong>它从哪里来？谁先想过？卡在哪？你站在谁的肩上？<em>把问题放进脉络，常能看见被忽略的下一步。</em></p></div>
+    <div class="action-card"><div class="action-number">06</div><p><strong>只练一个元素，练两周：</strong>别同时练五个；选当下最缺的（多数人是「土」），每天 10 分钟刻意做对应动作。<em>两周后只问一句：难题上的表现有没有变。</em></p></div>
+  </div>
+</div>
+
+<div class="footer">
+  每日一学 · 2026-12-31 · 五维思考法（The 5 Elements of Effective Thinking）<br>
+  单人份阅读时长约 60–90 分钟（中译正文 185 页，5 章 + 简要回顾；建议顺序：绪论 → 第 1 章 土 → 第 2 章 火 → 第 3 章 气 → 第 4 章 水 → 第 5 章 能 → 简要回顾）<br>
+  原文档案：https://yuanshenjia.github.io/meiriyixue/
+</div>
+
+</body>
+</html>
